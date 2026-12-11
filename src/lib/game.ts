@@ -34,7 +34,30 @@ export function idsOf(qs: Question[], pool: Pool): string[] {
 }
 
 /** Baralho por pool: sem repetir até esgotar, depois reembaralha. */
-export function draw(qs: Question[], decks: Decks, pool: Pool): { q: Question; decks: Decks } {
+/** O tema de uma pergunta pelo id (as do Pokémon não têm prefixo; as outras são DBZ-, CDZ- e YYH-). */
+export const themeKey = (id: string) => (id.includes("-") ? id.split("-")[0] : "POKE");
+
+/** Sequência de temas para o "Todos os temas": nunca o mesmo tema duas vezes seguidas e sem ordem repetida.
+ *  Cada volta é uma ordem embaralhada dos temas, diferente da volta anterior, e o primeiro de uma volta nunca é o último da anterior. */
+export function themeSequence(keys: string[], n: number): string[] {
+  if (keys.length < 2) return Array.from({ length: n }, () => keys[0]);
+  const out: string[] = [];
+  let prev: string[] = [];
+  while (out.length < n) {
+    let cyc = shuffle(keys);
+    for (let t = 0; t < 50 && (cyc.join() === prev.join() || (out.length && cyc[0] === out[out.length - 1])); t++) cyc = shuffle(keys);
+    out.push(...cyc);
+    prev = cyc;
+  }
+  return out.slice(0, n);
+}
+
+/** Sorteia uma pergunta; com `theme`, só desse tema (as cartas que sobraram de outro tema ficam guardadas). */
+export function draw(qs: Question[], decks: Decks, pool: Pool, theme?: string): { q: Question; decks: Decks } {
+  return drawOne(theme ? qs.filter((q) => themeKey(q.id) === theme) : qs, decks, pool);
+}
+
+function drawOne(qs: Question[], decks: Decks, pool: Pool): { q: Question; decks: Decks } {
   const byId = new Map(qs.map((q) => [q.id, q]));
   // o baralho guarda as cartas de todos os temas; só mexe nas do tema atual
   const others = decks[pool].filter((id) => !byId.has(id));
@@ -55,9 +78,12 @@ export function mix(q: Question, p: number): Item {
 export function buildOrder(qs: Question[], decks: Decks, players: Player[]): { order: Item[]; decks: Decks } {
   const order: Item[] = [];
   let d = decks;
+  // tema por pergunta: com vários temas na lista, cada pergunta é de um tema diferente da anterior
+  const keys = [...new Set(qs.map((q) => themeKey(q.id)))];
+  const seq = keys.length > 1 ? themeSequence(keys, 4 * players.length) : [];
   for (let r = 0; r < 4; r++) {
     for (let i = 0; i < players.length; i++) {
-      const res = draw(qs, d, poolOf(players[i].a));
+      const res = draw(qs, d, poolOf(players[i].a), seq[r * players.length + i]);
       d = res.decks;
       order.push(mix(res.q, i));
     }
