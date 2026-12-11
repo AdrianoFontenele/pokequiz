@@ -311,6 +311,26 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
     ask(next);
   }
 
+  /** Encerra a partida no meio (só da segunda partida em diante: a primeira é a presente a Sofia e Matias, até o prêmio ser visto): esquece o andamento e volta à tela principal (sem contar resultado, sem prêmio). */
+  function endGame() {
+    if (!window.confirm("Encerrar esta partida? O andamento será apagado e você volta à tela principal.")) return;
+    stopTimer();
+    shush();
+    setSplash(null);
+    splashClick.current = null;
+    gRef.current = null;
+    setG(null);
+    clearGame();
+    setSaved(null);
+    show("intro");
+  }
+
+  /** "Nova partida": esquece a partida parada e volta à tela inicial com todas as opções (Sofia e Matias, amigos, vários celulares e tema). */
+  function discardSaved() {
+    clearGame();
+    setSaved(null);
+  }
+
   function startGame(list: Player[], mode: Mode) {
     setSaved(null);
     audioInit();
@@ -593,14 +613,24 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
                 Quatro perguntas para cada um. Os pontos vêm da resposta certa e da velocidade. Quem tiver mais pontos será o campeão. Errou? Tem mais uma chance.
               </p>
               {saved && (
-                <button className="cta gold" onClick={resume}>
-                  Continuar a partida
+                <>
+                  <p className="hint" role="status">
+                    Tem uma partida parada no meio. Quer continuar de onde parou ou começar uma nova?
+                  </p>
+                  <button className="cta gold" onClick={resume}>
+                    Continuar a partida
+                  </button>
+                  <button className="cta" onClick={discardSaved}>
+                    Nova partida
+                  </button>
+                </>
+              )}
+              {!saved && (
+                <button className="cta" onClick={start}>
+                  {prizeSeen ? "Jogar com Sofia e Matias" : "Começar a prova"}
                 </button>
               )}
-              <button className="cta" onClick={start}>
-                {prizeSeen ? (saved ? "Nova partida com Sofia e Matias" : "Jogar com Sofia e Matias") : saved ? "Nova partida" : "Começar a prova"}
-              </button>
-              {prizeSeen && (
+              {prizeSeen && !saved && (
                 <div className="choose">
                   <button onClick={openSetup}>
                     <b>Jogar em um aparelho</b>
@@ -612,7 +642,7 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
                   </button>
                 </div>
               )}
-              {prizeSeen && (
+              {prizeSeen && !saved && (
                 <div className="themes">
                   <button className="themebtn" aria-expanded={pickOpen} onClick={() => setPickOpen((o) => !o)}>
                     🎨 Trocar de tema <small>(agora: {themeOf(theme).name})</small>
@@ -739,6 +769,11 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
             <div className="sr" role="status" aria-live="polite">
               {g.fb ? g.fb.title + ". " + g.fb.text : ""}
             </div>
+            {prizeSeen && (
+              <button className="again quit" onClick={endGame}>
+                Encerrar partida
+              </button>
+            )}
             <div className={"fb" + (g.fb ? " on " + (g.fb.ok ? "ok" : "no") : "")} id="fb">
               <div id="rbfb">
                 <Robot cls="sm" talk={talk} />
