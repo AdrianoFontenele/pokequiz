@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomInt } from "node:crypto";
 import { sql } from "./db";
-import { mix, shuffle, type Question } from "./game";
+import { mix, shuffle, themeSequence, type Question } from "./game";
 import { REAL_THEME_IDS, THEME_IDS } from "./themeids";
 import {
   ANSWER_GRACE_SECS,
@@ -67,14 +67,14 @@ async function drawItems(n: number, theme: string): Promise<StoredItem[] | null>
     explanation: r.explanation,
   }));
   if (qs.length < MIN_Q) return null;
-  // "todos": cada pergunta vem de um dos temas, sorteado; dentro de cada tema não repete até acabar
+  // "todos": cada pergunta é de um tema diferente da anterior, em ordem sempre variada; dentro do tema, sorteio sem repetir até acabar
   const groups = new Map<string, Question[]>();
   rows.forEach((r, i) => groups.set(r.theme, [...(groups.get(r.theme) ?? []), qs[i]]));
   const keys = [...groups.keys()];
+  const seq = themeSequence(keys, n);
   const bags = new Map<string, Question[]>();
   const items: StoredItem[] = [];
-  while (items.length < n) {
-    const k = keys[randomInt(keys.length)];
+  for (const k of seq) {
     let bag = bags.get(k) ?? [];
     if (!bag.length) bag = shuffle(groups.get(k)!);
     const it = mix(bag.pop()!, 0);
