@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
-import { gameSchema } from "@/lib/family";
+import { gameSchema } from "@/lib/schemas";
 import { limited, notJson } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
-  if (await limited(req, "games", 30)) return NextResponse.json({ error: "muitas" }, { status: 429 });
+  if (await limited(req, "games", 10)) return NextResponse.json({ error: "muitas" }, { status: 429 });
   if (notJson(req)) return NextResponse.json({ error: "tipo_invalido" }, { status: 415 });
   let json: unknown;
   try {
@@ -21,9 +21,8 @@ export async function POST(req: Request) {
   try {
     const d = g.data;
     await sql().query(
-      `insert into games (family_code, mode, players_count, hits, total)
-       values ((select code from families where code = $1), $2, $3, $4, $5)`,
-      [d.familyCode ?? null, d.mode, d.playersCount, d.hits, d.total],
+      `insert into games (mode, players_count, hits, total) values ($1, $2, $3, $4)`,
+      [d.mode, d.playersCount, d.hits, d.total],
     );
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch {

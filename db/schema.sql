@@ -9,17 +9,8 @@ create table if not exists questions (
   active boolean not null default true
 );
 
-create table if not exists families (
-  code text primary key,
-  prize_seen boolean not null default false,
-  decks jsonb not null default '{"S":[],"M":[]}',
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
 create table if not exists games (
   id bigserial primary key,
-  family_code text references families(code) on delete cascade,
   mode text not null,
   players_count int not null,
   hits int not null,

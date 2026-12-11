@@ -17,7 +17,7 @@ App web público e instalável (PWA) de quiz de Pokémon, feito para o aniversá
 ## Onde está o contexto
 - Prompt e material originais: `PokeQuiz_arquivos/` (`PROMPT_Claude_Code.md`, `referencia/`, `icones/`, `perguntas.json`). Não editar; é a fonte da verdade.
 - Plano de produto: ainda não criado. Ao criar, colocar o link aqui e ler só a seção "Pendências e próximos passos" ao começar.
-- Arquitetura em uma linha: o estado local (`localStorage`) é a fonte primária; o servidor guarda só o código da família, baralho, "prêmio já visto" e resultados agregados.
+- Arquitetura em uma linha: o estado do jogo (baralho e "prêmio já visto") fica só no aparelho (`localStorage`); o servidor guarda apenas perguntas e resultados agregados. Não há código de família nem sincronização entre aparelhos (decisão do Adriano em 11/12/2026): trocou de aparelho, recomeça nele. Repetir pergunta não tem problema; a distribuição é sempre aleatória.
 
 ## Ambientes
 - **Ambiente único, que é produção** (decisão do Adriano em 11/12/2026: projeto pequeno, um só banco Neon). Não há dev separado, então: conferir `DATABASE_URL` antes de qualquer comando de banco e nunca rodar comando destrutivo (`drop`, `truncate`, `delete` sem `where`).
@@ -26,14 +26,14 @@ App web público e instalável (PWA) de quiz de Pokémon, feito para o aniversá
 
 ## Privacidade (crianças)
 - Nunca salvar nomes nem idades dos amiguinhos no banco. Ficam só no aparelho.
-- O banco guarda apenas: perguntas, código da família, baralho, `prize_seen` e resultados agregados (modo, nº de jogadores, acertos, total).
+- O banco guarda apenas: perguntas e resultados agregados (modo, nº de jogadores, acertos, total). A tabela `families` ficou órfã em produção e só sai com o OK do Adriano.
 - IP só entra no rate limit como hash, nunca em claro e nunca em log.
 
 ## Regras próprias
 - Fidelidade ao protótipo: paleta, textos em português, animações, sons e comportamento não mudam sem pedido.
-- O prêmio de R$ 150 aparece **uma única vez** por família. Nunca voltar `prize_seen` de `true` para `false`.
+- O prêmio de R$ 150 aparece **uma única vez** por aparelho. Nunca voltar o "prêmio já visto" (`pokequiz_prize_v2`) de `1` para `0`.
 - Não usar imagens nem músicas oficiais de Pokémon.
-- `#reiniciar` na URL limpa o estado local (só para testes).
+- `#reiniciar` na URL limpa o estado local (só para testes) e pede confirmação antes de apagar.
 
 ## Ações que só o Adriano faz em painéis
 - Autorizar conectores (Vercel, Neon) com a conta do projeto.
