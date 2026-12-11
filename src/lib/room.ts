@@ -81,8 +81,15 @@ export type RoomState = {
 
 /** Apelido: sem controles nem < >, espaços simplificados, até 14 caracteres. */
 export function cleanNick(raw: string): string {
-  const s = raw.replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim();
-  return Array.from(s).slice(0, 14).join("").trim();
+  const s = raw
+    .normalize("NFKC") // letras de largura total viram letras normais
+    .replace(/[\u0000-\u001f\u007f<>]/g, " ")
+    .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\u00ad]/g, "") // invisíveis e de direção do texto
+    .replace(/\p{M}{3,}/gu, "") // letras empilhadas de acentos
+    .replace(/\s+/g, " ")
+    .trim();
+  const n = Array.from(s).slice(0, 14).join("").trim();
+  return /[\p{L}\p{N}]/u.test(n) ? n : ""; // precisa ter pelo menos uma letra ou número visível
 }
 
 /** Posição com empate: quem tem a mesma pontuação divide o lugar. */

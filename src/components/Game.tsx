@@ -5,6 +5,7 @@ import Robot from "./Robot";
 import Leaderboard from "./Leaderboard";
 import RoomPlay from "./RoomPlay";
 import { ThemeCtx } from "./ThemeCtx";
+import { ROOM_CODE_RE } from "@/lib/room";
 import { THEMES, THEME_KEY, bundledFor, isTheme, musicOf, resolveTheme, themeOf, type ThemeId } from "@/lib/themes";
 import {
   BUNDLED,
@@ -87,6 +88,17 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
   const [installEvt, setInstallEvt] = useState<InstallEvt | null>(null);
   const [ios, setIos] = useState(false);
   const [saved, setSaved] = useState<SavedGame | null>(null);
+  const [roomCode, setRoomCode] = useState<string | null>(null);
+  // sala em andamento neste aparelho: dá para voltar para ela depois de recarregar a página
+  const readRoomCode = useCallback(() => {
+    try {
+      const s = JSON.parse(localStorage.getItem("pokequiz_room_cur") ?? "null") as { code?: string; at?: number } | null;
+      const ok = !!s && typeof s.code === "string" && ROOM_CODE_RE.test(s.code) && typeof s.at === "number" && Date.now() - s.at < 6 * 3600 * 1000;
+      setRoomCode(ok ? s!.code! : null);
+    } catch {
+      setRoomCode(null);
+    }
+  }, []);
 
   const gRef = useRef<G | null>(null);
   const [theme, setTheme] = useState<ThemeId>("pokemon");
@@ -145,6 +157,7 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
       prizeRef.current = l.prizeSeen;
       setPrizeSeen(l.prizeSeen);
       setSaved(loadGame());
+      readRoomCode();
       const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
       setIos(/iPhone|iPad|iPod/.test(navigator.userAgent) && !standalone);
       setReady(true);
@@ -191,7 +204,7 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
       window.removeEventListener("online", online);
       window.removeEventListener("beforeinstallprompt", beforeInstall);
     };
-  }, [syncNow, initialRoom]);
+  }, [syncNow, initialRoom, readRoomCode]);
 
   // M6: a cada troca de tela o foco vai para o conteúdo (leitor de tela e teclado)
   useEffect(() => {
@@ -625,6 +638,11 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
                   </button>
                 </>
               )}
+              {!saved && prizeSeen && roomCode && (
+                <button className="cta gold" onClick={openRoom}>
+                  Voltar para a sala {roomCode}
+                </button>
+              )}
               {!saved && (
                 <button className="cta" onClick={start}>
                   {prizeSeen ? "Jogar com Sofia e Matias" : "Começar a prova"}
@@ -677,7 +695,10 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
           </section>
         )}
 
-        {screen === "multi" && <RoomPlay theme={theme} initialCode={initialRoom} onExit={() => show("intro")} />}
+        {screen === "multi" && <RoomPlay theme={theme} initialCode={initialRoom} onExit={() => {
+              show("intro");
+              readRoomCode();
+            }} />}
 
         {screen === "setup" && (
           <section className="screen on" id="setup">

@@ -73,6 +73,9 @@ alter table room_players add column if not exists pub text not null default subs
 
 alter table room_players add column if not exists is_host boolean not null default false;
 
+-- apelidos expulsos (em minúsculas) não entram de novo na mesma sala
+alter table rooms add column if not exists banned text[] not null default '{}';
+
 alter table room_players add column if not exists avatar text not null default '';
 
 create table if not exists room_answers (

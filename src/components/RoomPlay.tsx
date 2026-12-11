@@ -11,20 +11,24 @@ import { audioInit, burst, musicSeek, musicStart, setMusic, sfx } from "@/lib/so
 import { ThemeCtx, useTheme } from "./ThemeCtx";
 import { THEMES, isTheme, musicOf, resolveTheme, themeOf, type ThemeId } from "@/lib/themes";
 
-type Saved = { code: string; id: string; nick: string; avatar: string; token?: string };
+type Saved = { code: string; id: string; nick: string; avatar: string; token?: string; at?: number };
+const SAVED_MAX_MS = 6 * 3600 * 1000; // a sala some em até 4 h: o que ficou guardado no aparelho não vale mais que isso
 const CUR = "pokequiz_room_cur";
 const PRESETS = [4, 6, 8, 10, 12, 15];
 
 function loadSaved(): Saved | null {
   try {
     const s = JSON.parse(localStorage.getItem(CUR) ?? "null") as Saved | null;
-    if (s && ROOM_CODE_RE.test(s.code) && typeof s.id === "string" && typeof s.nick === "string") return s;
+    if (s && ROOM_CODE_RE.test(s.code) && typeof s.id === "string" && typeof s.nick === "string") {
+      if (typeof s.at === "number" && Date.now() - s.at < SAVED_MAX_MS) return s;
+      localStorage.removeItem(CUR); // velho demais (ou sem data): esquece o apelido e o código
+    }
   } catch {}
   return null;
 }
 function saveCur(s: Saved | null) {
   try {
-    if (s) localStorage.setItem(CUR, JSON.stringify(s));
+    if (s) localStorage.setItem(CUR, JSON.stringify({ ...s, at: Date.now() }));
     else localStorage.removeItem(CUR);
   } catch {}
 }
@@ -73,9 +77,10 @@ function RoomPlayInner({ theme, initialCode, onExit, onRoomTheme }: { theme: str
     });
   }, [initialCode]);
 
-  function leave(clear: boolean) {
+  function leave(clear: boolean, notice?: string) {
     if (clear) saveCur(null);
     setSaved(null);
+    setMsg(notice ?? "");
     setStage("menu");
   }
 
@@ -113,6 +118,8 @@ function RoomPlayInner({ theme, initialCode, onExit, onRoomTheme }: { theme: str
                 ? "A sala está cheia."
                 : j.error === "sala_encerrada"
                   ? "Essa sala já terminou."
+                  : j.error === "ja_comecou"
+                    ? "Essa partida já começou. Peça uma sala nova para o criador."
                   : j.error === "nao_encontrado"
                     ? "Não achei essa sala. Confira o código."
                     : "Não deu para entrar agora. Tente de novo.",
@@ -133,6 +140,11 @@ function RoomPlayInner({ theme, initialCode, onExit, onRoomTheme }: { theme: str
           <h1>Vários celulares</h1>
           <p>Cada um joga no seu celular, ao mesmo tempo. Uma pessoa cria a sala e passa o código para os outros.</p>
         </div>
+        {msg && (
+          <p className="err" role="status">
+            {msg}
+          </p>
+        )}
         <div className="card choose">
           <button
             onClick={() => {
@@ -254,7 +266,7 @@ function RoomPlayInner({ theme, initialCode, onExit, onRoomTheme }: { theme: str
   );
 }
 
-function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave: (clear: boolean) => void; onExit: () => void; onRoomTheme: (t: ThemeId) => void }) {
+function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave: (clear: boolean, notice?: string) => void; onExit: () => void; onRoomTheme: (t: ThemeId) => void }) {
   const { code, id, token } = saved;
   const { snap, gone } = useRoomState(code, { playerId: id, hostToken: token, intervalMs: 1000 });
   const left = useLeft(snap);
@@ -283,7 +295,8 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
 
   // sala encerrada, expirada ou jogador removido: volta ao menu
   useEffect(() => {
-    if (gone || (snap && snap.pid === id && !snap.state.me)) queueMicrotask(() => onLeave(true));
+    if (gone) queueMicrotask(() => onLeave(true, "A sala foi encerrada."));
+    else if (snap && snap.pid === id && !snap.state.me) queueMicrotask(() => onLeave(true, "Você não está mais nessa sala."));
   }, [gone, snap, id, onLeave]);
 
   // música no mesmo ponto em todos os celulares: o relógio é o do servidor
@@ -584,10 +597,10 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
     );
   }
 
-  return <Final s={s} meId={s.me?.pub ?? ""} code={code} isHost={!!token} onAgain={(y) => void again(y)} onContinue={() => void act("continue")} />;
+  return <Final s={s} meId={s.me?.pub ?? ""} code={code} isHost={!!token} onAgain={(y) => void again(y)} onContinue={() => void act("continue")} onEnd={() => void quit()} />;
 }
 
-function Final({ s, meId, code, isHost, onAgain, onContinue }: { s: RoomState; meId: string; code: string; isHost: boolean; onAgain: (yes: boolean) => void; onContinue: () => void }) {
+function Final({ s, meId, code, isHost, onAgain, onContinue, onEnd }: { s: RoomState; meId: string; code: string; isHost: boolean; onAgain: (yes: boolean) => void; onContinue: () => void; onEnd: () => void }) {
   const theme = resolveTheme(useTheme(), code);
   const [ball, setBall] = useState<"idle" | "shake" | "open" | "done">("idle");
   useEffect(() => {
@@ -660,9 +673,15 @@ function Final({ s, meId, code, isHost, onAgain, onContinue }: { s: RoomState; m
               Seguir só com quem já decidiu
             </button>
           )}
-          <button className="again" onClick={() => onAgain(false)}>
-            Sair
-          </button>
+          {isHost ? (
+            <button className="again" onClick={onEnd}>
+              Encerrar sala
+            </button>
+          ) : (
+            <button className="again" onClick={() => onAgain(false)}>
+              Sair
+            </button>
+          )}
         </>
       )}
     </section>

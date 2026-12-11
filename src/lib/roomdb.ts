@@ -115,7 +115,7 @@ async function fetchRaw(code: string): Promise<Raw | null> {
                from room_players p where p.room = r.code) as players,
             (select coalesce(json_agg(json_build_object('player', a.player, 'choice', a.choice, 'points', a.points, 'correct', a.correct)), '[]'::json)
                from room_answers a where a.room = r.code and a.round = r.round) as answers
-       from rooms r where r.code = $1`,
+       from rooms r where r.code = $1 and r.expires_at > now()`,
     [code],
   )) as (Omit<Raw, "el" | "since"> & { el: string | number; since: string | number | null })[];
   if (!rows.length) return null;
@@ -168,7 +168,7 @@ async function step(code: string, raw: Raw, early = false): Promise<void> {
     // todos que ficaram querem jogar de novo: abre a votação do tema
     await db.query(
       `with moved as (
-         update rooms set phase = 'theme', phase_started_at = now(), candidates = $2, vote_round = 1, expires_at = now() + interval '2 hours'
+         update rooms set phase = 'theme', phase_started_at = now(), candidates = $2, vote_round = 1, expires_at = least(created_at + interval '4 hours', now() + interval '2 hours')
           where code = $1 and phase = 'final' returning code
        )
        update room_players set vote = null where room in (select code from moved)`,
@@ -181,24 +181,24 @@ async function step(code: string, raw: Raw, early = false): Promise<void> {
     const top = max > 0 ? cands.filter((c) => counts[c] === max) : cands;
     if (top.length === 1) {
       await db.query(
-        "update rooms set phase = 'picked', phase_started_at = phase_started_at + make_interval(secs => $4::float8), picked_theme = $2, picked_tie = false where code = $1 and phase = 'theme' and vote_round = $3",
-        [code, top[0], raw.vote_round, secs],
+        `update rooms set phase = 'picked', phase_started_at = case when $5::boolean then now() else phase_started_at + make_interval(secs => $4::float8) end, picked_theme = $2, picked_tie = false where code = $1 and phase = 'theme' and vote_round = $3`,
+        [code, top[0], raw.vote_round, secs, early],
       );
     } else if (raw.vote_round === 1) {
       // empate: nova votação só entre os empatados
       await db.query(
         `with moved as (
-           update rooms set phase_started_at = phase_started_at + make_interval(secs => $4::float8), candidates = $2, vote_round = 2
+           update rooms set phase_started_at = case when $5::boolean then now() else phase_started_at + make_interval(secs => $4::float8) end, candidates = $2, vote_round = 2
             where code = $1 and phase = 'theme' and vote_round = $3 returning code
          )
          update room_players set vote = null where room in (select code from moved)`,
-        [code, top.join(","), raw.vote_round, secs],
+        [code, top.join(","), raw.vote_round, secs, early],
       );
     } else {
       // empatou de novo: sorteia entre os empatados do último resultado
       await db.query(
-        "update rooms set phase = 'picked', phase_started_at = phase_started_at + make_interval(secs => $4::float8), picked_theme = $2, picked_tie = true where code = $1 and phase = 'theme' and vote_round = $3",
-        [code, top[randomInt(top.length)], raw.vote_round, secs],
+        `update rooms set phase = 'picked', phase_started_at = case when $5::boolean then now() else phase_started_at + make_interval(secs => $4::float8) end, picked_theme = $2, picked_tie = true where code = $1 and phase = 'theme' and vote_round = $3`,
+        [code, top[randomInt(top.length)], raw.vote_round, secs, early],
       );
     }
   } else if (raw.phase === "picked") {
@@ -228,7 +228,10 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
   for (let i = 0; i < 8; i++) {
     const d = PHASE_MS[raw.phase];
     // todo mundo respondeu: encerra a rodada sem esperar os 20 segundos
-    const early = raw.phase === "question" && raw.players.length > 0 && raw.answers.length >= raw.players.length && raw.el >= 1500;
+    const early =
+      (raw.phase === "question" && raw.players.length > 0 && raw.answers.length >= raw.players.length && raw.el >= 1500) ||
+      // votação do tema: todos já votaram, não precisa esperar os 10 segundos
+      (raw.phase === "theme" && raw.players.length > 0 && raw.players.every((p) => p.vote !== null) && raw.el >= 1500);
     // final: todos os que ficaram já disseram que querem jogar de novo
     const rematch = raw.phase === "final" && raw.players.length > 0 && raw.players.every((p) => p.again === true);
     if (!early && !rematch && (d === undefined || raw.el < d)) break;
@@ -318,21 +321,34 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
   return base;
 }
 
-export async function joinRoom(code: string, nick: string, avatar: string, isHost = false): Promise<{ id: string } | "missing" | "closed" | "full" | "taken"> {
+export async function joinRoom(code: string, nick: string, avatar: string, isHost = false): Promise<{ id: string } | "missing" | "closed" | "started" | "full" | "taken"> {
   const db = sql();
+  const id = randomBytes(12).toString("hex");
+  // tudo numa instrução só: sala existe e não expirou, ainda está no lobby, apelido não foi expulso e tem vaga
+  const ins = (await db.query(
+    `insert into room_players (room, id, nick, avatar, is_host)
+     select $1, $2, $3, $4, $5
+      where exists (select 1 from rooms where code = $1 and phase = 'lobby' and expires_at > now() and not (lower($3) = any(banned)))
+        and (select count(*) from room_players where room = $1) < $6
+     on conflict do nothing returning id`,
+    [code, id, nick, avatar, isHost, MAX_PLAYERS],
+  )) as unknown[];
+  if (ins.length) return { id };
   const r = (await db.query(
-    "select phase, (select count(*) from room_players where room = $1)::int as n from rooms where code = $1",
-    [code],
-  )) as { phase: Phase; n: number }[];
+    "select phase, (select count(*) from room_players where room = $1)::int as n, lower($2) = any(banned) as banned from rooms where code = $1 and expires_at > now()",
+    [code, nick],
+  )) as { phase: Phase; n: number; banned: boolean }[];
   if (!r.length) return "missing";
   if (r[0].phase === "final") return "closed";
+  if (r[0].phase !== "lobby") return "started";
+  if (r[0].banned) return "taken";
   if (r[0].n >= MAX_PLAYERS) return "full";
-  const id = randomBytes(12).toString("hex");
-  const ins = (await db.query(
-    "insert into room_players (room, id, nick, avatar, is_host) values ($1, $2, $3, $4, $5) on conflict do nothing returning id",
-    [code, id, nick, avatar, isHost],
-  )) as unknown[];
-  return ins.length ? { id } : "taken";
+  return "taken";
+}
+
+/** Sala sem ninguém dentro não tem por que continuar guardada. */
+async function dropIfEmpty(code: string): Promise<void> {
+  await sql().query("delete from rooms where code = $1 and not exists (select 1 from room_players where room = $1)", [code]);
 }
 
 /** Grava (ou troca) a resposta. Os pontos usam a mesma conta do jogo em um aparelho:
@@ -362,7 +378,10 @@ export async function answer(code: string, playerId: string, round: number, choi
 /** Sair da sala em qualquer fase: o jogador some do servidor (apelido e vaga liberados) e a rodada pode fechar sem ele. */
 export async function leaveRoom(code: string, playerId: string): Promise<boolean> {
   const r = (await sql().query("delete from room_players where room = $1 and id = $2 returning id", [code, playerId])) as unknown[];
-  if (r.length) await getState(code, {});
+  if (r.length) {
+    await dropIfEmpty(code);
+    await getState(code, {});
+  }
   return r.length > 0;
 }
 
@@ -375,7 +394,10 @@ export async function setAgain(code: string, playerId: string, again: boolean): 
     return r.length > 0;
   }
   const r = (await sql().query(`delete from room_players where room = $1 and id = $2 and ${inFinal} returning id`, [code, playerId])) as unknown[];
-  if (r.length) await getState(code, {}); // quem sai pode ser o último indeciso
+  if (r.length) {
+    await dropIfEmpty(code);
+    await getState(code, {}); // quem sai pode ser o último indeciso
+  }
   return r.length > 0;
 }
 
@@ -397,7 +419,7 @@ export type HostAction = "start" | "skip" | "end" | "kick" | "continue";
 
 export async function hostAction(code: string, token: string, action: HostAction, playerId?: string): Promise<boolean> {
   const db = sql();
-  const ok = (await db.query("select 1 from rooms where code = $1 and host_hash = $2", [code, hash(token)])) as unknown[];
+  const ok = (await db.query("select 1 from rooms where code = $1 and host_hash = $2 and expires_at > now()", [code, hash(token)])) as unknown[];
   if (!ok.length) return false;
   if (action === "end") {
     await db.query("delete from rooms where code = $1", [code]);
@@ -410,7 +432,12 @@ export async function hostAction(code: string, token: string, action: HostAction
     );
     await getState(code, {});
   } else if (action === "kick" && playerId) {
-    await db.query("delete from room_players where room = $1 and pub = $2", [code, playerId]); // o criador conhece só o id público
+    // o criador conhece só o id público; o apelido expulso não entra de novo nesta sala
+    await db.query(
+      `with p as (delete from room_players where room = $1 and pub = $2 and not is_host returning lower(nick) as n)
+       update rooms set banned = banned || (select array_agg(n) from p) where code = $1 and exists (select 1 from p)`,
+      [code, playerId],
+    );
   } else if (action === "start") {
     await db.query(
       `update rooms set phase = 'intro', round = 0, phase_started_at = now(), started_at = now()

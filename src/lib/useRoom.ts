@@ -18,8 +18,8 @@ export function useRoomState(code: string | null, opts: { playerId?: string; hos
     const tick = async () => {
       let wait = intervalMs;
       try {
-        const res = await fetch("/api/rooms/" + code + (playerId ? "?p=" + encodeURIComponent(playerId) : ""), {
-          headers: hostToken ? { "x-host-token": hostToken } : {},
+        const res = await fetch("/api/rooms/" + code, {
+          headers: { ...(hostToken ? { "x-host-token": hostToken } : {}), ...(playerId ? { "x-player-id": playerId } : {}) },
           cache: "no-store",
         });
         if (res.status === 404) {
