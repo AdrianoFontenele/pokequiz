@@ -32,6 +32,7 @@ type Raw = {
   since: number | null;
   item: StoredItem | null;
   host_hash: string;
+  theme: string;
   players: { id: string; nick: string; avatar: string; score: number; prev: number; hits: number }[];
   answers: { player: string; choice: number; points: number; correct: boolean }[];
 };
@@ -74,10 +75,10 @@ export async function createRoom(total: number, theme = "pokemon"): Promise<{ co
     const code = newCode();
     const hostToken = randomBytes(16).toString("hex");
     const r = (await db.query(
-      `insert into rooms (code, host_hash, total, items, expires_at)
-       values ($1, $2, $3, $4::jsonb, now() + interval '4 hours')
+      `insert into rooms (code, host_hash, total, items, theme, expires_at)
+       values ($1, $2, $3, $4::jsonb, $5, now() + interval '4 hours')
        on conflict do nothing returning code`,
-      [code, hash(hostToken), n, JSON.stringify(items)],
+      [code, hash(hostToken), n, JSON.stringify(items), theme],
     )) as unknown[];
     if (r.length) return { code, hostToken };
   }
@@ -86,7 +87,7 @@ export async function createRoom(total: number, theme = "pokemon"): Promise<{ co
 
 async function fetchRaw(code: string): Promise<Raw | null> {
   const rows = (await sql().query(
-    `select r.phase, r.round, r.total, r.host_hash,
+    `select r.phase, r.round, r.total, r.host_hash, r.theme,
             extract(epoch from (now() - r.phase_started_at)) * 1000 as el,
             extract(epoch from (now() - r.started_at)) * 1000 as since,
             case when r.phase in ('question','reveal','ranking') then r.items -> r.round else null end as item,
@@ -175,6 +176,7 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
     playersCount: all.length,
     answered: raw.answers.length,
     sinceStartMs: raw.since,
+    theme: raw.theme,
     question: null,
     reveal: null,
     players: [],

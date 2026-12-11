@@ -466,14 +466,14 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
       txt =
         win.length > 1
           ? "Empate! Sofia e Matias são Treinadores Mestres."
-          : (win[0] === 0 ? "Sofia é a campeã!" : "Matias é o campeão!") + " Mas a Pokébola abre pros dois.";
+          : (win[0] === 0 ? "Sofia é a campeã!" : "Matias é o campeão!") + " Mas " + themeOf(theme).prize.a + " abre pros dois.";
       title = "Parabéns, Sofia e Matias!";
       if (!prizeRef.current) {
         first = true;
         msg = PRIZE_MSG;
       } else msg = "Vocês mandaram muito bem na prova do Professor Carvalhobot. Joguem de novo ou chamem os amiguinhos!";
     } else {
-      txt = (win.length > 1 ? "Empate entre " + listNames(win.map((i) => names[i])) + "!" : names[win[0]] + " venceu a prova!") + " Todos abrem a Pokébola.";
+      txt = (win.length > 1 ? "Empate entre " + listNames(win.map((i) => names[i])) + "!" : names[win[0]] + " venceu a prova!") + " Todos abrem " + themeOf(theme).prize.a + ".";
     }
     const endp = txt + " Vocês acertaram " + hits + " de " + total + ".";
     setEnd({
@@ -496,7 +496,7 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
 
   function openBall() {
     setBall("shake");
-    speak("Vamos ver o que tem na Pokébola!");
+    speak("Vamos ver o que tem " + (theme === "yyh" ? "no " : "na ") + themeOf(theme).prize.a.replace(/^(a|o) /, "") + "!");
     setTimeout(() => {
       setBall("open");
       sfx("win");
@@ -777,7 +777,7 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
             </div>
             {ball !== "done" && (
               <div className="ballwrap">
-                <div className={"ball" + (ball === "shake" ? " shake" : ball === "open" ? " open" : "")} aria-hidden="true">
+                <div className={"ball bt-" + theme + (ball === "shake" ? " shake" : ball === "open" ? " open" : "")} aria-hidden="true">
                   <div className="h t" />
                   <div className="h b" />
                   <div className="band" />
@@ -787,7 +787,7 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
             )}
             {ball === "idle" && (
               <button className="cta" onClick={openBall}>
-                Abrir a Pokébola
+                Abrir {themeOf(theme).prize.a}
               </button>
             )}
             {ball === "done" && (

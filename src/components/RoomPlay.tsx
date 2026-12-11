@@ -8,6 +8,8 @@ import { GLY, listNames, medal } from "@/lib/game";
 import { AVATARS, MAX_Q, MIN_Q, ROOM_CODE_RE, ROUND_SECS, rankOf, roundComment, type RoomState } from "@/lib/room";
 import { useLeft, useRoomState } from "@/lib/useRoom";
 import { audioInit, burst, musicSeek, musicStart, sfx } from "@/lib/sound";
+import { ThemeCtx, useTheme } from "./ThemeCtx";
+import { isTheme, type ThemeId } from "@/lib/themes";
 
 type Saved = { code: string; id: string; nick: string; avatar: string; token?: string };
 const CUR = "pokequiz_room_cur";
@@ -35,6 +37,16 @@ type Stage = "menu" | "create" | "code" | "profile" | "room";
 /* Jogo em vários celulares, sem tela principal: alguém cria a sala, os outros entram pelo código
    (ou pelo QR Code), cada um escolhe apelido e personagem, e todos jogam no próprio celular. */
 export default function RoomPlay({ theme, initialCode, onExit }: { theme: string; initialCode?: string; onExit: () => void }) {
+  const [roomTheme, setRoomTheme] = useState<ThemeId | null>(null);
+  const ctxTheme = useTheme();
+  return (
+    <ThemeCtx.Provider value={roomTheme ?? ctxTheme}>
+      <RoomPlayInner theme={theme} initialCode={initialCode} onExit={onExit} onRoomTheme={setRoomTheme} />
+    </ThemeCtx.Provider>
+  );
+}
+
+function RoomPlayInner({ theme, initialCode, onExit, onRoomTheme }: { theme: string; initialCode?: string; onExit: () => void; onRoomTheme: (t: ThemeId) => void }) {
   const [stage, setStage] = useState<Stage>("menu");
   const [saved, setSaved] = useState<Saved | null>(null);
   const [mode, setMode] = useState<"create" | "join">("join");
@@ -110,7 +122,7 @@ export default function RoomPlay({ theme, initialCode, onExit }: { theme: string
     setBusy(false);
   }
 
-  if (stage === "room" && saved) return <InRoom saved={saved} onLeave={leave} onExit={onExit} />;
+  if (stage === "room" && saved) return <InRoom saved={saved} onLeave={leave} onExit={onExit} onRoomTheme={onRoomTheme} />;
 
   if (stage === "menu") {
     return (
@@ -254,7 +266,7 @@ export default function RoomPlay({ theme, initialCode, onExit }: { theme: string
   );
 }
 
-function InRoom({ saved, onLeave, onExit }: { saved: Saved; onLeave: (clear: boolean) => void; onExit: () => void }) {
+function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave: (clear: boolean) => void; onExit: () => void; onRoomTheme: (t: ThemeId) => void }) {
   const { code, id, token } = saved;
   const { snap, gone } = useRoomState(code, { playerId: id, hostToken: token, intervalMs: 1000 });
   const left = useLeft(snap);
@@ -266,6 +278,12 @@ function InRoom({ saved, onLeave, onExit }: { saved: Saved; onLeave: (clear: boo
   useEffect(() => {
     snapRef.current = s;
   });
+
+  // robô e prêmio seguem o tema da sala, não o do aparelho
+  const roomThemeId = s?.theme;
+  useEffect(() => {
+    if (isTheme(roomThemeId)) onRoomTheme(roomThemeId);
+  }, [roomThemeId, onRoomTheme]);
 
   // sala encerrada, expirada ou jogador removido: volta ao menu
   useEffect(() => {
@@ -488,6 +506,7 @@ function InRoom({ saved, onLeave, onExit }: { saved: Saved; onLeave: (clear: boo
 }
 
 function Final({ s, meId, onDone }: { s: RoomState; meId: string; onDone: () => void }) {
+  const theme = useTheme();
   const [ball, setBall] = useState<"idle" | "shake" | "open" | "done">("idle");
   useEffect(() => {
     const t1 = setTimeout(() => setBall("shake"), 500);
@@ -513,7 +532,7 @@ function Final({ s, meId, onDone }: { s: RoomState; meId: string; onDone: () => 
       </div>
       {ball !== "done" && (
         <div className="ballwrap">
-          <div className={"ball" + (ball === "shake" ? " shake" : ball === "open" ? " open" : "")} aria-hidden="true">
+          <div className={"ball bt-" + theme + (ball === "shake" ? " shake" : ball === "open" ? " open" : "")} aria-hidden="true">
             <div className="h t" />
             <div className="h b" />
             <div className="band" />

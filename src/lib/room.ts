@@ -63,6 +63,7 @@ export type RoomState = {
   players: PubPlayer[];
   /** ms desde que o jogo começou (para sincronizar a música). Nulo no lobby. */
   sinceStartMs: number | null;
+  theme: string;
   me: { nick: string; avatar: string; score: number; prev: number; hits: number; rank: number; choice: number | null; points: number | null; correct: boolean | null } | null;
   host: boolean;
 };

@@ -54,6 +54,8 @@ create unique index if not exists room_players_nick on room_players (room, lower
 
 alter table rooms add column if not exists started_at timestamptz;
 
+alter table rooms add column if not exists theme text not null default 'pokemon';
+
 alter table room_players add column if not exists avatar text not null default '';
 
 create table if not exists room_answers (
