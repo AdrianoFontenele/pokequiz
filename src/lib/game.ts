@@ -103,45 +103,32 @@ export function rankMessage(prev: number[], score: number[], names: string[]): s
 }
 
 /* ---------- estado local (fonte primária) ---------- */
-export const K = { decks: "pokequiz_decks_v2", prize: "pokequiz_prize_v2", code: "pokequiz_code_v1" };
+export const K = { decks: "pokequiz_decks_v2", prize: "pokequiz_prize_v2" };
 
-export type Local = { decks: Decks; prizeSeen: boolean; code: string | null };
+export type Local = { decks: Decks; prizeSeen: boolean };
 
 export function loadLocal(): Local {
   let decks: Decks = { S: [], M: [] };
   let prizeSeen = false;
-  let code: string | null = null;
   try {
     const d = JSON.parse(localStorage.getItem(K.decks) ?? "null");
-    if (d && Array.isArray(d.S) && Array.isArray(d.M)) decks = d;
+    const ids = (a: unknown): a is string[] => Array.isArray(a) && a.length <= 120 && a.every((x) => typeof x === "string" && x.length <= 8);
+    if (d && ids(d.S) && ids(d.M)) decks = d;
     prizeSeen = localStorage.getItem(K.prize) === "1";
-    code = localStorage.getItem(K.code);
+    localStorage.removeItem("pokequiz_code_v1"); // código de família: recurso removido
   } catch {}
-  return { decks, prizeSeen, code };
+  return { decks, prizeSeen };
 }
 export function saveLocal(l: Local) {
   try {
     localStorage.setItem(K.decks, JSON.stringify(l.decks));
     localStorage.setItem(K.prize, l.prizeSeen ? "1" : "0");
-    if (l.code) localStorage.setItem(K.code, l.code);
   } catch {}
 }
 export function clearLocal() {
   try {
     Object.values(K).forEach((k) => localStorage.removeItem(k));
   } catch {}
-}
-
-/** Une dois baralhos: o que foi usado em qualquer um continua usado. Vazio = baralho cheio. */
-export function mergeDecks(qs: Question[], a: Decks, b: Decks): Decks {
-  const one = (pool: Pool) => {
-    const all = idsOf(qs, pool);
-    const ra = a[pool].length ? a[pool] : all;
-    const sb = new Set(b[pool].length ? b[pool] : all);
-    const inter = ra.filter((id) => sb.has(id));
-    return inter.length === all.length ? [] : inter;
-  };
-  return { S: one("S"), M: one("M") };
 }
 
 /** "A", "A e B", "A, B e C" */

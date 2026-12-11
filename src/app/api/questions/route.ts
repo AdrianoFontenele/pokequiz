@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
+import { limited } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 
@@ -13,7 +14,9 @@ type Row = {
   explanation: string;
 };
 
-export async function GET() {
+export async function GET(req: Request) {
+  // só chega aqui quando o cache da CDN não resolve (ex.: ?x=aleatório); o app usa a cópia embutida se der 429
+  if (await limited(req, "questions", 60)) return NextResponse.json({ error: "muitas" }, { status: 429 });
   try {
     const rows = (await sql().query(
       "select id, pool, question, options, answer_index, hint, explanation from questions where active order by id",

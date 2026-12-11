@@ -15,7 +15,6 @@ import {
   loadGame,
   loadLocal,
   medal,
-  mergeDecks,
   orderOf,
   points,
   posLabel,
@@ -29,7 +28,7 @@ import {
   type SavedGame,
 } from "@/lib/game";
 import { audioInit, burst, isMuted, isNatural, musicStart, onTalking, sfx, shush, speak, toggleMute, toggleNatural } from "@/lib/sound";
-import { createFamily, fetchFamily, flushGames, loadQuestions, pushFamily, queueGame } from "@/lib/sync";
+import { flushGames, loadQuestions, queueGame } from "@/lib/sync";
 
 type Mode = "duo" | "friends";
 type Screen = "intro" | "setup" | "game" | "end";
@@ -73,7 +72,6 @@ export default function Game() {
   const [ready, setReady] = useState(false);
   const [screen, setScreen] = useState<Screen>("intro");
   const [prizeSeen, setPrizeSeen] = useState(false);
-  const [code, setCode] = useState<string | null>(null);
   const [g, setG] = useState<G | null>(null);
   const [splash, setSplash] = useState<Splash>(null);
   const [talk, setTalk] = useState(false);
@@ -82,9 +80,6 @@ export default function Game() {
   const [rows, setRows] = useState<Row[]>([]);
   const [end, setEnd] = useState<EndInfo | null>(null);
   const [ball, setBall] = useState<"idle" | "shake" | "open" | "done">("idle");
-  const [sheet, setSheet] = useState(false);
-  const [joinMsg, setJoinMsg] = useState("");
-  const [joinVal, setJoinVal] = useState("");
   const [installEvt, setInstallEvt] = useState<InstallEvt | null>(null);
   const [ios, setIos] = useState(false);
   const [saved, setSaved] = useState<SavedGame | null>(null);
@@ -93,7 +88,6 @@ export default function Game() {
   const qsRef = useRef<Question[]>(BUNDLED);
   const decksRef = useRef<Decks>({ S: [], M: [] });
   const prizeRef = useRef(false);
-  const codeRef = useRef<string | null>(null);
   const lastList = useRef<Player[]>([]);
   const lastMode = useRef<Mode | "">("");
   const rulesSeen = useRef(false);
@@ -107,7 +101,6 @@ export default function Game() {
   const splashAt = useRef(0);
   const mainRef = useRef<HTMLElement>(null);
   const splashEl = useRef<HTMLDivElement>(null);
-  const sheetRef = useRef<HTMLDivElement>(null);
 
   const commit = (next: G) => {
     gRef.current = next;
@@ -124,50 +117,26 @@ export default function Game() {
   }, []);
   const persist = useCallback(() => {
     readPrize();
-    saveLocal({ decks: decksRef.current, prizeSeen: prizeRef.current, code: codeRef.current });
+    saveLocal({ decks: decksRef.current, prizeSeen: prizeRef.current });
   }, [readPrize]);
 
-  /* ---------- sincronização (em segundo plano, nunca bloqueia o jogo) ---------- */
-  const syncChain = useRef<Promise<void>>(Promise.resolve());
-  const runSync = useCallback(async () => {
-    if (!navigator.onLine) return;
-    if (!codeRef.current) {
-      const c = await createFamily();
-      if (!c) return;
-      codeRef.current = c;
-      setCode(c);
-      persist();
-    }
-    const remote = await fetchFamily(codeRef.current);
-    if (remote && remote !== "notfound") {
-      decksRef.current = mergeDecks(qsRef.current, decksRef.current, remote.decks);
-      if (remote.prizeSeen && !prizeRef.current) {
-        prizeRef.current = true;
-        setPrizeSeen(true);
-      }
-      persist();
-    }
-    if (remote !== "notfound") await pushFamily(codeRef.current, prizeRef.current, decksRef.current);
-    await flushGames(codeRef.current);
-  }, [persist]);
-  // Uma sincronização por vez: evita criar duas famílias ou sobrepor escritas.
-  const syncNow = useCallback(() => {
-    syncChain.current = syncChain.current.then(runSync).catch(() => {});
-    return syncChain.current;
-  }, [runSync]);
+  /* ---------- resultados agregados: envio em segundo plano, nunca bloqueia o jogo ---------- */
+  const syncNow = useCallback(() => flushGames().catch(() => {}), []);
 
   useEffect(() => {
     queueMicrotask(() => {
       if (location.hash === "#reiniciar") {
-        clearLocal();
-        clearGame();
+        // pede confirmação: um link com #reiniciar não pode apagar o vínculo da família sem querer
+        if (window.confirm("Apagar o progresso deste aparelho?")) {
+          clearLocal();
+          clearGame();
+        }
+        history.replaceState(null, "", location.pathname + location.search);
       }
       const l = loadLocal();
       decksRef.current = l.decks;
       prizeRef.current = l.prizeSeen;
-      codeRef.current = l.code;
       setPrizeSeen(l.prizeSeen);
-      setCode(l.code);
       setSaved(loadGame());
       const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
       setIos(/iPhone|iPad|iPod/.test(navigator.userAgent) && !standalone);
@@ -189,7 +158,7 @@ export default function Game() {
         prizeRef.current = true;
         setPrizeSeen(true);
       }
-      if (e.key === K.decks) decksRef.current = mergeDecks(qsRef.current, decksRef.current, loadLocal().decks);
+      if (e.key === K.decks) decksRef.current = loadLocal().decks;
     };
     window.addEventListener("storage", onStorage);
     window.addEventListener("online", online);
@@ -211,35 +180,6 @@ export default function Game() {
   useEffect(() => {
     if (splash) splashEl.current?.focus({ preventScroll: true });
   }, [splash]);
-  useEffect(() => {
-    if (!sheet) return;
-    const prev = document.activeElement as HTMLElement | null;
-    const el = sheetRef.current;
-    el?.focus();
-    const focusables = () => Array.from(el?.querySelectorAll<HTMLElement>("button, input")  ?? []).filter((x) => !(x as HTMLButtonElement).disabled);
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") return setSheet(false);
-      if (e.key !== "Tab") return;
-      const f = focusables();
-      if (!f.length) return;
-      const first = f[0];
-      const last = f[f.length - 1];
-      const at = document.activeElement;
-      if (e.shiftKey && (at === first || at === el)) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && at === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      prev?.focus?.();
-    };
-  }, [sheet]);
-
   /* ---------- telas ---------- */
   const show = (s: Screen) => {
     setScreen(s);
@@ -513,7 +453,7 @@ export default function Game() {
     speak("Prova concluída! " + endp);
     persist();
     clearGame();
-    queueGame({ familyCode: codeRef.current, mode, playersCount: names.length, hits, total });
+    queueGame({ mode, playersCount: names.length, hits, total });
     void syncNow();
   }
 
@@ -529,7 +469,6 @@ export default function Game() {
           prizeRef.current = true;
           setPrizeSeen(true);
           persist();
-          void syncNow();
         }
         setEnd((e) => {
           if (e) speak(e.say);
@@ -541,29 +480,6 @@ export default function Game() {
   useEffect(() => {
     if (ball === "done") prizeEl.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [ball]);
-
-  async function join() {
-    const c = joinVal.replace(/[^a-z0-9]/gi, "").toUpperCase();
-    if (!/^[A-HJ-NP-Z2-9]{6}$/.test(c)) {
-      setJoinMsg("O código tem 6 letras e números. Não usamos 0, O, 1 nem I.");
-      return;
-    }
-    setJoinMsg("Procurando…");
-    const remote = await fetchFamily(c);
-    if (remote === "notfound") return setJoinMsg("Não achei esse código.");
-    if (!remote) return setJoinMsg("Sem internet agora. Tente de novo mais tarde.");
-    codeRef.current = c;
-    setCode(c);
-    decksRef.current = mergeDecks(qsRef.current, decksRef.current, remote.decks);
-    if (remote.prizeSeen) {
-      prizeRef.current = true;
-      setPrizeSeen(true);
-    }
-    persist();
-    await pushFamily(c, prizeRef.current, decksRef.current);
-    setJoinMsg("Pronto! Este aparelho agora usa o código " + c + ".");
-    setJoinVal("");
-  }
 
   const setRow = (i: number, k: keyof Row, v: string) => setRows((rs) => rs.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
 
@@ -598,9 +514,6 @@ export default function Game() {
       <main ref={mainRef} tabIndex={-1}>
         {screen === "intro" && (
           <section className="screen on" id="intro">
-            <button className="gear" aria-label="Configurações" onClick={() => setSheet(true)}>
-              ⚙️
-            </button>
             <div className="title">
               <div id="rbintro">
                 <Robot talk={talk} />
@@ -880,39 +793,6 @@ export default function Game() {
       </button>
 
 
-      {sheet && (
-        <div className="sheet" role="dialog" aria-modal="true" aria-label="Configurações" ref={sheetRef} tabIndex={-1}>
-          <div className="card">
-            <h2>Configurações</h2>
-            <small>
-              Este é o código da sua família. Ele guarda o prêmio já aberto e as perguntas já usadas. Para jogar em outro celular, entre com o mesmo código lá.
-            </small>
-            <div className="code">{code ?? "······"}</div>
-            {!code && <small>O código aparece quando houver internet.</small>}
-            <small>Entrar com um código de outro aparelho:</small>
-            <div className="row">
-              <input value={joinVal} autoComplete="off" autoCapitalize="characters" aria-label="Código da família" onChange={(e) => setJoinVal(e.target.value.replace(/[^a-z0-9]/gi, "").toUpperCase().slice(0, 6))} />
-              <button onClick={join}>Entrar</button>
-            </div>
-            {joinMsg && <small className={/^Pronto/.test(joinMsg) ? "" : "err"}>{joinMsg}</small>}
-            {installEvt && (
-              <button
-                className="friendsbtn"
-                onClick={async () => {
-                  await installEvt.prompt();
-                  setInstallEvt(null);
-                }}
-              >
-                Instalar app
-              </button>
-            )}
-            {ios && <small>Para instalar no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início.</small>}
-            <button className="close" onClick={() => setSheet(false)}>
-              Fechar
-            </button>
-          </div>
-        </div>
-      )}
     </>
   );
 }
