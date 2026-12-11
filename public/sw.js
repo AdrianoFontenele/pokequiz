@@ -1,6 +1,6 @@
 /* Service worker do PokéQuiz: o app inteiro funciona offline depois da primeira visita. */
-const CACHE = "pokequiz-v3";
-const BASE = ["/", "/manifest.webmanifest", "/fundo.m4a", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/apple-touch-icon.png"];
+const CACHE = "pokequiz-v4";
+const BASE = ["/", "/manifest.webmanifest", "/fundo.m4a", "/musica-dbz.m4a", "/musica-cdz.m4a", "/musica-yyh.m4a", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/apple-touch-icon.png"];
 const ASSET_RE = /\/_next\/static\/[^"'\\\s)(<>]+/g;
 const NAV_TIMEOUT = 4000; // rede lenta: depois disso usa a cópia guardada
 

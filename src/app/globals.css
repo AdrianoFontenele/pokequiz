@@ -190,6 +190,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-o
 .tv b{font-family:var(--font-lilita);font-weight:400;font-size:1.15rem;text-align:center}
 .tv .n{position:absolute;top:6px;right:10px;font-style:normal;font-family:var(--font-lilita);font-size:1.4rem}
 .tv.on{background:var(--gold);box-shadow:0 0 0 4px #fff;transform:scale(1.04)}
+.themevote .tv:last-child:nth-child(odd){grid-column:1/-1}
 .bigemoji{font-size:6rem;line-height:1.1}
 .avatars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 14px}
 .av{font-size:1.9rem;line-height:1;padding:8px 0;border-radius:14px;background:#fff;border:3px solid var(--navy)}

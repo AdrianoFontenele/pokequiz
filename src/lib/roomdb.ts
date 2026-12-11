@@ -1,7 +1,7 @@
 import { createHash, randomBytes, randomInt } from "node:crypto";
 import { sql } from "./db";
 import { mix, shuffle, type Question } from "./game";
-import { THEME_IDS } from "./themeids";
+import { REAL_THEME_IDS, THEME_IDS } from "./themeids";
 import {
   ANSWER_GRACE_SECS,
   CODE_ALPHABET,
@@ -54,9 +54,9 @@ function newCode(): string {
 /** Sorteia as perguntas de um tema: fáceis e difíceis misturadas, sem repetir (reembaralha se pedirem mais do que existe). */
 async function drawItems(n: number, theme: string): Promise<StoredItem[] | null> {
   const rows = (await sql().query(
-    "select id, pool, question, options, answer_index, hint, explanation from questions where active and theme = $1",
-    [theme],
-  )) as { id: string; pool: "S" | "M"; question: string; options: string[]; answer_index: number; hint: string; explanation: string }[];
+    "select id, theme, pool, question, options, answer_index, hint, explanation from questions where active and theme = any($1::text[])",
+    [theme === "todos" ? REAL_THEME_IDS : [theme]],
+  )) as { id: string; theme: string; pool: "S" | "M"; question: string; options: string[]; answer_index: number; hint: string; explanation: string }[];
   const qs: Question[] = rows.map((r) => ({
     id: r.id,
     pool: r.pool,
@@ -67,11 +67,18 @@ async function drawItems(n: number, theme: string): Promise<StoredItem[] | null>
     explanation: r.explanation,
   }));
   if (qs.length < MIN_Q) return null;
+  // "todos": cada pergunta vem de um dos temas, sorteado; dentro de cada tema não repete até acabar
+  const groups = new Map<string, Question[]>();
+  rows.forEach((r, i) => groups.set(r.theme, [...(groups.get(r.theme) ?? []), qs[i]]));
+  const keys = [...groups.keys()];
+  const bags = new Map<string, Question[]>();
   const items: StoredItem[] = [];
-  let bag = shuffle(qs);
   while (items.length < n) {
-    if (!bag.length) bag = shuffle(qs);
+    const k = keys[randomInt(keys.length)];
+    let bag = bags.get(k) ?? [];
+    if (!bag.length) bag = shuffle(groups.get(k)!);
     const it = mix(bag.pop()!, 0);
+    bags.set(k, bag);
     items.push({ id: it.id, q: it.q, o: it.o, a: it.a, e: it.e });
   }
   return items;
