@@ -11,6 +11,7 @@ let mNext = 0;
 let natural = true;
 let muted = false;
 let ptVoice: SpeechSynthesisVoice | null = null;
+let gen = 0;
 let talkingCb: (on: boolean) => void = () => {};
 
 const SS: SpeechSynthesis | null = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
@@ -47,17 +48,37 @@ function talking(on: boolean) {
 }
 
 export function shush() {
+  gen++;
   if (SS) SS.cancel();
   talking(false);
 }
 
+/* Quebra o texto em frases curtas. Navegadores como o Chrome cortam falas longas
+   no meio, e fatiar também deixa o robô terminar tudo sem pressa. */
+function chunks(text: string): string[] {
+  const out: string[] = [];
+  for (const s of text.split(/(?<=[.!?…])\s+/)) {
+    let rest = s.trim();
+    while (rest.length > 160) {
+      const cut = rest.lastIndexOf(", ", 160);
+      const at = cut > 40 ? cut + 1 : rest.lastIndexOf(" ", 160);
+      out.push(rest.slice(0, at).trim());
+      rest = rest.slice(at).trim();
+    }
+    if (rest) out.push(rest);
+  }
+  return out;
+}
+
 export function speak(text: string, cb?: () => void) {
+  const mine = ++gen;
   let done = false;
   const fin = () => {
     if (done) return;
     done = true;
     talking(false);
-    if (cb) cb();
+    // se outra fala (ou o botão de silenciar) tomou a vez, esta não continua o fluxo
+    if (cb && mine === gen) cb();
   };
   if (muted || !SS) {
     setTimeout(fin, 1900);
@@ -65,16 +86,34 @@ export function speak(text: string, cb?: () => void) {
   }
   try {
     SS.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "pt-BR";
-    if (ptVoice) u.voice = ptVoice;
-    u.pitch = natural ? 1.05 : 0.6;
-    u.rate = natural ? 1 : 0.95;
-    u.onstart = () => talking(true);
-    u.onend = () => setTimeout(fin, 500);
-    u.onerror = () => setTimeout(fin, 800);
-    SS.speak(u);
-    setTimeout(fin, 9000);
+    const parts = chunks(text);
+    let started = false;
+    parts.forEach((part, i) => {
+      const u = new SpeechSynthesisUtterance(part);
+      u.lang = "pt-BR";
+      if (ptVoice) u.voice = ptVoice;
+      u.pitch = natural ? 1.05 : 0.6;
+      u.rate = natural ? 1 : 0.95;
+      u.onstart = () => {
+        started = true;
+        talking(true);
+      };
+      const last = i === parts.length - 1;
+      u.onend = () => {
+        if (last) setTimeout(fin, 500);
+      };
+      u.onerror = (e) => {
+        if (e.error === "canceled" || e.error === "interrupted") return; // fomos nós que cortamos
+        if (last) setTimeout(fin, 800);
+      };
+      SS.speak(u);
+    });
+    // se a voz nunca começar (bloqueada pelo navegador), segue sem travar o jogo
+    setTimeout(() => {
+      if (!started) fin();
+    }, 3000);
+    // rede de segurança proporcional ao tamanho do texto, nunca corta uma fala em andamento
+    setTimeout(fin, 6000 + text.length * 110);
   } catch {
     setTimeout(fin, 1900);
   }
