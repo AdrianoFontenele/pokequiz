@@ -28,7 +28,7 @@ const schema = readFileSync("db/schema.sql", "utf8")
 for (const stmt of schema) await sql.query(stmt);
 console.log("Schema aplicado.");
 
-const perguntas = JSON.parse(readFileSync("PokeQuiz_arquivos/perguntas.json", "utf8"));
+const perguntas = JSON.parse(readFileSync("src/data/perguntas.json", "utf8"));
 for (const q of perguntas) {
   await sql.query(
     `insert into questions (id, pool, question, options, answer_index, hint, explanation)

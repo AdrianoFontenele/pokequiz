@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
 import { gameSchema } from "@/lib/family";
-import { limited } from "@/lib/ratelimit";
+import { limited, notJson } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
   if (await limited(req, "games", 30)) return NextResponse.json({ error: "muitas" }, { status: 429 });
+  if (notJson(req)) return NextResponse.json({ error: "tipo_invalido" }, { status: 415 });
   let json: unknown;
   try {
     json = await req.json();

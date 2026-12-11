@@ -22,3 +22,8 @@ export async function limited(req: Request, scope: string, max: number): Promise
     return false; // se o limitador falhar, não derruba o jogo
   }
 }
+
+/** Só aceita JSON de verdade: bloqueia o POST "simples" de outros sites (text/plain, sem preflight). */
+export function notJson(req: Request): boolean {
+  return !(req.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json");
+}

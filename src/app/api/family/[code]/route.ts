@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
 import { codeSchema, familyPutSchema } from "@/lib/family";
-import { limited } from "@/lib/ratelimit";
+import { limited, notJson } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
 
 type Ctx = { params: Promise<{ code: string }> };
 
-export async function GET(_req: Request, ctx: Ctx) {
+export async function GET(req: Request, ctx: Ctx) {
+  if (await limited(req, "get", 120)) return NextResponse.json({ error: "muitas" }, { status: 429 });
   const parsed = codeSchema.safeParse((await ctx.params).code.toUpperCase());
   if (!parsed.success) return NextResponse.json({ error: "codigo_invalido" }, { status: 400 });
   try {
@@ -26,6 +27,7 @@ export async function GET(_req: Request, ctx: Ctx) {
 
 export async function PUT(req: Request, ctx: Ctx) {
   if (await limited(req, "put", 60)) return NextResponse.json({ error: "muitas" }, { status: 429 });
+  if (notJson(req)) return NextResponse.json({ error: "tipo_invalido" }, { status: 415 });
   const code = codeSchema.safeParse((await ctx.params).code.toUpperCase());
   if (!code.success) return NextResponse.json({ error: "codigo_invalido" }, { status: 400 });
   let json: unknown;

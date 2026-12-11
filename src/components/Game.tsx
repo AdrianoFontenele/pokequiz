@@ -7,8 +7,12 @@ import {
   BUNDLED,
   GLY,
   TIME,
+  K,
   buildOrder,
+  clearGame,
   clearLocal,
+  listNames,
+  loadGame,
   loadLocal,
   medal,
   mergeDecks,
@@ -16,14 +20,16 @@ import {
   points,
   posLabel,
   rankMessage,
+  saveGame,
   saveLocal,
   type Decks,
   type Item,
   type Player,
   type Question,
+  type SavedGame,
 } from "@/lib/game";
 import { audioInit, burst, isMuted, isNatural, musicStart, onTalking, sfx, shush, speak, toggleMute, toggleNatural } from "@/lib/sound";
-import { createFamily, fetchFamily, loadQuestions, postGame, pushFamily } from "@/lib/sync";
+import { createFamily, fetchFamily, flushGames, loadQuestions, pushFamily, queueGame } from "@/lib/sync";
 
 type Mode = "duo" | "friends";
 type Screen = "intro" | "setup" | "game" | "end";
@@ -81,6 +87,7 @@ export default function Game() {
   const [joinVal, setJoinVal] = useState("");
   const [installEvt, setInstallEvt] = useState<InstallEvt | null>(null);
   const [ios, setIos] = useState(false);
+  const [saved, setSaved] = useState<SavedGame | null>(null);
 
   const gRef = useRef<G | null>(null);
   const qsRef = useRef<Question[]>(BUNDLED);
@@ -97,12 +104,28 @@ export default function Game() {
   const prizeEl = useRef<HTMLDivElement>(null);
   const splashClick = useRef<(() => void) | null>(null);
   const answerRef = useRef<(i: number) => void>(() => {});
+  const splashAt = useRef(0);
+  const mainRef = useRef<HTMLElement>(null);
+  const splashEl = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
 
   const commit = (next: G) => {
     gRef.current = next;
     setG(next);
   };
-  const persist = () => saveLocal({ decks: decksRef.current, prizeSeen: prizeRef.current, code: codeRef.current });
+  // outra aba pode ter aberto a Pokébola: o "prêmio já visto" nunca volta de true para false
+  const readPrize = useCallback(() => {
+    try {
+      if (!prizeRef.current && localStorage.getItem(K.prize) === "1") {
+        prizeRef.current = true;
+        setPrizeSeen(true);
+      }
+    } catch {}
+  }, []);
+  const persist = useCallback(() => {
+    readPrize();
+    saveLocal({ decks: decksRef.current, prizeSeen: prizeRef.current, code: codeRef.current });
+  }, [readPrize]);
 
   /* ---------- sincronização (em segundo plano, nunca bloqueia o jogo) ---------- */
   const syncChain = useRef<Promise<void>>(Promise.resolve());
@@ -125,7 +148,8 @@ export default function Game() {
       persist();
     }
     if (remote !== "notfound") await pushFamily(codeRef.current, prizeRef.current, decksRef.current);
-  }, []);
+    await flushGames(codeRef.current);
+  }, [persist]);
   // Uma sincronização por vez: evita criar duas famílias ou sobrepor escritas.
   const syncNow = useCallback(() => {
     syncChain.current = syncChain.current.then(runSync).catch(() => {});
@@ -134,13 +158,17 @@ export default function Game() {
 
   useEffect(() => {
     queueMicrotask(() => {
-      if (location.hash === "#reiniciar") clearLocal();
+      if (location.hash === "#reiniciar") {
+        clearLocal();
+        clearGame();
+      }
       const l = loadLocal();
       decksRef.current = l.decks;
       prizeRef.current = l.prizeSeen;
       codeRef.current = l.code;
       setPrizeSeen(l.prizeSeen);
       setCode(l.code);
+      setSaved(loadGame());
       const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
       setIos(/iPhone|iPad|iPod/.test(navigator.userAgent) && !standalone);
       setReady(true);
@@ -155,16 +183,62 @@ export default function Game() {
       e.preventDefault();
       setInstallEvt(e as InstallEvt);
     };
+    // M4: outra aba mudou o prêmio ou o baralho
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === K.prize && e.newValue === "1" && !prizeRef.current) {
+        prizeRef.current = true;
+        setPrizeSeen(true);
+      }
+      if (e.key === K.decks) decksRef.current = mergeDecks(qsRef.current, decksRef.current, loadLocal().decks);
+    };
+    window.addEventListener("storage", onStorage);
     window.addEventListener("online", online);
     window.addEventListener("beforeinstallprompt", beforeInstall);
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
       void navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
     return () => {
+      window.removeEventListener("storage", onStorage);
       window.removeEventListener("online", online);
       window.removeEventListener("beforeinstallprompt", beforeInstall);
     };
   }, [syncNow]);
+
+  // M6: a cada troca de tela o foco vai para o conteúdo (leitor de tela e teclado)
+  useEffect(() => {
+    if (ready) mainRef.current?.focus({ preventScroll: true });
+  }, [screen, ready]);
+  useEffect(() => {
+    if (splash) splashEl.current?.focus({ preventScroll: true });
+  }, [splash]);
+  useEffect(() => {
+    if (!sheet) return;
+    const prev = document.activeElement as HTMLElement | null;
+    const el = sheetRef.current;
+    el?.focus();
+    const focusables = () => Array.from(el?.querySelectorAll<HTMLElement>("button, input")  ?? []).filter((x) => !(x as HTMLButtonElement).disabled);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setSheet(false);
+      if (e.key !== "Tab") return;
+      const f = focusables();
+      if (!f.length) return;
+      const first = f[0];
+      const last = f[f.length - 1];
+      const at = document.activeElement;
+      if (e.shiftKey && (at === first || at === el)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && at === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      prev?.focus?.();
+    };
+  }, [sheet]);
 
   /* ---------- telas ---------- */
   const show = (s: Screen) => {
@@ -198,6 +272,7 @@ export default function Game() {
     stopTimer();
     resetBar();
     setSplash({ h, p, cls });
+    splashAt.current = Date.now();
     let skipped = false;
     const go = () => {
       setSplash(null);
@@ -208,6 +283,7 @@ export default function Game() {
       if (!skipped) go();
     });
     splashClick.current = () => {
+      if (Date.now() - splashAt.current < 700) return; // toque duplo em "Próxima" não pula a vez do próximo
       skipped = true;
       shush();
       go();
@@ -225,7 +301,10 @@ export default function Game() {
       p = (cur.mode === "duo" ? "Matias joga logo depois. " : "") + "Boa sorte, treinadores!";
     } else {
       h = cur.mode === "duo" ? (it.p ? "Agora é a vez do " + n + "!" : "Sua vez, " + n + "!") : "Agora é a vez de " + n + "!";
-      p = "Vocês estão indo bem! Já são " + tot + " pontos e " + cur.hits + " " + (cur.hits === 1 ? "acerto" : "acertos") + ".";
+      p =
+        cur.hits === 0
+          ? "Ainda sem acertos, mas dá tempo de virar o jogo!"
+          : "Vocês estão indo bem! Já são " + tot + " pontos e " + cur.hits + " " + (cur.hits === 1 ? "acerto" : "acertos") + ".";
     }
     showSplash(h, p, it.p % 2 ? "p2" : "", h + ". " + p, done);
   }
@@ -241,7 +320,39 @@ export default function Game() {
     } else turn();
   }
 
+  function snapshot(cur: G) {
+    saveGame({ mode: cur.mode, list: lastList.current, order: cur.order, qi: cur.qi, score: cur.score, prev: cur.prev, hits: cur.hits });
+  }
+
+  function resume() {
+    if (!saved) return;
+    audioInit();
+    void musicStart();
+    lastList.current = saved.list;
+    lastMode.current = saved.mode;
+    rulesSeen.current = true;
+    const next: G = {
+      mode: saved.mode,
+      names: saved.list.map((x) => x.n),
+      order: saved.order,
+      qi: saved.qi,
+      score: saved.score,
+      prev: saved.prev,
+      hits: saved.hits,
+      tries: 0,
+      locked: false,
+      disabled: [],
+      right: -1,
+      fb: null,
+    };
+    setSaved(null);
+    commit(next);
+    show("game");
+    ask(next);
+  }
+
   function startGame(list: Player[], mode: Mode) {
+    setSaved(null);
     audioInit();
     void musicStart();
     lastList.current = list;
@@ -268,6 +379,7 @@ export default function Game() {
       fb: null,
     };
     commit(next);
+    snapshot(next);
     show("game");
     ask(next);
   }
@@ -301,7 +413,7 @@ export default function Game() {
 
   function answer(i: number) {
     const cur = gRef.current;
-    if (!cur || cur.locked) return;
+    if (!cur || cur.locked || cur.fb?.retry) return;
     const it = cur.order[cur.qi];
     const who = cur.names[it.p];
     stopTimer();
@@ -357,11 +469,13 @@ export default function Game() {
     else {
       const nx: G = { ...cur, qi, tries: 0, locked: false, prev: cur.score.slice(), disabled: [], right: -1, fb: null };
       commit(nx);
+      snapshot(nx);
       ask(nx);
     }
   }
 
   function finish(cur: G) {
+    readPrize();
     show("end");
     const { score, names, mode, hits } = cur;
     const total = cur.order.length;
@@ -382,7 +496,7 @@ export default function Game() {
         msg = PRIZE_MSG;
       } else msg = "Vocês mandaram muito bem na prova do Professor Carvalhobot. Joguem de novo ou chamem os amiguinhos!";
     } else {
-      txt = (win.length > 1 ? "Empate entre " + win.map((i) => names[i]).join(" e ") + "!" : names[win[0]] + " venceu a prova!") + " Todos abrem a Pokébola.";
+      txt = (win.length > 1 ? "Empate entre " + listNames(win.map((i) => names[i])) + "!" : names[win[0]] + " venceu a prova!") + " Todos abrem a Pokébola.";
     }
     const endp = txt + " Vocês acertaram " + hits + " de " + total + ".";
     setEnd({
@@ -398,7 +512,9 @@ export default function Game() {
     setBall("idle");
     speak("Prova concluída! " + endp);
     persist();
-    void postGame({ familyCode: codeRef.current, mode, playersCount: names.length, hits, total }).then(() => syncNow());
+    clearGame();
+    queueGame({ familyCode: codeRef.current, mode, playersCount: names.length, hits, total });
+    void syncNow();
   }
 
   function openBall() {
@@ -427,9 +543,9 @@ export default function Game() {
   }, [ball]);
 
   async function join() {
-    const c = joinVal.trim().toUpperCase();
+    const c = joinVal.replace(/[^a-z0-9]/gi, "").toUpperCase();
     if (!/^[A-HJ-NP-Z2-9]{6}$/.test(c)) {
-      setJoinMsg("O código tem 6 letras e números.");
+      setJoinMsg("O código tem 6 letras e números. Não usamos 0, O, 1 nem I.");
       return;
     }
     setJoinMsg("Procurando…");
@@ -457,32 +573,29 @@ export default function Game() {
 
   return (
     <>
-      <div className={"splash" + (splash ? " on" : "")} id="splash" onClick={() => splashClick.current?.()}>
+      <div
+        ref={splashEl}
+        className={"splash" + (splash ? " on" : "")}
+        id="splash"
+        role="button"
+        tabIndex={splash ? 0 : -1}
+        aria-hidden={!splash}
+        aria-label={splash ? splash.h + ". " + splash.p + " Toque para continuar." : undefined}
+        onClick={() => splashClick.current?.()}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            splashClick.current?.();
+          }
+        }}
+      >
         <div id="rbsplash">
           <Robot cls="big" talk={talk} />
         </div>
         <h2 className={splash?.cls ?? ""}>{splash?.h}</h2>
         <p>{splash?.p}</p>
       </div>
-      <button
-        className="mute"
-        aria-label="Ligar ou desligar a voz do professor"
-        onClick={() => {
-          setMuted(toggleMute());
-        }}
-      >
-        {muted || isMuted() ? "🔇" : "🔊"}
-      </button>
-      <button
-        className="mute vox"
-        onClick={() => {
-          setNatural(toggleNatural());
-        }}
-      >
-        {natural && isNatural() ? "Voz: natural" : "Voz: robô"}
-      </button>
-
-      <main>
+      <main ref={mainRef} tabIndex={-1}>
         {screen === "intro" && (
           <section className="screen on" id="intro">
             <button className="gear" aria-label="Configurações" onClick={() => setSheet(true)}>
@@ -527,8 +640,13 @@ export default function Game() {
               <p className="hint">
                 Quatro perguntas para cada um. Os pontos vêm da resposta certa e da velocidade. Quem tiver mais pontos será o campeão. Errou? Tem mais uma chance.
               </p>
+              {saved && (
+                <button className="cta gold" onClick={resume}>
+                  Continuar a partida
+                </button>
+              )}
               <button className="cta" onClick={start}>
-                {prizeSeen ? "Jogar com Sofia e Matias" : "Começar a prova"}
+                {prizeSeen ? (saved ? "Nova partida com Sofia e Matias" : "Jogar com Sofia e Matias") : saved ? "Nova partida" : "Começar a prova"}
               </button>
               {prizeSeen && (
                 <button className="friendsbtn" onClick={openSetup}>
@@ -627,8 +745,8 @@ export default function Game() {
               {cur.o.map((t, i) => (
                 <button
                   key={i}
-                  className={"opt" + (g.locked ? (i !== g.right ? " dim" : " right") : g.disabled.includes(i) ? " dim" : "")}
-                  disabled={g.disabled.includes(i)}
+                  className={"opt" + (g.locked ? (i !== g.right ? " dim" : " right") : g.disabled.includes(i) || g.fb?.retry ? " dim" : "")}
+                  disabled={g.disabled.includes(i) || !!g.fb?.retry}
                   onClick={() => answer(i)}
                 >
                   <span className="g" aria-hidden="true">
@@ -637,6 +755,9 @@ export default function Game() {
                   <span>{t}</span>
                 </button>
               ))}
+            </div>
+            <div className="sr" role="status" aria-live="polite">
+              {g.fb ? g.fb.title + ". " + g.fb.text : ""}
             </div>
             <div className={"fb" + (g.fb ? " on " + (g.fb.ok ? "ok" : "no") : "")} id="fb">
               <div id="rbfb">
@@ -725,14 +846,42 @@ export default function Game() {
                 >
                   {g?.mode === "duo" ? "Jogar de novo com Sofia e Matias" : "Jogar de novo com os mesmos"}
                 </button>
+                <button
+                  className="again"
+                  onClick={() => {
+                    shush();
+                    show("intro");
+                  }}
+                >
+                  Início
+                </button>
               </>
             )}
           </section>
         )}
       </main>
 
+      <button
+        className="mute"
+        aria-label="Ligar ou desligar a voz do professor"
+        onClick={() => {
+          setMuted(toggleMute());
+        }}
+      >
+        {muted || isMuted() ? "🔇" : "🔊"}
+      </button>
+      <button
+        className="mute vox"
+        onClick={() => {
+          setNatural(toggleNatural());
+        }}
+      >
+        {natural && isNatural() ? "Voz: natural" : "Voz: robô"}
+      </button>
+
+
       {sheet && (
-        <div className="sheet" role="dialog" aria-modal="true" aria-label="Configurações">
+        <div className="sheet" role="dialog" aria-modal="true" aria-label="Configurações" ref={sheetRef} tabIndex={-1}>
           <div className="card">
             <h2>Configurações</h2>
             <small>
@@ -742,7 +891,7 @@ export default function Game() {
             {!code && <small>O código aparece quando houver internet.</small>}
             <small>Entrar com um código de outro aparelho:</small>
             <div className="row">
-              <input value={joinVal} maxLength={6} autoComplete="off" aria-label="Código da família" onChange={(e) => setJoinVal(e.target.value)} />
+              <input value={joinVal} autoComplete="off" autoCapitalize="characters" aria-label="Código da família" onChange={(e) => setJoinVal(e.target.value.replace(/[^a-z0-9]/gi, "").toUpperCase().slice(0, 6))} />
               <button onClick={join}>Entrar</button>
             </div>
             {joinMsg && <small className={/^Pronto/.test(joinMsg) ? "" : "err"}>{joinMsg}</small>}
