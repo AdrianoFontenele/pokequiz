@@ -68,6 +68,11 @@ alter table room_players add column if not exists again boolean;
 
 alter table room_players add column if not exists vote text;
 
+-- id público (aparece no estado da sala) separado do id secreto do jogador (que age em nome dele)
+alter table room_players add column if not exists pub text not null default substr(md5(random()::text || clock_timestamp()::text), 1, 10);
+
+alter table room_players add column if not exists is_host boolean not null default false;
+
 alter table room_players add column if not exists avatar text not null default '';
 
 create table if not exists room_answers (

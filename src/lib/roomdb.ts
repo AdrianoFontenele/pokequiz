@@ -39,7 +39,7 @@ type Raw = {
   vote_round: number;
   picked_theme: string | null;
   picked_tie: boolean;
-  players: { id: string; nick: string; avatar: string; score: number; prev: number; hits: number; again: boolean | null; vote: string | null }[];
+  players: { id: string; pub: string; nick: string; avatar: string; score: number; prev: number; hits: number; again: boolean | null; vote: string | null }[];
   answers: { player: string; choice: number; points: number; correct: boolean }[];
 };
 
@@ -110,7 +110,7 @@ async function fetchRaw(code: string): Promise<Raw | null> {
             extract(epoch from (now() - r.phase_started_at)) * 1000 as el,
             extract(epoch from (now() - r.started_at)) * 1000 as since,
             case when r.phase in ('question','reveal','ranking') then r.items -> r.round else null end as item,
-            (select coalesce(json_agg(json_build_object('id', p.id, 'nick', p.nick, 'avatar', p.avatar, 'score', p.score, 'prev', p.prev_score, 'hits', p.hits, 'again', p.again, 'vote', p.vote)
+            (select coalesce(json_agg(json_build_object('id', p.id, 'pub', p.pub, 'nick', p.nick, 'avatar', p.avatar, 'score', p.score, 'prev', p.prev_score, 'hits', p.hits, 'again', p.again, 'vote', p.vote)
                                       order by p.score desc, p.nick), '[]'::json)
                from room_players p where p.room = r.code) as players,
             (select coalesce(json_agg(json_build_object('player', a.player, 'choice', a.choice, 'points', a.points, 'correct', a.correct)), '[]'::json)
@@ -240,8 +240,10 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
   if (Math.random() < 0.02) await sql().query("delete from rooms where expires_at < now()");
 
   const host = !!viewer.hostToken && hash(viewer.hostToken) === raw.host_hash;
-  const all: PubPlayer[] = raw.players.map((p) => ({ id: p.id, nick: p.nick, avatar: p.avatar, score: p.score, prev: p.prev, hits: p.hits }));
-  const meRow = viewer.playerId ? all.find((p) => p.id === viewer.playerId) : undefined;
+  // o id secreto nunca sai do servidor: a lista de jogadores usa só o id público
+  const all: PubPlayer[] = raw.players.map((p) => ({ id: p.pub, nick: p.nick, avatar: p.avatar, score: p.score, prev: p.prev, hits: p.hits }));
+  const meRaw = viewer.playerId ? raw.players.find((p) => p.id === viewer.playerId) : undefined;
+  const meRow = meRaw ? all.find((p) => p.id === meRaw.pub) : undefined;
   const base: RoomState = {
     phase: raw.phase,
     round: raw.round,
@@ -267,8 +269,7 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
   if (raw.phase === "theme") {
     const candidates = (raw.candidates ?? THEME_IDS.join(",")).split(",");
     const counts = Object.fromEntries(candidates.map((c) => [c, raw.players.filter((p) => p.vote === c).length]));
-    const mine = viewer.playerId ? raw.players.find((p) => p.id === viewer.playerId) : undefined;
-    base.themeVote = { candidates, round: raw.vote_round, counts, myVote: mine?.vote ?? null };
+    base.themeVote = { candidates, round: raw.vote_round, counts, myVote: meRaw?.vote ?? null };
   }
   if (raw.phase === "picked") base.picked = { theme: raw.picked_theme ?? raw.theme, tie: raw.picked_tie };
 
@@ -297,13 +298,14 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
     const top = all.slice(0, TOP_N);
     base.players = meRow && !top.some((p) => p.id === meRow.id) ? [...top, meRow] : top;
   }
-  if (meRow) {
-    const mine = raw.answers.find((a) => a.player === meRow.id);
+  if (meRow && meRaw) {
+    const mine = raw.answers.find((a) => a.player === meRaw.id);
     const scores = all.map((p) => p.score);
     base.me = {
+      pub: meRow.id,
       nick: meRow.nick,
       avatar: meRow.avatar,
-      again: raw.players.find((p) => p.id === meRow.id)?.again ?? null,
+      again: meRaw.again ?? null,
       score: meRow.score,
       prev: meRow.prev,
       hits: meRow.hits,
@@ -316,7 +318,7 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
   return base;
 }
 
-export async function joinRoom(code: string, nick: string, avatar: string): Promise<{ id: string } | "missing" | "closed" | "full" | "taken"> {
+export async function joinRoom(code: string, nick: string, avatar: string, isHost = false): Promise<{ id: string } | "missing" | "closed" | "full" | "taken"> {
   const db = sql();
   const r = (await db.query(
     "select phase, (select count(*) from room_players where room = $1)::int as n from rooms where code = $1",
@@ -327,8 +329,8 @@ export async function joinRoom(code: string, nick: string, avatar: string): Prom
   if (r[0].n >= MAX_PLAYERS) return "full";
   const id = randomBytes(12).toString("hex");
   const ins = (await db.query(
-    "insert into room_players (room, id, nick, avatar) values ($1, $2, $3, $4) on conflict do nothing returning id",
-    [code, id, nick, avatar],
+    "insert into room_players (room, id, nick, avatar, is_host) values ($1, $2, $3, $4, $5) on conflict do nothing returning id",
+    [code, id, nick, avatar, isHost],
   )) as unknown[];
   return ins.length ? { id } : "taken";
 }
@@ -355,6 +357,13 @@ export async function answer(code: string, playerId: string, round: number, choi
     [code, playerId, round, choice, ROUND_SECS, ANSWER_GRACE_SECS],
   )) as unknown[];
   return rows.length > 0;
+}
+
+/** Sair da sala em qualquer fase: o jogador some do servidor (apelido e vaga liberados) e a rodada pode fechar sem ele. */
+export async function leaveRoom(code: string, playerId: string): Promise<boolean> {
+  const r = (await sql().query("delete from room_players where room = $1 and id = $2 returning id", [code, playerId])) as unknown[];
+  if (r.length) await getState(code, {});
+  return r.length > 0;
 }
 
 /** Quem quer jogar de novo fica; quem não quer sai da sala (o apelido some junto). */
@@ -393,14 +402,15 @@ export async function hostAction(code: string, token: string, action: HostAction
   if (action === "end") {
     await db.query("delete from rooms where code = $1", [code]);
   } else if (action === "continue") {
-    // segue só com quem já disse que quer jogar de novo (os que não responderam saem)
+    // segue só com quem já disse que quer jogar de novo (os que não responderam saem). O criador, que está apertando o botão, conta como quem quer.
+    await db.query("update room_players set again = true where room = $1 and is_host and exists (select 1 from rooms where code = $1 and phase = 'final')", [code]);
     await db.query(
       "delete from room_players where room = $1 and again is not true and exists (select 1 from room_players where room = $1 and again = true) and exists (select 1 from rooms where code = $1 and phase = 'final')",
       [code],
     );
     await getState(code, {});
   } else if (action === "kick" && playerId) {
-    await db.query("delete from room_players where room = $1 and id = $2", [code, playerId]);
+    await db.query("delete from room_players where room = $1 and pub = $2", [code, playerId]); // o criador conhece só o id público
   } else if (action === "start") {
     await db.query(
       `update rooms set phase = 'intro', round = 0, phase_started_at = now(), started_at = now()
