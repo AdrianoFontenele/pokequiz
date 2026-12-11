@@ -65,9 +65,9 @@ type InstallEvt = Event & { prompt: () => Promise<void> };
 const STORY =
   "Oi, Sofia e Matias! Eu sou o Carvalhobot. Muito tempo atrás, o Professor Carvalho, o pesquisador de Pokémon, ficou sem tempo de aplicar as provas dos novos treinadores. Então ele juntou peças, uma faísca de energia do Pikachu e muita curiosidade, e criou um ajudante: eu! Minha missão é fazer a prova e abrir a Pokébola do prêmio pra quem mostrar que merece. Hoje a missão é de vocês!";
 const PRIZE_MSG =
-  "Vocês ganharam! O prêmio já está na conta da mamãe. Agora é só ir com ela na loja de cartinhas de Pokémon e comprar as cartas de vocês. Que venham as melhores cartas e muita sorte!";
+  "Vocês ganharam! O prêmio já está na conta do papai e da mamãe. Agora é só ir com o papai e a mamãe na loja de cartinhas de Pokémon e comprar as cartas de vocês. Que venham as melhores cartas e muita sorte!";
 const PRIZE_SAY =
-  "Parabéns, Sofia e Matias! Vocês ganharam! E como prêmio, cento e cinquenta reais para cada um. O prêmio já está na conta da mamãe. Agora é só vocês irem junto com ela na loja de cartinhas de Pokémon e comprar as cartas de vocês. Que vocês consigam as melhores cartas e tenham muita sorte. Parabéns e feliz aniversário! Agora aproveite o jogo e jogue com seus amiguinhos!";
+  "Parabéns, Sofia e Matias! Vocês ganharam! E como prêmio, cento e cinquenta reais para cada um. O prêmio já está na conta do papai e da mamãe. Agora é só vocês irem junto com o papai e a mamãe na loja de cartinhas de Pokémon e comprar as cartas de vocês. Que vocês consigam as melhores cartas e tenham muita sorte. Parabéns e feliz aniversário! Agora aproveite o jogo e jogue com seus amiguinhos!";
 
 export default function Game() {
   const [ready, setReady] = useState(false);
@@ -256,7 +256,7 @@ export default function Game() {
       rulesSeen.current = true;
       const p =
         "São quatro perguntas para cada um. Os pontos vêm da resposta certa e da velocidade na escolha. Quem tiver mais pontos será o campeão! " +
-        (cur.mode === "duo" ? "Mamãe, ajude o Matias na leitura da pergunta." : "Se precisar, peça ajuda a um adulto para ler a pergunta.");
+        (cur.mode === "duo" ? "Papai e mamãe, ajudem o Matias na leitura da pergunta." : "Se precisar, peça ajuda a um adulto para ler a pergunta.");
       showSplash("Como funciona", p, "", "Como funciona. " + p, turn);
     } else turn();
   }
