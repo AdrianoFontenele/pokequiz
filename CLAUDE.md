@@ -9,9 +9,10 @@ App web público e instalável (PWA) de quiz de Pokémon, feito para o aniversá
 - Sem autenticação, sem analytics, sem cookies de terceiros.
 
 ## Produção
-- URL: https://pokequiz-poke-quiz1.vercel.app (Vercel, equipe `PokeQuiz`, projeto `pokequiz`, região gru1). SSO desativado de propósito: o app abre sem login.
+- URL oficial: https://pokequiz.head-sys.com (CNAME no Cloudflare, sem proxy, para a Vercel; TXT `_vercel` de verificação). Também respondem `pokequiz-poke-quiz1.vercel.app` e `pokequiz-pied.vercel.app`. Vercel: equipe `PokeQuiz`, projeto `pokequiz`, região gru1. SSO desativado de propósito: o app abre sem login.
+- O DNS de `head-sys.com` é no Cloudflare e só o Adriano mexe nele.
 - Deploy: push na `main` publica em produção (repositório GitHub `AdrianoFontenele/pokequiz`).
-- QR Code: `public/qr-missao-treinador.png` (e `.svg`). Para refazer: `npm run qr -- <url>` e rasterizar o SVG.
+- QR Code: `public/qr-missao-treinador.png` (e `.svg`). Aponta para o domínio oficial. Para refazer: `npm run qr -- <url>` e rasterizar o SVG.
 
 ## Onde está o contexto
 - Prompt e material originais: `PokeQuiz_arquivos/` (`PROMPT_Claude_Code.md`, `referencia/`, `icones/`, `perguntas.json`). Não editar; é a fonte da verdade.
