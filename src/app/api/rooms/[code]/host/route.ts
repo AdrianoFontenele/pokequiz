@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { notJson } from "@/lib/ratelimit";
+import { limited, notJson } from "@/lib/ratelimit";
 import { ROOM_CODE_RE } from "@/lib/room";
 import { hostAction } from "@/lib/roomdb";
 
@@ -10,6 +10,7 @@ type Ctx = { params: Promise<{ code: string }> };
 const body = z.object({ action: z.enum(["start", "skip", "end", "kick", "continue"]), playerId: z.string().max(40).optional() });
 
 export async function POST(req: Request, ctx: Ctx) {
+  if (await limited(req, "act", 600)) return NextResponse.json({ error: "muitas" }, { status: 429 });
   if (notJson(req)) return NextResponse.json({ error: "tipo_invalido" }, { status: 415 });
   const code = (await ctx.params).code.toUpperCase();
   const token = req.headers.get("x-host-token") ?? "";

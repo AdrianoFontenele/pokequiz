@@ -21,6 +21,7 @@ export async function POST(req: Request, ctx: Ctx) {
   try {
     const r = await joinRoom(code, nick, parsed.data.avatar);
     if (r === "missing") return NextResponse.json({ error: "nao_encontrado" }, { status: 404 });
+    if (r === "started") return NextResponse.json({ error: "ja_comecou" }, { status: 409 });
     if (r === "closed") return NextResponse.json({ error: "sala_encerrada" }, { status: 409 });
     if (r === "full") return NextResponse.json({ error: "sala_cheia" }, { status: 409 });
     if (r === "taken") return NextResponse.json({ error: "apelido_em_uso" }, { status: 409 });
