@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { limited, notJson } from "@/lib/ratelimit";
 import { MAX_Q, MIN_Q, cleanNick, isAvatar } from "@/lib/room";
-import { THEME_IDS } from "@/lib/themes";
+import { THEME_IDS } from "@/lib/themeids";
 import { createRoom, joinRoom } from "@/lib/roomdb";
 
 export const runtime = "nodejs";

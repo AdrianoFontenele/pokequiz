@@ -7,7 +7,7 @@ import { hostAction } from "@/lib/roomdb";
 export const runtime = "nodejs";
 
 type Ctx = { params: Promise<{ code: string }> };
-const body = z.object({ action: z.enum(["start", "skip", "end", "kick"]), playerId: z.string().max(40).optional() });
+const body = z.object({ action: z.enum(["start", "skip", "end", "kick", "continue"]), playerId: z.string().max(40).optional() });
 
 export async function POST(req: Request, ctx: Ctx) {
   if (notJson(req)) return NextResponse.json({ error: "tipo_invalido" }, { status: 415 });

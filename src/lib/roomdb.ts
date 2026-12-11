@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomInt } from "node:crypto";
 import { sql } from "./db";
 import { mix, shuffle, type Question } from "./game";
+import { THEME_IDS } from "./themeids";
 import {
   ANSWER_GRACE_SECS,
   CODE_ALPHABET,
@@ -11,6 +12,7 @@ import {
   PHASE_MS,
   RANK_MS,
   REVEAL_MS,
+  THEME_VOTE_MS,
   ROUND_SECS,
   TOP_N,
   rankOf,
@@ -33,7 +35,11 @@ type Raw = {
   item: StoredItem | null;
   host_hash: string;
   theme: string;
-  players: { id: string; nick: string; avatar: string; score: number; prev: number; hits: number }[];
+  candidates: string | null;
+  vote_round: number;
+  picked_theme: string | null;
+  picked_tie: boolean;
+  players: { id: string; nick: string; avatar: string; score: number; prev: number; hits: number; again: boolean | null; vote: string | null }[];
   answers: { player: string; choice: number; points: number; correct: boolean }[];
 };
 
@@ -45,11 +51,9 @@ function newCode(): string {
   return c;
 }
 
-export async function createRoom(total: number, theme = "pokemon"): Promise<{ code: string; hostToken: string } | null> {
-  const n = Math.min(MAX_Q, Math.max(MIN_Q, Math.floor(total)));
-  const db = sql();
-  await db.query("delete from rooms where expires_at < now()");
-  const rows = (await db.query(
+/** Sorteia as perguntas de um tema: fáceis e difíceis misturadas, sem repetir (reembaralha se pedirem mais do que existe). */
+async function drawItems(n: number, theme: string): Promise<StoredItem[] | null> {
+  const rows = (await sql().query(
     "select id, pool, question, options, answer_index, hint, explanation from questions where active and theme = $1",
     [theme],
   )) as { id: string; pool: "S" | "M"; question: string; options: string[]; answer_index: number; hint: string; explanation: string }[];
@@ -63,7 +67,6 @@ export async function createRoom(total: number, theme = "pokemon"): Promise<{ co
     explanation: r.explanation,
   }));
   if (qs.length < MIN_Q) return null;
-  // sorteio: fáceis e difíceis misturados, sem repetir; se pedirem mais do que existe, reembaralha
   const items: StoredItem[] = [];
   let bag = shuffle(qs);
   while (items.length < n) {
@@ -71,6 +74,15 @@ export async function createRoom(total: number, theme = "pokemon"): Promise<{ co
     const it = mix(bag.pop()!, 0);
     items.push({ id: it.id, q: it.q, o: it.o, a: it.a, e: it.e });
   }
+  return items;
+}
+
+export async function createRoom(total: number, theme = "pokemon"): Promise<{ code: string; hostToken: string } | null> {
+  const n = Math.min(MAX_Q, Math.max(MIN_Q, Math.floor(total)));
+  const db = sql();
+  await db.query("delete from rooms where expires_at < now()");
+  const items = await drawItems(n, theme);
+  if (!items) return null;
   for (let i = 0; i < 5; i++) {
     const code = newCode();
     const hostToken = randomBytes(16).toString("hex");
@@ -87,11 +99,11 @@ export async function createRoom(total: number, theme = "pokemon"): Promise<{ co
 
 async function fetchRaw(code: string): Promise<Raw | null> {
   const rows = (await sql().query(
-    `select r.phase, r.round, r.total, r.host_hash, r.theme,
+    `select r.phase, r.round, r.total, r.host_hash, r.theme, r.candidates, r.vote_round, r.picked_theme, r.picked_tie,
             extract(epoch from (now() - r.phase_started_at)) * 1000 as el,
             extract(epoch from (now() - r.started_at)) * 1000 as since,
             case when r.phase in ('question','reveal','ranking') then r.items -> r.round else null end as item,
-            (select coalesce(json_agg(json_build_object('id', p.id, 'nick', p.nick, 'avatar', p.avatar, 'score', p.score, 'prev', p.prev_score, 'hits', p.hits)
+            (select coalesce(json_agg(json_build_object('id', p.id, 'nick', p.nick, 'avatar', p.avatar, 'score', p.score, 'prev', p.prev_score, 'hits', p.hits, 'again', p.again, 'vote', p.vote)
                                       order by p.score desc, p.nick), '[]'::json)
                from room_players p where p.room = r.code) as players,
             (select coalesce(json_agg(json_build_object('player', a.player, 'choice', a.choice, 'points', a.points, 'correct', a.correct)), '[]'::json)
@@ -145,6 +157,59 @@ async function step(code: string, raw: Raw, early = false): Promise<void> {
         [code, raw.round],
       );
     }
+  } else if (raw.phase === "final") {
+    // todos que ficaram querem jogar de novo: abre a votação do tema
+    await db.query(
+      `with moved as (
+         update rooms set phase = 'theme', phase_started_at = now(), candidates = $2, vote_round = 1, expires_at = now() + interval '2 hours'
+          where code = $1 and phase = 'final' returning code
+       )
+       update room_players set vote = null where room in (select code from moved)`,
+      [code, THEME_IDS.join(",")],
+    );
+  } else if (raw.phase === "theme") {
+    const cands = (raw.candidates ?? THEME_IDS.join(",")).split(",");
+    const counts = Object.fromEntries(cands.map((c) => [c, raw.players.filter((p) => p.vote === c).length]));
+    const max = Math.max(...Object.values(counts));
+    const top = max > 0 ? cands.filter((c) => counts[c] === max) : cands;
+    if (top.length === 1) {
+      await db.query(
+        "update rooms set phase = 'picked', phase_started_at = phase_started_at + make_interval(secs => $4::float8), picked_theme = $2, picked_tie = false where code = $1 and phase = 'theme' and vote_round = $3",
+        [code, top[0], raw.vote_round, secs],
+      );
+    } else if (raw.vote_round === 1) {
+      // empate: nova votação só entre os empatados
+      await db.query(
+        `with moved as (
+           update rooms set phase_started_at = phase_started_at + make_interval(secs => $4::float8), candidates = $2, vote_round = 2
+            where code = $1 and phase = 'theme' and vote_round = $3 returning code
+         )
+         update room_players set vote = null where room in (select code from moved)`,
+        [code, top.join(","), raw.vote_round, secs],
+      );
+    } else {
+      // empatou de novo: sorteia entre os empatados do último resultado
+      await db.query(
+        "update rooms set phase = 'picked', phase_started_at = phase_started_at + make_interval(secs => $4::float8), picked_theme = $2, picked_tie = true where code = $1 and phase = 'theme' and vote_round = $3",
+        [code, top[randomInt(top.length)], raw.vote_round, secs],
+      );
+    }
+  } else if (raw.phase === "picked") {
+    // recomeça: novas perguntas do tema escolhido, placar zerado, só quem ficou
+    const theme = raw.picked_theme ?? raw.theme;
+    const items = await drawItems(raw.total, theme);
+    if (!items) return;
+    await db.query(
+      `with moved as (
+         update rooms set phase = 'intro', round = 0, theme = $2, items = $3::jsonb, phase_started_at = now(), started_at = now(),
+                candidates = null, vote_round = 0, picked_theme = null, picked_tie = false
+          where code = $1 and phase = 'picked' returning code
+       ), gone as (
+         delete from room_answers where room in (select code from moved)
+       )
+       update room_players set score = 0, prev_score = 0, hits = 0, again = null, vote = null where room in (select code from moved)`,
+      [code, theme, JSON.stringify(items)],
+    );
   }
 }
 
@@ -157,7 +222,9 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
     const d = PHASE_MS[raw.phase];
     // todo mundo respondeu: encerra a rodada sem esperar os 20 segundos
     const early = raw.phase === "question" && raw.players.length > 0 && raw.answers.length >= raw.players.length && raw.el >= 1500;
-    if (d === undefined || (raw.el < d && !early)) break;
+    // final: todos os que ficaram já disseram que querem jogar de novo
+    const rematch = raw.phase === "final" && raw.players.length > 0 && raw.players.every((p) => p.again === true);
+    if (!early && !rematch && (d === undefined || raw.el < d)) break;
     await step(code, raw, early);
     const nx = await fetchRaw(code);
     if (!nx) return null;
@@ -177,6 +244,9 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
     answered: raw.answers.length,
     sinceStartMs: raw.since,
     theme: raw.theme,
+    again: null,
+    themeVote: null,
+    picked: null,
     question: null,
     reveal: null,
     players: [],
@@ -185,6 +255,15 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
   };
   // quem não é anfitrião nem está na sala só enxerga o básico (existe, fase, quantos jogadores)
   if (!host && !meRow) return base;
+
+  if (raw.phase === "final") base.again = { yes: raw.players.filter((p) => p.again === true).length, total: raw.players.length };
+  if (raw.phase === "theme") {
+    const candidates = (raw.candidates ?? THEME_IDS.join(",")).split(",");
+    const counts = Object.fromEntries(candidates.map((c) => [c, raw.players.filter((p) => p.vote === c).length]));
+    const mine = viewer.playerId ? raw.players.find((p) => p.id === viewer.playerId) : undefined;
+    base.themeVote = { candidates, round: raw.vote_round, counts, myVote: mine?.vote ?? null };
+  }
+  if (raw.phase === "picked") base.picked = { theme: raw.picked_theme ?? raw.theme, tie: raw.picked_tie };
 
   const d = PHASE_MS[raw.phase];
   base.remainingMs = d === undefined ? 0 : Math.max(0, (raw.phase === "question" ? ROUND_SECS * 1000 : d) - raw.el);
@@ -217,6 +296,7 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
     base.me = {
       nick: meRow.nick,
       avatar: meRow.avatar,
+      again: raw.players.find((p) => p.id === meRow.id)?.again ?? null,
       score: meRow.score,
       prev: meRow.prev,
       hits: meRow.hits,
@@ -270,7 +350,34 @@ export async function answer(code: string, playerId: string, round: number, choi
   return rows.length > 0;
 }
 
-export type HostAction = "start" | "skip" | "end" | "kick";
+/** Quem quer jogar de novo fica; quem não quer sai da sala (o apelido some junto). */
+export async function setAgain(code: string, playerId: string, again: boolean): Promise<boolean> {
+  const inFinal = "exists (select 1 from rooms where code = $1 and phase = 'final')";
+  if (again) {
+    const r = (await sql().query(`update room_players set again = true where room = $1 and id = $2 and ${inFinal} returning id`, [code, playerId])) as unknown[];
+    if (r.length) await getState(code, {}); // se foi o último a decidir, já abre a votação
+    return r.length > 0;
+  }
+  const r = (await sql().query(`delete from room_players where room = $1 and id = $2 and ${inFinal} returning id`, [code, playerId])) as unknown[];
+  if (r.length) await getState(code, {}); // quem sai pode ser o último indeciso
+  return r.length > 0;
+}
+
+/** Voto no tema da revanche. Vale só até o fim dos 10 segundos e só para os temas em disputa. */
+export async function voteTheme(code: string, playerId: string, theme: string): Promise<boolean> {
+  const r = (await sql().query(
+    `update room_players set vote = $3
+      where room = $1 and id = $2
+        and exists (select 1 from rooms where code = $1 and phase = 'theme'
+                       and extract(epoch from (now() - phase_started_at)) <= $4::float8
+                       and $3 = any(string_to_array(coalesce(candidates, ''), ',')))
+      returning id`,
+    [code, playerId, theme, THEME_VOTE_MS / 1000 + ANSWER_GRACE_SECS],
+  )) as unknown[];
+  return r.length > 0;
+}
+
+export type HostAction = "start" | "skip" | "end" | "kick" | "continue";
 
 export async function hostAction(code: string, token: string, action: HostAction, playerId?: string): Promise<boolean> {
   const db = sql();
@@ -278,6 +385,13 @@ export async function hostAction(code: string, token: string, action: HostAction
   if (!ok.length) return false;
   if (action === "end") {
     await db.query("delete from rooms where code = $1", [code]);
+  } else if (action === "continue") {
+    // segue só com quem já disse que quer jogar de novo (os que não responderam saem)
+    await db.query(
+      "delete from room_players where room = $1 and again is not true and exists (select 1 from room_players where room = $1 and again = true) and exists (select 1 from rooms where code = $1 and phase = 'final')",
+      [code],
+    );
+    await getState(code, {});
   } else if (action === "kick" && playerId) {
     await db.query("delete from room_players where room = $1 and id = $2", [code, playerId]);
   } else if (action === "start") {

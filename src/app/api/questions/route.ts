@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
 import { limited } from "@/lib/ratelimit";
-import { isTheme } from "@/lib/themes";
+import { isTheme } from "@/lib/themeids";
 
 export const runtime = "nodejs";
 

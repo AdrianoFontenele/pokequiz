@@ -56,6 +56,18 @@ alter table rooms add column if not exists started_at timestamptz;
 
 alter table rooms add column if not exists theme text not null default 'pokemon';
 
+alter table rooms add column if not exists candidates text;
+
+alter table rooms add column if not exists vote_round int not null default 0;
+
+alter table rooms add column if not exists picked_theme text;
+
+alter table rooms add column if not exists picked_tie boolean not null default false;
+
+alter table room_players add column if not exists again boolean;
+
+alter table room_players add column if not exists vote text;
+
 alter table room_players add column if not exists avatar text not null default '';
 
 create table if not exists room_answers (

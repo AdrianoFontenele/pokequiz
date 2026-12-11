@@ -15,7 +15,10 @@ export const TOP_N = 10;
 export const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // sem 0/O/1/I
 export const ROOM_CODE_RE = /^[A-HJ-NP-Z2-9]{5}$/;
 
-export type Phase = "lobby" | "intro" | "question" | "reveal" | "ranking" | "final";
+export const THEME_VOTE_MS = 10000; // tempo para votar no tema da revanche
+export const PICKED_MS = 4000; // mostra o tema escolhido antes de recomeçar
+
+export type Phase = "lobby" | "intro" | "question" | "reveal" | "ranking" | "final" | "theme" | "picked";
 
 /** Duração de cada fase que avança sozinha. Lobby e final esperam o anfitrião. */
 export const PHASE_MS: Partial<Record<Phase, number>> = {
@@ -23,6 +26,8 @@ export const PHASE_MS: Partial<Record<Phase, number>> = {
   question: ROUND_SECS * 1000 + CLOSE_GRACE_MS,
   reveal: REVEAL_MS,
   ranking: RANK_MS,
+  theme: THEME_VOTE_MS,
+  picked: PICKED_MS,
 };
 
 export const AVATARS: { e: string; n: string }[] = [
@@ -64,7 +69,13 @@ export type RoomState = {
   /** ms desde que o jogo começou (para sincronizar a música). Nulo no lobby. */
   sinceStartMs: number | null;
   theme: string;
-  me: { nick: string; avatar: string; score: number; prev: number; hits: number; rank: number; choice: number | null; points: number | null; correct: boolean | null } | null;
+  /** final: quantos já disseram que querem jogar de novo */
+  again: { yes: number; total: number } | null;
+  /** votação do tema da revanche */
+  themeVote: { candidates: string[]; round: number; counts: Record<string, number>; myVote: string | null } | null;
+  /** tema escolhido (tie = foi sorteado por empate) */
+  picked: { theme: string; tie: boolean } | null;
+  me: { nick: string; avatar: string; again: boolean | null; score: number; prev: number; hits: number; rank: number; choice: number | null; points: number | null; correct: boolean | null } | null;
   host: boolean;
 };
 
