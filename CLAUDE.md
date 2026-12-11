@@ -19,6 +19,11 @@ App web público e instalável (PWA) de quiz de Pokémon, feito para o aniversá
 - Plano de produto: ainda não criado. Ao criar, colocar o link aqui e ler só a seção "Pendências e próximos passos" ao começar.
 - Arquitetura em uma linha: o estado do jogo (baralho e "prêmio já visto") fica só no aparelho (`localStorage`); o servidor guarda apenas perguntas e resultados agregados. Não há código de família nem sincronização entre aparelhos (decisão do Adriano em 11/12/2026): trocou de aparelho, recomeça nele. Repetir pergunta não tem problema; a distribuição é sempre aleatória.
 
+## Temas
+- Pokémon (padrão), Dragon Ball Z, Cavaleiros do Zodíaco e Yu Yu Hakusho. Lista e músicas em `src/lib/themes.ts`; o tema escolhido fica em `localStorage` (`pokequiz_theme_v1`). O seletor só aparece depois do prêmio visto.
+- Perguntas dos temas novos: fonte em `scripts/temas/*.txt` (uma por linha), gerar com `node scripts/build-temas.mjs` (escreve `src/data/perguntas-<tema>.json`), depois `npm run db:setup`. IDs com prefixo (`DBZ-M01`); a coluna `questions.theme` separa os temas.
+- O robô muda de roupa por tema (`src/components/Robot.tsx`). A música dos temas novos ainda é a do Pokémon (`/fundo.m4a`); trocar `music` em `themes.ts` quando chegarem os áudios.
+
 ## Ambientes
 - **Ambiente único, que é produção** (decisão do Adriano em 11/12/2026: projeto pequeno, um só banco Neon). Não há dev separado, então: conferir `DATABASE_URL` antes de qualquer comando de banco e nunca rodar comando destrutivo (`drop`, `truncate`, `delete` sem `where`).
 - `npm run db:setup` aplica `db/schema.sql` e faz seed das 120 perguntas (idempotente, usa `on conflict`).

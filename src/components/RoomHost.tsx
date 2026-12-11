@@ -22,7 +22,7 @@ async function api(path: string, init?: RequestInit) {
 }
 
 /* Tela principal do jogo "todos juntos": cria a sala, mostra o QR Code, conduz as rodadas e o ranking. */
-export default function RoomHost({ talk, onExit }: { talk: boolean; onExit: () => void }) {
+export default function RoomHost({ talk, theme, onExit }: { talk: boolean; theme: string; onExit: () => void }) {
   const [hosting, setHosting] = useState<Hosting | null>(null);
   const [booted, setBooted] = useState(false);
   const [total, setTotal] = useState(10);
@@ -86,7 +86,7 @@ export default function RoomHost({ talk, onExit }: { talk: boolean; onExit: () =
   async function create() {
     setBusy(true);
     setMsg("");
-    const r = await api("/api/rooms", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ total }) });
+    const r = await api("/api/rooms", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ total, theme }) });
     if (r && r.ok) {
       const j = (await r.json()) as { code: string; hostToken: string };
       const h = { code: j.code, token: j.hostToken };

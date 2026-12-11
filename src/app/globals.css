@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-o
 .cta.gold:active{box-shadow:0 1px 0 #b48d00}
 
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.duo .hint,.duo .cta,.duo .friendsbtn{grid-column:1/-1;margin-bottom:0;margin-top:0}
+.duo .hint,.duo .cta,.duo .friendsbtn,.duo .choose,.duo .themes{grid-column:1/-1;margin-bottom:0;margin-top:0}
 .pl{border-radius:16px;padding:16px 8px;text-align:center;color:#fff;border:3px solid #fff}
 .pl b{display:block;font-family:var(--font-lilita);font-weight:400;font-size:1.9rem}
 .pl small{font-weight:800;opacity:.9}
@@ -163,6 +163,13 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-o
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .splash:focus{outline:none}
 
+.themes{margin-top:14px}
+.themebtn{width:100%;background:transparent;color:var(--navy);border:3px dashed var(--navy);border-radius:16px;padding:12px;font-weight:800;font-size:1rem}
+.themebtn small{font-weight:700;opacity:.7}
+.themelist{display:grid;gap:10px;margin-top:10px}
+.themelist button{display:block;text-align:left;background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:16px;padding:12px 14px}
+.themelist b{display:block;font-family:var(--font-lilita);font-weight:400;font-size:1.25rem}
+.themelist small{display:block;margin-top:3px;font-weight:700;opacity:.8}
 /* ---- jogo em sala ("todos juntos") ---- */
 main.wide{max-width:1100px}
 main.roomplayer{min-height:100vh}

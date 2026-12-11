@@ -15,8 +15,8 @@ async function call(path: string, init?: RequestInit): Promise<Response | null> 
   }
 }
 
-export async function loadQuestions(): Promise<Question[] | null> {
-  const r = await call("/api/questions");
+export async function loadQuestions(theme = "pokemon"): Promise<Question[] | null> {
+  const r = await call("/api/questions?theme=" + encodeURIComponent(theme));
   if (!r || !r.ok) return null;
   const data = (await r.json()) as Question[];
   return Array.isArray(data) && data.length >= 8 ? data : null;

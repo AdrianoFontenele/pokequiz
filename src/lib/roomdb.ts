@@ -43,12 +43,13 @@ function newCode(): string {
   return c;
 }
 
-export async function createRoom(total: number): Promise<{ code: string; hostToken: string } | null> {
+export async function createRoom(total: number, theme = "pokemon"): Promise<{ code: string; hostToken: string } | null> {
   const n = Math.min(MAX_Q, Math.max(MIN_Q, Math.floor(total)));
   const db = sql();
   await db.query("delete from rooms where expires_at < now()");
   const rows = (await db.query(
-    "select id, pool, question, options, answer_index, hint, explanation from questions where active",
+    "select id, pool, question, options, answer_index, hint, explanation from questions where active and theme = $1",
+    [theme],
   )) as { id: string; pool: "S" | "M"; question: string; options: string[]; answer_index: number; hint: string; explanation: string }[];
   const qs: Question[] = rows.map((r) => ({
     id: r.id,

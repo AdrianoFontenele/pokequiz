@@ -9,6 +9,8 @@ create table if not exists questions (
   active boolean not null default true
 );
 
+alter table questions add column if not exists theme text not null default 'pokemon';
+
 create table if not exists games (
   id bigserial primary key,
   mode text not null,
