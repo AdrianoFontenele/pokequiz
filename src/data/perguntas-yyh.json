@@ -1,0 +1,814 @@
+[
+  {
+    "id": "YYH-M01",
+    "pool": "M",
+    "question": "Qual é o nome do protagonista de Yu Yu Hakusho?",
+    "options": [
+      "Yusuke Urameshi",
+      "Kuwabara",
+      "Hiei",
+      "Kurama"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele virou Detetive Espiritual.",
+    "explanation": "Yusuke Urameshi é o herói da série."
+  },
+  {
+    "id": "YYH-M02",
+    "pool": "M",
+    "question": "Qual é o nome do golpe de Yusuke que dispara energia do dedo?",
+    "options": [
+      "Kamehameha",
+      "Rei Gun",
+      "Ave Fênix",
+      "Pó de Diamante"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele aponta o dedo como uma arma.",
+    "explanation": "O Rei Gun é o tiro espiritual de Yusuke."
+  },
+  {
+    "id": "YYH-M03",
+    "pool": "M",
+    "question": "Quem é o melhor amigo e rival de Yusuke, que tem um topete?",
+    "options": [
+      "Hiei",
+      "Kurama",
+      "Kuwabara",
+      "Koenma"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele sempre briga com Yusuke.",
+    "explanation": "Kazuma Kuwabara é amigo e rival de Yusuke."
+  },
+  {
+    "id": "YYH-M04",
+    "pool": "M",
+    "question": "Qual é a arma de energia de Kuwabara?",
+    "options": [
+      "Dragão Negro",
+      "Tiro Espiritual",
+      "Chicote de Rosas",
+      "Espada Espiritual"
+    ],
+    "answerIndex": 3,
+    "hint": "Brilha na mão dele.",
+    "explanation": "Kuwabara usa a Espada Espiritual."
+  },
+  {
+    "id": "YYH-M05",
+    "pool": "M",
+    "question": "Qual personagem usa um chicote de rosas?",
+    "options": [
+      "Kurama",
+      "Hiei",
+      "Yusuke",
+      "Kuwabara"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é um youko raposa.",
+    "explanation": "Kurama usa o Chicote de Rosas."
+  },
+  {
+    "id": "YYH-M06",
+    "pool": "M",
+    "question": "Qual personagem é pequeno, usa uma espada e tem um terceiro olho?",
+    "options": [
+      "Kurama",
+      "Hiei",
+      "Yusuke",
+      "Kuwabara"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele é um demônio de fogo.",
+    "explanation": "Hiei tem o Jagan, o terceiro olho."
+  },
+  {
+    "id": "YYH-M07",
+    "pool": "M",
+    "question": "Qual é o nome do terceiro olho de Hiei?",
+    "options": [
+      "Sharingan",
+      "Rinnegan",
+      "Jagan",
+      "Byakugan"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele usa uma faixa na testa.",
+    "explanation": "O Jagan é o olho maligno de Hiei."
+  },
+  {
+    "id": "YYH-M08",
+    "pool": "M",
+    "question": "Quem é a mestra de Yusuke que mora no campo?",
+    "options": [
+      "Yukina",
+      "Botan",
+      "Keiko",
+      "Genkai"
+    ],
+    "answerIndex": 3,
+    "hint": "Ela é uma senhora forte.",
+    "explanation": "Genkai é a velha mestra de Yusuke."
+  },
+  {
+    "id": "YYH-M09",
+    "pool": "M",
+    "question": "Quem é o chefe do Mundo Espiritual que parece um bebê com chupeta?",
+    "options": [
+      "Koenma",
+      "Enma",
+      "Botan",
+      "Genkai"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é filho do Rei Enma.",
+    "explanation": "Koenma é o príncipe do Mundo Espiritual."
+  },
+  {
+    "id": "YYH-M10",
+    "pool": "M",
+    "question": "Quem é a moça de cabelo azul que carrega as almas em um remo?",
+    "options": [
+      "Keiko",
+      "Botan",
+      "Yukina",
+      "Shizuru"
+    ],
+    "answerIndex": 1,
+    "hint": "Ela guia as almas.",
+    "explanation": "Botan é a guia espiritual."
+  },
+  {
+    "id": "YYH-M11",
+    "pool": "M",
+    "question": "Quem é a amiga de infância de Yusuke que vive brigando com ele?",
+    "options": [
+      "Yukina",
+      "Botan",
+      "Keiko",
+      "Atsuko"
+    ],
+    "answerIndex": 2,
+    "hint": "Ela é estudante.",
+    "explanation": "Keiko Yukimura é a amiga de Yusuke."
+  },
+  {
+    "id": "YYH-M12",
+    "pool": "M",
+    "question": "Como Yusuke morreu no começo da série?",
+    "options": [
+      "Em um torneio",
+      "Lutando com demônios",
+      "Caindo de um prédio",
+      "Salvando um menino de um carro"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele fez algo bondoso.",
+    "explanation": "Yusuke morreu salvando uma criança."
+  },
+  {
+    "id": "YYH-M13",
+    "pool": "M",
+    "question": "Qual é o nome do torneio onde equipes lutam por apostas?",
+    "options": [
+      "Torneio das Trevas",
+      "Torneio Tribruxo",
+      "Liga Pokémon",
+      "Guerra Galáctica"
+    ],
+    "answerIndex": 0,
+    "hint": "É um torneio mortal.",
+    "explanation": "O Torneio das Trevas é o grande campeonato demoníaco."
+  },
+  {
+    "id": "YYH-M14",
+    "pool": "M",
+    "question": "Qual é o nome do mundo dos demônios?",
+    "options": [
+      "Mundo Espiritual",
+      "Mundo Demoníaco",
+      "Mundo Humano",
+      "Mundo Elfo"
+    ],
+    "answerIndex": 1,
+    "hint": "É o lugar dos youkais.",
+    "explanation": "O Mundo Demoníaco é a terra dos demônios."
+  },
+  {
+    "id": "YYH-M15",
+    "pool": "M",
+    "question": "Qual é o nome do mundo onde vive Koenma?",
+    "options": [
+      "Mundo Humano",
+      "Mundo Demoníaco",
+      "Mundo Espiritual",
+      "Mundo Gelado"
+    ],
+    "answerIndex": 2,
+    "hint": "É o céu dos mortos.",
+    "explanation": "O Mundo Espiritual é o lugar das almas."
+  },
+  {
+    "id": "YYH-M16",
+    "pool": "M",
+    "question": "Quem é a irmã de Hiei que tem lágrimas que viram pedras?",
+    "options": [
+      "Shizuru",
+      "Botan",
+      "Keiko",
+      "Yukina"
+    ],
+    "answerIndex": 3,
+    "hint": "Ela é uma moça de gelo.",
+    "explanation": "Yukina é a irmã de Hiei."
+  },
+  {
+    "id": "YYH-M17",
+    "pool": "M",
+    "question": "Quem é a irmã mais velha de Kuwabara?",
+    "options": [
+      "Shizuru",
+      "Yukina",
+      "Keiko",
+      "Botan"
+    ],
+    "answerIndex": 0,
+    "hint": "Ela fuma e vê espíritos.",
+    "explanation": "Shizuru é a irmã mais velha de Kuwabara."
+  },
+  {
+    "id": "YYH-M18",
+    "pool": "M",
+    "question": "Qual é o nome da mãe de Yusuke?",
+    "options": [
+      "Shiori",
+      "Atsuko",
+      "Keiko",
+      "Genkai"
+    ],
+    "answerIndex": 1,
+    "hint": "Ela gosta de beber.",
+    "explanation": "Atsuko é a mãe de Yusuke."
+  },
+  {
+    "id": "YYH-M19",
+    "pool": "M",
+    "question": "Qual é o nome humano de Kurama?",
+    "options": [
+      "Yusuke Urameshi",
+      "Kazuma Kuwabara",
+      "Shuichi Minamino",
+      "Hiei Jaganshi"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele é um estudante inteligente.",
+    "explanation": "Shuichi Minamino é a forma humana de Kurama."
+  },
+  {
+    "id": "YYH-M20",
+    "pool": "M",
+    "question": "Qual animal Kurama é, em sua verdadeira forma?",
+    "options": [
+      "Dragão",
+      "Lobo",
+      "Gato",
+      "Raposa"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele é muito astuto.",
+    "explanation": "Kurama é um youko, uma raposa demônio."
+  },
+  {
+    "id": "YYH-M21",
+    "pool": "M",
+    "question": "Qual é o nome do pássaro de estimação de Yusuke?",
+    "options": [
+      "Puu",
+      "Pikachu",
+      "Tweety",
+      "Fênix"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele nasce de um ovo.",
+    "explanation": "Puu é o passarinho de Yusuke."
+  },
+  {
+    "id": "YYH-M22",
+    "pool": "M",
+    "question": "Quem é o grande vilão que ameaçava o Torneio das Trevas?",
+    "options": [
+      "Genkai",
+      "Toguro",
+      "Koenma",
+      "Kuwabara"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele é muito musculoso.",
+    "explanation": "Toguro é o forte lutador do Torneio."
+  },
+  {
+    "id": "YYH-M23",
+    "pool": "M",
+    "question": "Qual é o nome da mestra de Yusuke e Kuwabara?",
+    "options": [
+      "Keiko",
+      "Botan",
+      "Genkai",
+      "Shizuru"
+    ],
+    "answerIndex": 2,
+    "hint": "Ela vive em um templo.",
+    "explanation": "Genkai ensinou Yusuke e Kuwabara."
+  },
+  {
+    "id": "YYH-M24",
+    "pool": "M",
+    "question": "Qual é o apelido de Yusuke?",
+    "options": [
+      "Cavaleiro Dragão",
+      "Guardião do Gelo",
+      "Rei Demônio",
+      "Detetive Espiritual"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele resolve casos do Mundo Espiritual.",
+    "explanation": "Yusuke é o Detetive Espiritual."
+  },
+  {
+    "id": "YYH-M25",
+    "pool": "M",
+    "question": "Quem é o rei do Mundo Espiritual e pai de Koenma?",
+    "options": [
+      "Rei Enma",
+      "Rei Boi",
+      "Rei Cold",
+      "Rei Yomi"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é gigante.",
+    "explanation": "O Rei Enma é o pai de Koenma."
+  },
+  {
+    "id": "YYH-M26",
+    "pool": "M",
+    "question": "Qual é o poder que dá energia a Yusuke e aos amigos?",
+    "options": [
+      "Cosmo",
+      "Energia espiritual",
+      "Ki",
+      "Chakra"
+    ],
+    "answerIndex": 1,
+    "hint": "É a energia da alma.",
+    "explanation": "Eles usam a energia espiritual."
+  },
+  {
+    "id": "YYH-M27",
+    "pool": "M",
+    "question": "Qual personagem tem um grande topete?",
+    "options": [
+      "Kurama",
+      "Hiei",
+      "Kuwabara",
+      "Yusuke"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele usa uniforme de colégio.",
+    "explanation": "Kuwabara é conhecido pelo topete."
+  },
+  {
+    "id": "YYH-M28",
+    "pool": "M",
+    "question": "Quem é o vilão de cabelo comprido que abre um portal no Mundo Demoníaco?",
+    "options": [
+      "Mukuro",
+      "Toguro",
+      "Yomi",
+      "Sensui"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele quer abrir um portal.",
+    "explanation": "Sensui abre o portal para o Mundo Demoníaco."
+  },
+  {
+    "id": "YYH-M29",
+    "pool": "M",
+    "question": "Qual é o nome do antigo rei dos demônios, ancestral de Yusuke?",
+    "options": [
+      "Raizen",
+      "Sensui",
+      "Toguro",
+      "Hiei"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele morreu de fome.",
+    "explanation": "Raizen é o ancestral demônio de Yusuke."
+  },
+  {
+    "id": "YYH-M30",
+    "pool": "M",
+    "question": "Qual é o nome do lutador que lança cartas?",
+    "options": [
+      "Itsuki",
+      "Karasu",
+      "Chu",
+      "Bui"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele usa explosões.",
+    "explanation": "Karasu lança cartas explosivas."
+  },
+  {
+    "id": "YYH-M31",
+    "pool": "M",
+    "question": "Qual demônio ninja usa o vento?",
+    "options": [
+      "Chu",
+      "Rinku",
+      "Jin",
+      "Touya"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele é um demônio do vento.",
+    "explanation": "Jin é o ninja do vento."
+  },
+  {
+    "id": "YYH-M32",
+    "pool": "M",
+    "question": "Quem é o demônio que usa o gelo, amigo de Jin?",
+    "options": [
+      "Suzuki",
+      "Chu",
+      "Rinku",
+      "Touya"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele é frio e calado.",
+    "explanation": "Touya usa o gelo."
+  },
+  {
+    "id": "YYH-M33",
+    "pool": "M",
+    "question": "Quem é o demônio que usa ioiôs?",
+    "options": [
+      "Rinku",
+      "Jin",
+      "Chu",
+      "Touya"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é bem pequeno.",
+    "explanation": "Rinku usa ioiôs de batalha."
+  },
+  {
+    "id": "YYH-M34",
+    "pool": "M",
+    "question": "Qual é o nome do amigo bêbado de Jin?",
+    "options": [
+      "Rinku",
+      "Chu",
+      "Touya",
+      "Suzuki"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele fica mais forte quando bebe.",
+    "explanation": "Chu é o lutador bêbado."
+  },
+  {
+    "id": "YYH-M35",
+    "pool": "M",
+    "question": "Quem é o demônio cego que lidera o Mundo Demoníaco, mas que depois vira amigo?",
+    "options": [
+      "Raizen",
+      "Toguro",
+      "Yomi",
+      "Sensui"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele é cego.",
+    "explanation": "Yomi é um dos grandes reis do Mundo Demoníaco."
+  },
+  {
+    "id": "YYH-M36",
+    "pool": "M",
+    "question": "Qual é o nome da escola de Yusuke?",
+    "options": [
+      "Escola Pokémon",
+      "Escola Hogwarts",
+      "Escola Konoha",
+      "Escola Sarayashiki"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele vive sendo suspenso.",
+    "explanation": "Yusuke estuda na Escola Sarayashiki."
+  },
+  {
+    "id": "YYH-M37",
+    "pool": "M",
+    "question": "Qual é a cor do cabelo de Yusuke?",
+    "options": [
+      "Preto",
+      "Azul",
+      "Loiro",
+      "Vermelho"
+    ],
+    "answerIndex": 0,
+    "hint": "É bem arrepiado.",
+    "explanation": "Yusuke tem cabelo preto."
+  },
+  {
+    "id": "YYH-M38",
+    "pool": "M",
+    "question": "Qual é a cor do cabelo de Kurama?",
+    "options": [
+      "Preto",
+      "Vermelho",
+      "Azul",
+      "Branco"
+    ],
+    "answerIndex": 1,
+    "hint": "Parece um ruivo.",
+    "explanation": "Kurama tem cabelo vermelho comprido."
+  },
+  {
+    "id": "YYH-M39",
+    "pool": "M",
+    "question": "Qual personagem usa um manto preto e tem uma espada ninja?",
+    "options": [
+      "Kurama",
+      "Kuwabara",
+      "Hiei",
+      "Yusuke"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele é rápido.",
+    "explanation": "Hiei veste um manto preto."
+  },
+  {
+    "id": "YYH-M40",
+    "pool": "M",
+    "question": "Quem é o professor de Yusuke na escola que vive reclamando?",
+    "options": [
+      "Kuwabara",
+      "Genkai",
+      "Koenma",
+      "Iwamoto"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele vive reclamando de Yusuke.",
+    "explanation": "Iwamoto é o professor."
+  },
+  {
+    "id": "YYH-S01",
+    "pool": "S",
+    "question": "Qual é o nome da técnica de Yusuke que usa o dedo para atirar energia?",
+    "options": [
+      "Rei Gun",
+      "Kamehameha",
+      "Ave Fênix",
+      "Pó de Diamante"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele atira com o dedo indicador.",
+    "explanation": "Rei Gun é o tiro espiritual."
+  },
+  {
+    "id": "YYH-S02",
+    "pool": "S",
+    "question": "Qual é o golpe de fogo de Hiei em forma de dragão?",
+    "options": [
+      "Dragão de Gelo",
+      "Dragão da Chama Negra",
+      "Dragão do Trovão",
+      "Dragão do Vento"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele sai do braço.",
+    "explanation": "Hiei usa o Dragão da Chama Negra."
+  },
+  {
+    "id": "YYH-S03",
+    "pool": "S",
+    "question": "Qual personagem foi o Detetive Espiritual antes de Yusuke?",
+    "options": [
+      "Toguro",
+      "Kuwabara",
+      "Sensui",
+      "Raizen"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele virou vilão depois.",
+    "explanation": "Sensui foi o Detetive Espiritual antes de Yusuke."
+  },
+  {
+    "id": "YYH-S04",
+    "pool": "S",
+    "question": "Qual é o nome da técnica que Genkai ensinou a Yusuke?",
+    "options": [
+      "Chakra",
+      "Kamehameha",
+      "Meteoro",
+      "Rei Gun"
+    ],
+    "answerIndex": 3,
+    "hint": "Ela também usava essa técnica.",
+    "explanation": "Genkai passou o Rei Gun para Yusuke."
+  },
+  {
+    "id": "YYH-S05",
+    "pool": "S",
+    "question": "Quem é o mais forte entre os demônios do Torneio das Trevas, o chefe do Time Toguro?",
+    "options": [
+      "Younger Toguro",
+      "Elder Toguro",
+      "Karasu",
+      "Chu"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele vira 100%.",
+    "explanation": "Toguro Mais Novo é o líder do time."
+  },
+  {
+    "id": "YYH-S06",
+    "pool": "S",
+    "question": "Qual é o nome do irmão de Toguro?",
+    "options": [
+      "Hiei",
+      "Elder Toguro",
+      "Kuwabara",
+      "Chu"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele muda o corpo.",
+    "explanation": "Toguro Mais Velho é o irmão."
+  },
+  {
+    "id": "YYH-S07",
+    "pool": "S",
+    "question": "Qual é o nome do grande líder demoníaco que vira rival de Yomi e Yusuke?",
+    "options": [
+      "Sensui",
+      "Raizen",
+      "Mukuro",
+      "Toguro"
+    ],
+    "answerIndex": 2,
+    "hint": "Ela é uma mulher.",
+    "explanation": "Mukuro é uma das três grandes forças."
+  },
+  {
+    "id": "YYH-S08",
+    "pool": "S",
+    "question": "Quais são os três reis do Mundo Demoníaco?",
+    "options": [
+      "Toguro, Sensui e Karasu",
+      "Hiei, Kurama e Kuwabara",
+      "Genkai, Koenma e Botan",
+      "Yomi, Mukuro e Raizen"
+    ],
+    "answerIndex": 3,
+    "hint": "Cada um tem um território.",
+    "explanation": "Os três reis são Yomi, Mukuro e Raizen."
+  },
+  {
+    "id": "YYH-S09",
+    "pool": "S",
+    "question": "Qual personagem é o filho do Rei Enma?",
+    "options": [
+      "Koenma",
+      "Botan",
+      "Yusuke",
+      "Kuwabara"
+    ],
+    "answerIndex": 0,
+    "hint": "Parece um bebê.",
+    "explanation": "Koenma é filho do Rei Enma."
+  },
+  {
+    "id": "YYH-S10",
+    "pool": "S",
+    "question": "Qual é o nome do primeiro caso de Yusuke como detetive?",
+    "options": [
+      "A caça aos Demônios",
+      "O caso dos ovos de Puu",
+      "A Torre de Gelo",
+      "O Torneio"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele precisa cuidar de um ovo.",
+    "explanation": "Yusuke cuidou do ovo de Puu."
+  },
+  {
+    "id": "YYH-S11",
+    "pool": "S",
+    "question": "Quem lidera a invasão do Mundo Humano no arco Sensui?",
+    "options": [
+      "Toguro",
+      "Yomi",
+      "Sensui",
+      "Mukuro"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele quer abrir o portal.",
+    "explanation": "Sensui lidera a invasão."
+  },
+  {
+    "id": "YYH-S12",
+    "pool": "S",
+    "question": "Qual objeto Kurama rouba para salvar a mãe?",
+    "options": [
+      "Capa Mágica",
+      "Espada do Dragão",
+      "Coroa do Rei",
+      "Espelho das Trevas"
+    ],
+    "answerIndex": 3,
+    "hint": "É um espelho.",
+    "explanation": "Kurama rouba o Espelho das Trevas."
+  },
+  {
+    "id": "YYH-S13",
+    "pool": "S",
+    "question": "Qual é o nome do grande lutador cego do Mundo Demoníaco?",
+    "options": [
+      "Yomi",
+      "Mukuro",
+      "Raizen",
+      "Sensui"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é um rei.",
+    "explanation": "Yomi é um dos três reis."
+  },
+  {
+    "id": "YYH-S14",
+    "pool": "S",
+    "question": "Quem é o \"chefe\" do Torneio das Trevas e dono do hotel onde se hospedam?",
+    "options": [
+      "Genkai",
+      "Os irmãos Toguro",
+      "Koenma",
+      "Botan"
+    ],
+    "answerIndex": 1,
+    "hint": "Eles são irmãos.",
+    "explanation": "Os irmãos Toguro organizam o torneio."
+  },
+  {
+    "id": "YYH-S15",
+    "pool": "S",
+    "question": "Qual é o nome do lugar para onde Sensui envia as almas?",
+    "options": [
+      "Mundo Humano",
+      "Mundo Espiritual",
+      "Mundo Demoníaco",
+      "Mundo Congelado"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele abre um portal.",
+    "explanation": "O portal leva ao Mundo Demoníaco."
+  },
+  {
+    "id": "YYH-S16",
+    "pool": "S",
+    "question": "Qual é o nome do gato de Kuwabara?",
+    "options": [
+      "Pikachu",
+      "Puu",
+      "Tora",
+      "Eikichi"
+    ],
+    "answerIndex": 3,
+    "hint": "É um gatinho.",
+    "explanation": "Kuwabara tem um gatinho chamado Eikichi."
+  },
+  {
+    "id": "YYH-S17",
+    "pool": "S",
+    "question": "Quantas Bestas Sagradas Yusuke e os amigos enfrentam na saga delas?",
+    "options": [
+      "Quatro",
+      "Duas",
+      "Sete",
+      "Doze"
+    ],
+    "answerIndex": 0,
+    "hint": "São Suzaku, Genbu, Byakko e Seiryu.",
+    "explanation": "Os heróis enfrentam as Quatro Bestas Sagradas."
+  },
+  {
+    "id": "YYH-S18",
+    "pool": "S",
+    "question": "De quem Yusuke descobre ser descendente no Mundo Demoníaco?",
+    "options": [
+      "Sensui",
+      "Raizen",
+      "Toguro",
+      "Yomi"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele era um rei demônio.",
+    "explanation": "Yusuke descobre ser descendente do rei Raizen."
+  }
+]

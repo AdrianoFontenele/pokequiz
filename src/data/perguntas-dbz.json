@@ -1,0 +1,1514 @@
+[
+  {
+    "id": "DBZ-M01",
+    "pool": "M",
+    "question": "Quem é o protagonista de Dragon Ball Z?",
+    "options": [
+      "Goku",
+      "Vegeta",
+      "Piccolo",
+      "Freeza"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é um Saiyajin criado na Terra.",
+    "explanation": "Goku é o herói da série."
+  },
+  {
+    "id": "DBZ-M02",
+    "pool": "M",
+    "question": "Qual é o golpe mais famoso de Goku?",
+    "options": [
+      "Galick Ho",
+      "Kamehameha",
+      "Makankosappo",
+      "Kienzan"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele aprendeu com o Mestre Kame.",
+    "explanation": "O Kamehameha foi ensinado pelo Mestre Kame."
+  },
+  {
+    "id": "DBZ-M03",
+    "pool": "M",
+    "question": "Quantas Esferas do Dragão existem na Terra?",
+    "options": [
+      "Nove",
+      "Cinco",
+      "Sete",
+      "Doze"
+    ],
+    "answerIndex": 2,
+    "hint": "Pense nos dias da semana.",
+    "explanation": "São sete esferas para chamar o dragão."
+  },
+  {
+    "id": "DBZ-M04",
+    "pool": "M",
+    "question": "Como se chama o dragão que realiza desejos na Terra?",
+    "options": [
+      "Toothless",
+      "Porunga",
+      "Charizard",
+      "Shenlong"
+    ],
+    "answerIndex": 3,
+    "hint": "O nome começa com \"Shen\".",
+    "explanation": "Shenlong aparece quando juntam as sete esferas."
+  },
+  {
+    "id": "DBZ-M05",
+    "pool": "M",
+    "question": "Qual é a cor do cabelo de Goku quando vira Super Saiyajin?",
+    "options": [
+      "Dourado",
+      "Verde",
+      "Rosa",
+      "Marrom"
+    ],
+    "answerIndex": 0,
+    "hint": "É da cor do sol.",
+    "explanation": "No Super Saiyajin o cabelo fica dourado e arrepiado."
+  },
+  {
+    "id": "DBZ-M06",
+    "pool": "M",
+    "question": "Quem é o príncipe dos Saiyajins?",
+    "options": [
+      "Goku",
+      "Vegeta",
+      "Gohan",
+      "Trunks"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele é orgulhoso e rival de Goku.",
+    "explanation": "Vegeta é o orgulhoso príncipe dos Saiyajins."
+  },
+  {
+    "id": "DBZ-M07",
+    "pool": "M",
+    "question": "Qual é o nome do filho mais velho de Goku?",
+    "options": [
+      "Trunks",
+      "Goten",
+      "Gohan",
+      "Pan"
+    ],
+    "answerIndex": 2,
+    "hint": "O nome é parecido com o do avô adotivo.",
+    "explanation": "Gohan é o primeiro filho de Goku e Chichi."
+  },
+  {
+    "id": "DBZ-M08",
+    "pool": "M",
+    "question": "Qual personagem é verde e vem do planeta Namekusein?",
+    "options": [
+      "Kuririn",
+      "Vegeta",
+      "Mestre Kame",
+      "Piccolo"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele treinou Gohan.",
+    "explanation": "Piccolo é um Namekuseijin."
+  },
+  {
+    "id": "DBZ-M09",
+    "pool": "M",
+    "question": "Qual amigo baixinho e careca de Goku tem seis pontinhos na testa?",
+    "options": [
+      "Kuririn",
+      "Yamcha",
+      "Piccolo",
+      "Vegeta"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é o melhor amigo de Goku.",
+    "explanation": "Kuririn é o melhor amigo de Goku."
+  },
+  {
+    "id": "DBZ-M10",
+    "pool": "M",
+    "question": "Como se chama a semente que cura e devolve as energias na hora?",
+    "options": [
+      "Pão de queijo",
+      "Semente dos Deuses",
+      "Maçã dourada",
+      "Pizza mágica"
+    ],
+    "answerIndex": 1,
+    "hint": "Quem cultiva é o Mestre Karin.",
+    "explanation": "A Semente dos Deuses (Senzu) cura tudo na hora."
+  },
+  {
+    "id": "DBZ-M11",
+    "pool": "M",
+    "question": "Quem é a cientista de cabelo azul amiga de Goku?",
+    "options": [
+      "Videl",
+      "Chichi",
+      "Bulma",
+      "Android 18"
+    ],
+    "answerIndex": 2,
+    "hint": "Ela tem uma grande empresa.",
+    "explanation": "Bulma é muito inteligente e inventa muitas coisas."
+  },
+  {
+    "id": "DBZ-M12",
+    "pool": "M",
+    "question": "Em que monstro os Saiyajins se transformam ao olhar a lua cheia?",
+    "options": [
+      "Gorila-do-mar",
+      "Dragão",
+      "Lobisomem",
+      "Macaco Gigante"
+    ],
+    "answerIndex": 3,
+    "hint": "Eles têm cauda.",
+    "explanation": "Com a lua cheia e a cauda, viram um macaco gigante."
+  },
+  {
+    "id": "DBZ-M13",
+    "pool": "M",
+    "question": "Quem é o vilão imperador do universo que destrói o planeta Vegeta?",
+    "options": [
+      "Freeza",
+      "Cell",
+      "Majin Boo",
+      "Broly"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele tem várias formas.",
+    "explanation": "Freeza é o terrível imperador espacial."
+  },
+  {
+    "id": "DBZ-M14",
+    "pool": "M",
+    "question": "Qual é o nome do planeta natal dos Saiyajins?",
+    "options": [
+      "Namekusein",
+      "Planeta Vegeta",
+      "Terra",
+      "Marte"
+    ],
+    "answerIndex": 1,
+    "hint": "Leva o nome do príncipe.",
+    "explanation": "O planeta Vegeta foi destruído por Freeza."
+  },
+  {
+    "id": "DBZ-M15",
+    "pool": "M",
+    "question": "Qual é o nome verdadeiro de Goku entre os Saiyajins?",
+    "options": [
+      "Nappa",
+      "Radditz",
+      "Kakarotto",
+      "Bardock"
+    ],
+    "answerIndex": 2,
+    "hint": "Parece um nome que começa com \"Kaka\".",
+    "explanation": "Kakarotto é o nome de nascimento de Goku."
+  },
+  {
+    "id": "DBZ-M16",
+    "pool": "M",
+    "question": "Quem ensinou Goku e Kuririn e usa óculos escuros e barba?",
+    "options": [
+      "Senhor Kaioh",
+      "Mestre Karin",
+      "Mr. Popo",
+      "Mestre Kame"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele mora numa ilha com uma casinha rosa.",
+    "explanation": "O Mestre Kame é o velho mestre das artes marciais."
+  },
+  {
+    "id": "DBZ-M17",
+    "pool": "M",
+    "question": "Qual vilão foi criado com células de vários guerreiros?",
+    "options": [
+      "Cell",
+      "Freeza",
+      "Raditz",
+      "Nappa"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele quer ficar perfeito.",
+    "explanation": "Cell foi criado com células de grandes guerreiros."
+  },
+  {
+    "id": "DBZ-M18",
+    "pool": "M",
+    "question": "Qual vilão rosa e gordinho transforma as pessoas em doces?",
+    "options": [
+      "Freeza",
+      "Majin Boo",
+      "Cell",
+      "Dabura"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele adora doces.",
+    "explanation": "Majin Boo é bonzinho e malvado ao mesmo tempo."
+  },
+  {
+    "id": "DBZ-M19",
+    "pool": "M",
+    "question": "Que técnica Goku usa para pedir energia a todos os seres vivos?",
+    "options": [
+      "Kaioken",
+      "Kamehameha",
+      "Genkidama",
+      "Galick Ho"
+    ],
+    "answerIndex": 2,
+    "hint": "O nome lembra \"energia\" e \"bola\".",
+    "explanation": "A Genkidama junta a energia de todo mundo."
+  },
+  {
+    "id": "DBZ-M20",
+    "pool": "M",
+    "question": "Como se chama o filho de Vegeta e Bulma?",
+    "options": [
+      "Pan",
+      "Goten",
+      "Gohan",
+      "Trunks"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele tem cabelo lilás.",
+    "explanation": "Trunks é filho de Vegeta e Bulma."
+  },
+  {
+    "id": "DBZ-M21",
+    "pool": "M",
+    "question": "Quem é o caçula de Goku e Chichi?",
+    "options": [
+      "Goten",
+      "Gohan",
+      "Trunks",
+      "Pan"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é muito parecido com Goku.",
+    "explanation": "Goten é o filho mais novo de Goku."
+  },
+  {
+    "id": "DBZ-M22",
+    "pool": "M",
+    "question": "Quem é o \"campeão do mundo\" que ganhou fama sem merecer?",
+    "options": [
+      "Yamcha",
+      "Mister Satan",
+      "Tenshinhan",
+      "Kuririn"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele tem um grande afro.",
+    "explanation": "Mister Satan fica famoso por vencer Cell, mas foi Gohan."
+  },
+  {
+    "id": "DBZ-M23",
+    "pool": "M",
+    "question": "Qual é o golpe de Vegeta que começa com \"Galick\"?",
+    "options": [
+      "Kienzan",
+      "Kamehameha",
+      "Galick Ho",
+      "Makankosappo"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele aponta as mãos para a frente.",
+    "explanation": "O Galick Ho é um dos golpes favoritos de Vegeta."
+  },
+  {
+    "id": "DBZ-M24",
+    "pool": "M",
+    "question": "Em que Goku viaja pelo céu?",
+    "options": [
+      "Balão",
+      "Moto",
+      "Helicóptero",
+      "Nuvem Voadora"
+    ],
+    "answerIndex": 3,
+    "hint": "Ela é amarela e fofinha.",
+    "explanation": "A Nuvem Voadora só carrega gente de coração puro."
+  },
+  {
+    "id": "DBZ-M25",
+    "pool": "M",
+    "question": "Quem foi o professor de Goku no Outro Mundo, na Estrada da Serpente?",
+    "options": [
+      "Senhor Kaioh",
+      "Mestre Kame",
+      "Mr. Popo",
+      "Shenlong"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome tem \"Kaioh\".",
+    "explanation": "O Senhor Kaioh ensinou o Kaioken e a Genkidama."
+  },
+  {
+    "id": "DBZ-M26",
+    "pool": "M",
+    "question": "Qual é o macaquinho de estimação do Senhor Kaioh?",
+    "options": [
+      "Chico",
+      "Bubbles",
+      "King Kong",
+      "Banana"
+    ],
+    "answerIndex": 1,
+    "hint": "O nome lembra bolhas.",
+    "explanation": "Bubbles é o macaco do Senhor Kaioh."
+  },
+  {
+    "id": "DBZ-M27",
+    "pool": "M",
+    "question": "Como se chama a filha de Gohan e Videl?",
+    "options": [
+      "Chichi",
+      "Bra",
+      "Pan",
+      "Marron"
+    ],
+    "answerIndex": 2,
+    "hint": "Ela é neta de Goku.",
+    "explanation": "Pan é a neta de Goku."
+  },
+  {
+    "id": "DBZ-M28",
+    "pool": "M",
+    "question": "Como se chama o grande torneio de lutas da série?",
+    "options": [
+      "Torneio Tribruxo",
+      "Copa do Mundo",
+      "Olimpíada Ninja",
+      "Torneio de Artes Marciais"
+    ],
+    "answerIndex": 3,
+    "hint": "Goku adora participar.",
+    "explanation": "O Torneio de Artes Marciais reúne os melhores lutadores."
+  },
+  {
+    "id": "DBZ-M29",
+    "pool": "M",
+    "question": "Qual é o nome da empresa da família de Bulma?",
+    "options": [
+      "Capsule Corp",
+      "Poke Corp",
+      "Namek Corp",
+      "Saiyan Inc"
+    ],
+    "answerIndex": 0,
+    "hint": "As cápsulas guardam objetos enormes.",
+    "explanation": "A Capsule Corp inventa as cápsulas."
+  },
+  {
+    "id": "DBZ-M30",
+    "pool": "M",
+    "question": "Quantos olhos tem Tenshinhan?",
+    "options": [
+      "Dois",
+      "Três",
+      "Quatro",
+      "Um"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele tem um olho extra na testa.",
+    "explanation": "Tenshinhan tem três olhos."
+  },
+  {
+    "id": "DBZ-M31",
+    "pool": "M",
+    "question": "O que Goku tinha quando era criança e perdeu depois?",
+    "options": [
+      "Chifres",
+      "Asas",
+      "Uma cauda de macaco",
+      "Barbatanas"
+    ],
+    "answerIndex": 2,
+    "hint": "Os Saiyajins nascem com ela.",
+    "explanation": "A cauda de Goku foi cortada para evitar o macaco gigante."
+  },
+  {
+    "id": "DBZ-M32",
+    "pool": "M",
+    "question": "Quais são os números dos androides gêmeos criados pelo Dr. Gero?",
+    "options": [
+      "1 e 2",
+      "16 e 19",
+      "20 e 21",
+      "17 e 18"
+    ],
+    "answerIndex": 3,
+    "hint": "Eles são irmãos.",
+    "explanation": "Os androides 17 e 18 são irmãos gêmeos."
+  },
+  {
+    "id": "DBZ-M33",
+    "pool": "M",
+    "question": "Quem derrotou Cell?",
+    "options": [
+      "Gohan",
+      "Piccolo",
+      "Kuririn",
+      "Vegeta"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele ficou muito bravo.",
+    "explanation": "Gohan derrotou Cell com um Kamehameha poderoso."
+  },
+  {
+    "id": "DBZ-M34",
+    "pool": "M",
+    "question": "Qual é a técnica que junta dois guerreiros em um só?",
+    "options": [
+      "Clone",
+      "Fusão",
+      "Teletransporte",
+      "Divisão"
+    ],
+    "answerIndex": 1,
+    "hint": "Eles fazem uma dança.",
+    "explanation": "Na Fusão, dois guerreiros viram um só."
+  },
+  {
+    "id": "DBZ-M35",
+    "pool": "M",
+    "question": "Qual guerreiro nasceu da fusão de Goten e Trunks?",
+    "options": [
+      "Gogeta",
+      "Vegetto",
+      "Gotenks",
+      "Gohanks"
+    ],
+    "answerIndex": 2,
+    "hint": "Junta os dois nomes.",
+    "explanation": "Gotenks é a fusão de Goten e Trunks."
+  },
+  {
+    "id": "DBZ-M36",
+    "pool": "M",
+    "question": "Que cor é a roupa de luta clássica de Goku?",
+    "options": [
+      "Branca",
+      "Verde",
+      "Rosa",
+      "Laranja"
+    ],
+    "answerIndex": 3,
+    "hint": "É a cor de uma fruta cítrica.",
+    "explanation": "Goku usa um kimono laranja e azul."
+  },
+  {
+    "id": "DBZ-M37",
+    "pool": "M",
+    "question": "Em qual planeta Goku e seus amigos vão buscar as Esferas do Dragão de Namekusein?",
+    "options": [
+      "Namekusein",
+      "Terra",
+      "Planeta Vegeta",
+      "Marte"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome é de um povo verde.",
+    "explanation": "Em Namekusein há as esferas dos Namekuseijins."
+  },
+  {
+    "id": "DBZ-M38",
+    "pool": "M",
+    "question": "Quem é a esposa de Goku?",
+    "options": [
+      "Bulma",
+      "Chichi",
+      "Videl",
+      "Android 18"
+    ],
+    "answerIndex": 1,
+    "hint": "Ela é filha do Rei Boi.",
+    "explanation": "Chichi é a esposa de Goku."
+  },
+  {
+    "id": "DBZ-M39",
+    "pool": "M",
+    "question": "Quem é a esposa de Gohan?",
+    "options": [
+      "Chichi",
+      "Bulma",
+      "Videl",
+      "Android 18"
+    ],
+    "answerIndex": 2,
+    "hint": "Ela é filha do Mister Satan.",
+    "explanation": "Videl se casa com Gohan."
+  },
+  {
+    "id": "DBZ-M40",
+    "pool": "M",
+    "question": "Qual porquinho transforma-se em qualquer coisa, amigo de Bulma?",
+    "options": [
+      "Frieza",
+      "Puar",
+      "Bubbles",
+      "Oolong"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele vira o que quiser por pouco tempo.",
+    "explanation": "Oolong é o porquinho que muda de forma."
+  },
+  {
+    "id": "DBZ-M41",
+    "pool": "M",
+    "question": "Qual a cor da pele dos Namekuseijins?",
+    "options": [
+      "Verde",
+      "Azul",
+      "Vermelha",
+      "Rosa"
+    ],
+    "answerIndex": 0,
+    "hint": "É igual a Piccolo.",
+    "explanation": "Os Namekuseijins têm pele verde."
+  },
+  {
+    "id": "DBZ-M42",
+    "pool": "M",
+    "question": "Quem se casa com Android 18?",
+    "options": [
+      "Yamcha",
+      "Kuririn",
+      "Vegeta",
+      "Tenshinhan"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele é careca.",
+    "explanation": "Kuririn e a Androide 18 têm uma filha chamada Marron."
+  },
+  {
+    "id": "DBZ-M43",
+    "pool": "M",
+    "question": "Como se chama a esposa de Vegeta?",
+    "options": [
+      "Videl",
+      "Chichi",
+      "Bulma",
+      "Android 18"
+    ],
+    "answerIndex": 2,
+    "hint": "Ela inventa máquinas.",
+    "explanation": "Bulma e Vegeta formam uma família."
+  },
+  {
+    "id": "DBZ-M44",
+    "pool": "M",
+    "question": "Quem é o assistente do Kami-Sama, que usa turbante?",
+    "options": [
+      "Dende",
+      "Karin",
+      "Bubbles",
+      "Mr. Popo"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele é bem preto e sorridente.",
+    "explanation": "Mr. Popo cuida do Templo Sagrado."
+  },
+  {
+    "id": "DBZ-M45",
+    "pool": "M",
+    "question": "Qual é o nome do gato mestre que vive na Torre Karin?",
+    "options": [
+      "Mestre Karin",
+      "Mestre Kame",
+      "Mestre Gato",
+      "Senhor Kaioh"
+    ],
+    "answerIndex": 0,
+    "hint": "É um gato falante.",
+    "explanation": "Mestre Karin guarda as Sementes dos Deuses."
+  },
+  {
+    "id": "DBZ-M46",
+    "pool": "M",
+    "question": "Quem é o gatinho voador azul, amigo de Yamcha?",
+    "options": [
+      "Oolong",
+      "Puar",
+      "Bubbles",
+      "Dende"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele vira qualquer coisa também.",
+    "explanation": "Puar é parceiro de Yamcha."
+  },
+  {
+    "id": "DBZ-M47",
+    "pool": "M",
+    "question": "Quem era o avô adotivo de Goku?",
+    "options": [
+      "Kami-Sama",
+      "Mestre Kame",
+      "Vovô Gohan",
+      "Rei Boi"
+    ],
+    "answerIndex": 2,
+    "hint": "Gohan é nome em homenagem a ele.",
+    "explanation": "O Vovô Gohan encontrou e criou o pequeno Goku."
+  },
+  {
+    "id": "DBZ-M48",
+    "pool": "M",
+    "question": "Qual é o nome do jovem Namekuseijin que cura os amigos?",
+    "options": [
+      "Cell",
+      "Nail",
+      "Guru",
+      "Dende"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele vira o Kami da Terra.",
+    "explanation": "Dende é curandeiro e depois vira o novo Kami."
+  },
+  {
+    "id": "DBZ-M49",
+    "pool": "M",
+    "question": "O que Gohan veste na escola para esconder que é herói?",
+    "options": [
+      "Grande Saiyaman",
+      "Super Man",
+      "Capitão Terra",
+      "Homem Dourado"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome tem \"Saiya\".",
+    "explanation": "O Grande Saiyaman é o herói disfarçado de Gohan."
+  },
+  {
+    "id": "DBZ-M50",
+    "pool": "M",
+    "question": "Qual é o nome do vilão de cabelo comprido que é o irmão de Goku?",
+    "options": [
+      "Nappa",
+      "Raditz",
+      "Vegeta",
+      "Cell"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele chega à Terra no começo de DBZ.",
+    "explanation": "Raditz é o irmão de Goku."
+  },
+  {
+    "id": "DBZ-M51",
+    "pool": "M",
+    "question": "O que acontece quando as sete esferas são reunidas?",
+    "options": [
+      "Um terremoto",
+      "Uma chuva de doces",
+      "O dragão aparece e realiza um desejo",
+      "Goku fica velho"
+    ],
+    "answerIndex": 2,
+    "hint": "Elas ficam brilhando.",
+    "explanation": "Ao juntar as sete esferas, o dragão aparece."
+  },
+  {
+    "id": "DBZ-M52",
+    "pool": "M",
+    "question": "Qual personagem é um bonequinho de porcelana amigo de Tenshinhan?",
+    "options": [
+      "Puar",
+      "Yamcha",
+      "Oolong",
+      "Chaos"
+    ],
+    "answerIndex": 3,
+    "hint": "É bem branquinho.",
+    "explanation": "Chaos (Chaozu) é o melhor amigo de Tenshinhan."
+  },
+  {
+    "id": "DBZ-M53",
+    "pool": "M",
+    "question": "Que alimento Goku mais ama?",
+    "options": [
+      "Comida, muita comida",
+      "Brócolis",
+      "Sorvete de uva",
+      "Sopa fria"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele come muito depois de lutar.",
+    "explanation": "Goku vive com fome e come demais."
+  },
+  {
+    "id": "DBZ-M54",
+    "pool": "M",
+    "question": "Qual é a pose clássica de Goku quando vira Super Saiyajin?",
+    "options": [
+      "Dança",
+      "Grito, cabelo dourado e aura",
+      "Dormir",
+      "Pular corda"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele grita bem forte.",
+    "explanation": "Ao virar Super Saiyajin, Goku grita e brilha."
+  },
+  {
+    "id": "DBZ-M55",
+    "pool": "M",
+    "question": "Quem treinou com Goku e depois virou seu eterno rival?",
+    "options": [
+      "Kuririn",
+      "Yamcha",
+      "Vegeta",
+      "Cell"
+    ],
+    "answerIndex": 2,
+    "hint": "Eles se provocam o tempo todo.",
+    "explanation": "Vegeta é o rival eterno de Goku."
+  },
+  {
+    "id": "DBZ-M56",
+    "pool": "M",
+    "question": "Qual é o nome do dragão de Namekusein que realiza três desejos?",
+    "options": [
+      "Dende",
+      "Shenlong",
+      "Mestre Kame",
+      "Porunga"
+    ],
+    "answerIndex": 3,
+    "hint": "Parece o nome de uma ave.",
+    "explanation": "Porunga é o dragão dos Namekuseijins."
+  },
+  {
+    "id": "DBZ-S01",
+    "pool": "S",
+    "question": "Quem foi o primeiro vilão Saiyajin a chegar à Terra, irmão de Goku?",
+    "options": [
+      "Raditz",
+      "Nappa",
+      "Broly",
+      "Turles"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele pega Gohan.",
+    "explanation": "Raditz chega à Terra e sequestra Gohan."
+  },
+  {
+    "id": "DBZ-S02",
+    "pool": "S",
+    "question": "Qual Saiyajin chegou com Vegeta à Terra?",
+    "options": [
+      "Raditz",
+      "Nappa",
+      "Turles",
+      "Bardock"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele é grandão e careca.",
+    "explanation": "Nappa acompanha Vegeta na saga Saiyajin."
+  },
+  {
+    "id": "DBZ-S03",
+    "pool": "S",
+    "question": "Qual é o nome do pai de Goku?",
+    "options": [
+      "Vegeta",
+      "Raditz",
+      "Bardock",
+      "Nappa"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele lutou contra Freeza.",
+    "explanation": "Bardock tentou deter Freeza."
+  },
+  {
+    "id": "DBZ-S04",
+    "pool": "S",
+    "question": "Qual golpe de Piccolo atravessou Raditz e Goku?",
+    "options": [
+      "Galick Ho",
+      "Kamehameha",
+      "Kienzan",
+      "Makankosappo"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele carrega com dois dedos na testa.",
+    "explanation": "O Makankosappo é o canhão de luz de Piccolo."
+  },
+  {
+    "id": "DBZ-S05",
+    "pool": "S",
+    "question": "Onde os Saiyajins treinam com gravidade aumentada?",
+    "options": [
+      "Sala de Gravidade",
+      "Sala do Tempo",
+      "Torre Karin",
+      "Estrada da Serpente"
+    ],
+    "answerIndex": 0,
+    "hint": "Fica na Capsule Corp.",
+    "explanation": "A Sala de Gravidade foi construída por Bulma."
+  },
+  {
+    "id": "DBZ-S06",
+    "pool": "S",
+    "question": "Em qual sala um dia lá dentro vale um ano fora?",
+    "options": [
+      "Sala de Gravidade",
+      "Sala do Tempo",
+      "Torre Karin",
+      "Planeta do Kaioh"
+    ],
+    "answerIndex": 1,
+    "hint": "É a sala do Templo do Kami.",
+    "explanation": "Na Sala do Espírito e do Tempo, um dia vale um ano."
+  },
+  {
+    "id": "DBZ-S07",
+    "pool": "S",
+    "question": "Qual técnica Goku aprendeu com os Yardrats para se mover instantaneamente?",
+    "options": [
+      "Genkidama",
+      "Kaioken",
+      "Teletransporte",
+      "Fusão"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele coloca dois dedos na testa.",
+    "explanation": "Goku aprendeu o Teletransporte no planeta Yardrat."
+  },
+  {
+    "id": "DBZ-S08",
+    "pool": "S",
+    "question": "Quem criou os androides?",
+    "options": [
+      "Freeza",
+      "Dr. Briefs",
+      "Bulma",
+      "Dr. Gero"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele odeia Goku.",
+    "explanation": "Dr. Gero era cientista do Exército Red Ribbon."
+  },
+  {
+    "id": "DBZ-S09",
+    "pool": "S",
+    "question": "Qual androide gigante gosta de natureza e animais?",
+    "options": [
+      "Androide 16",
+      "Androide 17",
+      "Androide 18",
+      "Androide 19"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele cuida de passarinhos.",
+    "explanation": "O Androide 16 é calmo e amante da natureza."
+  },
+  {
+    "id": "DBZ-S10",
+    "pool": "S",
+    "question": "Como se chama o torneio criado por Cell?",
+    "options": [
+      "Tenkaichi",
+      "Cell Games",
+      "Copa Cell",
+      "Jogos da Terra"
+    ],
+    "answerIndex": 1,
+    "hint": "Tem \"Games\" no nome.",
+    "explanation": "Os Cell Games são o torneio de Cell."
+  },
+  {
+    "id": "DBZ-S11",
+    "pool": "S",
+    "question": "Como Goku impediu a explosão de Cell na Terra?",
+    "options": [
+      "Pediu um desejo ao dragão",
+      "Usou uma Genkidama",
+      "Levou Cell ao planeta do Senhor Kaioh",
+      "Fundiu-se com Vegeta"
+    ],
+    "answerIndex": 2,
+    "hint": "Usou o Teletransporte.",
+    "explanation": "Goku teletransportou Cell para o planeta do Senhor Kaioh."
+  },
+  {
+    "id": "DBZ-S12",
+    "pool": "S",
+    "question": "Qual transformação aparece em Gohan ao lutar contra Cell?",
+    "options": [
+      "Macaco Dourado",
+      "Super Saiyajin 4",
+      "Super Saiyajin Deus",
+      "Super Saiyajin 2"
+    ],
+    "answerIndex": 3,
+    "hint": "Os raios ficam em volta dele.",
+    "explanation": "Gohan fica Super Saiyajin 2 na luta contra Cell."
+  },
+  {
+    "id": "DBZ-S13",
+    "pool": "S",
+    "question": "Quem despertou Majin Boo?",
+    "options": [
+      "Babidi",
+      "Dabura",
+      "Freeza",
+      "Cell"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é um mago pequenino.",
+    "explanation": "Babidi libertou Majin Boo."
+  },
+  {
+    "id": "DBZ-S14",
+    "pool": "S",
+    "question": "O que são os brincos Potara?",
+    "options": [
+      "Brincos de teletransporte",
+      "Brincos que fundem duas pessoas",
+      "Brincos de poder",
+      "Brincos de cura"
+    ],
+    "answerIndex": 1,
+    "hint": "Vêm dos Supremos Kaioshins.",
+    "explanation": "Os Potara fazem a fusão permanente."
+  },
+  {
+    "id": "DBZ-S15",
+    "pool": "S",
+    "question": "Qual guerreiro nasce da fusão por Potara de Goku e Vegeta?",
+    "options": [
+      "Gotenks",
+      "Gogeta",
+      "Vegetto",
+      "Gohanks"
+    ],
+    "answerIndex": 2,
+    "hint": "Une os nomes dos dois.",
+    "explanation": "Vegetto é a fusão por brincos de Goku e Vegeta."
+  },
+  {
+    "id": "DBZ-S16",
+    "pool": "S",
+    "question": "Qual guerreiro nasce da fusão por dança de Goku e Vegeta?",
+    "options": [
+      "Gohanks",
+      "Vegetto",
+      "Gotenks",
+      "Gogeta"
+    ],
+    "answerIndex": 3,
+    "hint": "Aparece no filme Fusão.",
+    "explanation": "Gogeta nasce da dança da Fusão."
+  },
+  {
+    "id": "DBZ-S17",
+    "pool": "S",
+    "question": "Quem convence o povo da Terra a ajudar na Genkidama final?",
+    "options": [
+      "Mister Satan",
+      "Yamcha",
+      "Tenshinhan",
+      "Dende"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é famoso e amado.",
+    "explanation": "Mister Satan pede ajuda ao mundo."
+  },
+  {
+    "id": "DBZ-S18",
+    "pool": "S",
+    "question": "Quem foi morto por Freeza e despertou a fúria de Goku?",
+    "options": [
+      "Vegeta",
+      "Kuririn",
+      "Gohan",
+      "Piccolo"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele é o melhor amigo de Goku.",
+    "explanation": "A morte de Kuririn faz Goku virar Super Saiyajin."
+  },
+  {
+    "id": "DBZ-S19",
+    "pool": "S",
+    "question": "Como se chama o pai de Freeza?",
+    "options": [
+      "Rei Vegeta",
+      "Rei Boi",
+      "Rei Cold",
+      "Cooler"
+    ],
+    "answerIndex": 2,
+    "hint": "Parece um nome de temperatura.",
+    "explanation": "O Rei Cold é o pai de Freeza."
+  },
+  {
+    "id": "DBZ-S20",
+    "pool": "S",
+    "question": "Como se chama o irmão mais velho de Freeza?",
+    "options": [
+      "Turles",
+      "Broly",
+      "Cell",
+      "Cooler"
+    ],
+    "answerIndex": 3,
+    "hint": "Aparece em um filme.",
+    "explanation": "Cooler é o irmão mais velho de Freeza."
+  },
+  {
+    "id": "DBZ-S21",
+    "pool": "S",
+    "question": "Qual Super Saiyajin Lendário aparece nos filmes?",
+    "options": [
+      "Broly",
+      "Turles",
+      "Bojack",
+      "Slug"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele tem um poder gigantesco.",
+    "explanation": "Broly é o Super Saiyajin Lendário."
+  },
+  {
+    "id": "DBZ-S22",
+    "pool": "S",
+    "question": "Como se chama o líder das Forças Especiais de Freeza?",
+    "options": [
+      "Zarbon",
+      "Capitão Ginyu",
+      "Dodoria",
+      "Recoome"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele troca de corpo.",
+    "explanation": "Ginyu comanda as Forças Especiais Ginyu."
+  },
+  {
+    "id": "DBZ-S23",
+    "pool": "S",
+    "question": "Qual membro das Forças Ginyu trocou de corpo com Goku?",
+    "options": [
+      "Jeice",
+      "Recoome",
+      "Capitão Ginyu",
+      "Burter"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele fez uma pose estranha.",
+    "explanation": "Ginyu tentou trocar de corpo com Goku, mas deu errado."
+  },
+  {
+    "id": "DBZ-S24",
+    "pool": "S",
+    "question": "Qual jovem Namekuseijin se fundiu com Piccolo antes de Freeza?",
+    "options": [
+      "Kami",
+      "Dende",
+      "Guru",
+      "Nail"
+    ],
+    "answerIndex": 3,
+    "hint": "É um guerreiro.",
+    "explanation": "Piccolo se fundiu com Nail em Namekusein."
+  },
+  {
+    "id": "DBZ-S25",
+    "pool": "S",
+    "question": "Quem é o pai de Chichi?",
+    "options": [
+      "Rei Boi",
+      "Mister Satan",
+      "Mestre Kame",
+      "Vovô Gohan"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele vive na Montanha Frypan.",
+    "explanation": "Rei Boi é o pai de Chichi."
+  },
+  {
+    "id": "DBZ-S26",
+    "pool": "S",
+    "question": "Para qual exército o Dr. Gero trabalhava?",
+    "options": [
+      "Exército Namek",
+      "Red Ribbon",
+      "Tropa Saiyajin",
+      "Corpo de Freeza"
+    ],
+    "answerIndex": 1,
+    "hint": "Tem uma fita no nome.",
+    "explanation": "Dr. Gero era do Exército Red Ribbon."
+  },
+  {
+    "id": "DBZ-S27",
+    "pool": "S",
+    "question": "Como se chama o golpe de Kuririn em forma de disco cortante?",
+    "options": [
+      "Galick Ho",
+      "Kamehameha",
+      "Kienzan",
+      "Genkidama"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele corta tudo que toca.",
+    "explanation": "O Kienzan é o disco cortante de Kuririn."
+  },
+  {
+    "id": "DBZ-S28",
+    "pool": "S",
+    "question": "Quem criou a máquina do tempo?",
+    "options": [
+      "Kuririn",
+      "Dr. Gero",
+      "Mister Satan",
+      "Bulma"
+    ],
+    "answerIndex": 3,
+    "hint": "Ela é inventora.",
+    "explanation": "Bulma construiu a máquina do tempo."
+  },
+  {
+    "id": "DBZ-S29",
+    "pool": "S",
+    "question": "Qual é o nome da série que vem antes de Dragon Ball Z?",
+    "options": [
+      "Dragon Ball",
+      "Dragon Ball GT",
+      "Dragon Ball Super",
+      "Dragon Ball Kai"
+    ],
+    "answerIndex": 0,
+    "hint": "Goku ainda era criança.",
+    "explanation": "Dragon Ball é a série que conta a infância de Goku."
+  },
+  {
+    "id": "DBZ-S30",
+    "pool": "S",
+    "question": "Qual jovem herói substitui Kami como guardião da Terra?",
+    "options": [
+      "Nail",
+      "Dende",
+      "Guru",
+      "Gohan"
+    ],
+    "answerIndex": 1,
+    "hint": "É um Namekuseijin.",
+    "explanation": "Dende vira o novo Kami-Sama."
+  },
+  {
+    "id": "DBZ-S31",
+    "pool": "S",
+    "question": "Em qual ilha o Mestre Kame vive?",
+    "options": [
+      "Ilha Frypan",
+      "Ilha do Tesouro",
+      "Ilha Kame",
+      "Ilha Yardrat"
+    ],
+    "answerIndex": 2,
+    "hint": "Tem uma casinha rosa.",
+    "explanation": "A casa do Mestre Kame fica na Ilha Kame."
+  },
+  {
+    "id": "DBZ-S32",
+    "pool": "S",
+    "question": "Qual guerreiro se sacrifica explodindo para tentar derrotar Majin Boo?",
+    "options": [
+      "Dende",
+      "Goku",
+      "Kuririn",
+      "Vegeta"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele tem muito orgulho.",
+    "explanation": "Vegeta se sacrifica com o Final Explosion."
+  },
+  {
+    "id": "DBZ-S33",
+    "pool": "S",
+    "question": "Quem se sacrificou para proteger Gohan de Nappa?",
+    "options": [
+      "Piccolo",
+      "Kuririn",
+      "Tenshinhan",
+      "Yamcha"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele treinou o menino.",
+    "explanation": "Piccolo protege Gohan do golpe de Nappa."
+  },
+  {
+    "id": "DBZ-S34",
+    "pool": "S",
+    "question": "Que dois personagens treinam juntos antes de lutar na saga Cell?",
+    "options": [
+      "Piccolo e Mister Satan",
+      "Goku e Gohan na Sala do Tempo",
+      "Vegeta e Boo",
+      "Kuririn e Freeza"
+    ],
+    "answerIndex": 1,
+    "hint": "É bem de pai e filho.",
+    "explanation": "Goku e Gohan treinaram na Sala do Espírito e do Tempo."
+  },
+  {
+    "id": "DBZ-S35",
+    "pool": "S",
+    "question": "Qual é o nome da técnica de Goku que multiplica a força dele?",
+    "options": [
+      "Genkidama",
+      "Kamehameha",
+      "Kaioken",
+      "Galick Ho"
+    ],
+    "answerIndex": 2,
+    "hint": "Tem \"Kai\" no nome.",
+    "explanation": "O Kaioken multiplica o poder de Goku."
+  },
+  {
+    "id": "DBZ-S36",
+    "pool": "S",
+    "question": "Qual é o nome do primeiro Saiyajin que virou Super Saiyajin na série?",
+    "options": [
+      "Trunks",
+      "Vegeta",
+      "Gohan",
+      "Goku"
+    ],
+    "answerIndex": 3,
+    "hint": "É o herói.",
+    "explanation": "Goku foi o primeiro a virar Super Saiyajin."
+  },
+  {
+    "id": "DBZ-S37",
+    "pool": "S",
+    "question": "Qual é o nome do lutador mascarado que é o Mestre Kame disfarçado?",
+    "options": [
+      "Jackie Chun",
+      "Mister Satan",
+      "Grande Saiyaman",
+      "Sr. Bola"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele aparece em um torneio.",
+    "explanation": "Mestre Kame se disfarçou de Jackie Chun."
+  },
+  {
+    "id": "DBZ-S38",
+    "pool": "S",
+    "question": "Qual esfera do dragão tem 4 estrelas e era a do Vovô Gohan?",
+    "options": [
+      "A de uma estrela",
+      "A de quatro estrelas",
+      "A de sete estrelas",
+      "A de duas estrelas"
+    ],
+    "answerIndex": 1,
+    "hint": "Goku guarda como lembrança.",
+    "explanation": "A esfera de quatro estrelas era a do Vovô Gohan."
+  },
+  {
+    "id": "DBZ-S39",
+    "pool": "S",
+    "question": "Qual é o apelido do mago que forma exército e é filho de Bibidi?",
+    "options": [
+      "Pui Pui",
+      "Dabura",
+      "Babidi",
+      "Yakon"
+    ],
+    "answerIndex": 2,
+    "hint": "É um pequeno mago.",
+    "explanation": "Babidi é filho do mago Bibidi."
+  },
+  {
+    "id": "DBZ-S40",
+    "pool": "S",
+    "question": "Quem foi o comandante do Exército Red Ribbon derrotado por Goku na infância?",
+    "options": [
+      "Raditz",
+      "Freeza",
+      "Cell",
+      "Comandante Red"
+    ],
+    "answerIndex": 3,
+    "hint": "O exército queria as esferas.",
+    "explanation": "Goku destruiu o Exército Red Ribbon quando era criança."
+  },
+  {
+    "id": "DBZ-S41",
+    "pool": "S",
+    "question": "Qual capanga de Freeza tem cabelo verde e é muito vaidoso?",
+    "options": [
+      "Zarbon",
+      "Dodoria",
+      "Ginyu",
+      "Nappa"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele se transforma quando fica bravo.",
+    "explanation": "Zarbon é o capanga vaidoso de Freeza."
+  },
+  {
+    "id": "DBZ-S42",
+    "pool": "S",
+    "question": "Qual capanga gordo e rosa de Freeza foi derrotado por Vegeta?",
+    "options": [
+      "Zarbon",
+      "Dodoria",
+      "Recoome",
+      "Burter"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele tem espinhos pelo corpo.",
+    "explanation": "Dodoria é o capanga rosa e brutamontes de Freeza."
+  },
+  {
+    "id": "DBZ-S43",
+    "pool": "S",
+    "question": "Contra quem Goku usou o Kaioken pela primeira vez?",
+    "options": [
+      "Cell",
+      "Freeza",
+      "Vegeta",
+      "Raditz"
+    ],
+    "answerIndex": 2,
+    "hint": "Foi na saga Saiyajin.",
+    "explanation": "Goku usou o Kaioken pela primeira vez contra Vegeta."
+  },
+  {
+    "id": "DBZ-S44",
+    "pool": "S",
+    "question": "Quem matou Nappa?",
+    "options": [
+      "Freeza",
+      "Goku",
+      "Piccolo",
+      "Vegeta"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele não aceitava falhas.",
+    "explanation": "Vegeta matou Nappa depois da derrota na Terra."
+  },
+  {
+    "id": "DBZ-S45",
+    "pool": "S",
+    "question": "Quem é o samurai gordinho que cortou a cauda de Vegeta?",
+    "options": [
+      "Yajirobe",
+      "Tenshinhan",
+      "Yamcha",
+      "Mister Satan"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele usa uma espada.",
+    "explanation": "Yajirobe cortou a cauda de Vegeta com sua espada."
+  },
+  {
+    "id": "DBZ-S46",
+    "pool": "S",
+    "question": "Como se chama o golpe pai e filho de Gohan e Goku contra Cell?",
+    "options": [
+      "Genkidama",
+      "Kamehameha Pai e Filho",
+      "Final Flash",
+      "Big Bang"
+    ],
+    "answerIndex": 1,
+    "hint": "Goku ajuda de longe.",
+    "explanation": "Gohan e Goku fazem um Kamehameha juntos contra Cell."
+  },
+  {
+    "id": "DBZ-S47",
+    "pool": "S",
+    "question": "O que é o \"ki\" em Dragon Ball?",
+    "options": [
+      "Um tipo de comida",
+      "Uma arma",
+      "A energia vital dos lutadores",
+      "A força do dragão"
+    ],
+    "answerIndex": 2,
+    "hint": "Eles aprendem a sentir.",
+    "explanation": "O ki é a energia usada nos golpes e nos voos."
+  },
+  {
+    "id": "DBZ-S48",
+    "pool": "S",
+    "question": "Qual transformação deixa o cabelo dourado e bem comprido e sem sobrancelhas?",
+    "options": [
+      "Macaco Dourado",
+      "Super Saiyajin 1",
+      "Super Saiyajin 2",
+      "Super Saiyajin 3"
+    ],
+    "answerIndex": 3,
+    "hint": "É ainda mais forte que a 2.",
+    "explanation": "O Super Saiyajin 3 tem cabelos longuíssimos."
+  },
+  {
+    "id": "DBZ-S49",
+    "pool": "S",
+    "question": "Quem criou Majin Boo?",
+    "options": [
+      "O mago Bibidi",
+      "Dr. Gero",
+      "Freeza",
+      "Dende"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é pai de Babidi.",
+    "explanation": "Majin Boo foi criado pelo mago Bibidi."
+  },
+  {
+    "id": "DBZ-S50",
+    "pool": "S",
+    "question": "Quem decide se as almas vão para o Céu ou para o Inferno?",
+    "options": [
+      "Kami-Sama",
+      "Rei Yemma",
+      "Senhor Kaioh",
+      "Mister Satan"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele fica no Outro Mundo.",
+    "explanation": "O Rei Yemma é o juiz das almas."
+  },
+  {
+    "id": "DBZ-S51",
+    "pool": "S",
+    "question": "Contra qual vilão Goku usou o Super Saiyajin 3 na Terra?",
+    "options": [
+      "Freeza",
+      "Cell",
+      "Majin Boo",
+      "Raditz"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele é rosa.",
+    "explanation": "Goku usou o Super Saiyajin 3 contra Majin Boo."
+  },
+  {
+    "id": "DBZ-S52",
+    "pool": "S",
+    "question": "Qual é o nome do grande guardião do Kami-Sama do Templo Sagrado?",
+    "options": [
+      "Yamcha",
+      "Dende",
+      "Karin",
+      "Mr. Popo"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele usa turbante.",
+    "explanation": "Mr. Popo é o assistente de Kami-Sama."
+  }
+]

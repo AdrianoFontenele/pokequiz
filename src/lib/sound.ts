@@ -4,6 +4,8 @@ let AC: AudioContext | null = null;
 let master: GainNode | null = null;
 let duck: GainNode | null = null;
 let musicOn = false;
+let musicUrl = "/fundo.m4a";
+let musicNode: AudioBufferSourceNode | null = null;
 let chipTimer: ReturnType<typeof setInterval> | null = null;
 let mStep = 0;
 let mNext = 0;
@@ -202,21 +204,44 @@ function startChip() {
   chipTimer = setInterval(chipTick, 120);
 }
 
+/** Troca a música do tema. Se já estiver tocando, passa para a nova. */
+export function setMusic(url: string) {
+  if (url === musicUrl) return;
+  musicUrl = url;
+  if (musicOn) {
+    musicOn = false;
+    void musicStart();
+  }
+}
+
 export async function musicStart() {
   audioInit();
   if (!AC || !duck || musicOn) return;
   musicOn = true;
+  const mine = musicUrl;
+  if (musicNode) {
+    try {
+      musicNode.stop();
+    } catch {}
+    musicNode = null;
+  }
+  if (chipTimer) {
+    clearInterval(chipTimer);
+    chipTimer = null;
+  }
   try {
-    const res = await fetch("/fundo.mp3");
+    const res = await fetch(mine);
     if (!res.ok) throw new Error("sem áudio");
     const buf = await AC.decodeAudioData(await res.arrayBuffer());
+    if (musicUrl !== mine) return;
     const src = AC.createBufferSource();
     src.buffer = buf;
     src.loop = true;
     src.connect(duck);
     src.start();
+    musicNode = src;
   } catch {
-    startChip();
+    if (musicUrl === mine) startChip();
   }
 }
 

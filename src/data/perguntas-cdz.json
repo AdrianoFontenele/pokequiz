@@ -1,0 +1,1318 @@
+[
+  {
+    "id": "CDZ-M01",
+    "pool": "M",
+    "question": "Qual é o nome do cavaleiro protagonista de Os Cavaleiros do Zodíaco?",
+    "options": [
+      "Seiya",
+      "Shiryu",
+      "Hyoga",
+      "Shun"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele usa a armadura de um cavalo alado.",
+    "explanation": "Seiya é o Cavaleiro de Pégaso."
+  },
+  {
+    "id": "CDZ-M02",
+    "pool": "M",
+    "question": "Qual é a constelação da armadura de Seiya?",
+    "options": [
+      "Dragão",
+      "Pégaso",
+      "Cisne",
+      "Andrômeda"
+    ],
+    "answerIndex": 1,
+    "hint": "Tem asas e é um cavalo.",
+    "explanation": "Seiya é o Cavaleiro de Pégaso."
+  },
+  {
+    "id": "CDZ-M03",
+    "pool": "M",
+    "question": "Qual é o golpe mais famoso de Seiya?",
+    "options": [
+      "Cólera do Dragão",
+      "Pó de Diamante",
+      "Meteoro de Pégaso",
+      "Corrente de Andrômeda"
+    ],
+    "answerIndex": 2,
+    "hint": "Parecem muitos meteoros.",
+    "explanation": "O Meteoro de Pégaso são golpes rápidos como estrelas cadentes."
+  },
+  {
+    "id": "CDZ-M04",
+    "pool": "M",
+    "question": "Qual cavaleiro usa a armadura do Dragão?",
+    "options": [
+      "Ikki",
+      "Seiya",
+      "Hyoga",
+      "Shiryu"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele usa um escudo forte.",
+    "explanation": "Shiryu é o Cavaleiro do Dragão."
+  },
+  {
+    "id": "CDZ-M05",
+    "pool": "M",
+    "question": "Qual cavaleiro usa a armadura do Cisne?",
+    "options": [
+      "Hyoga",
+      "Shiryu",
+      "Seiya",
+      "Shun"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele usa o gelo.",
+    "explanation": "Hyoga é o Cavaleiro de Cisne e domina o gelo."
+  },
+  {
+    "id": "CDZ-M06",
+    "pool": "M",
+    "question": "Qual cavaleiro de Bronze usa a armadura de Andrômeda?",
+    "options": [
+      "Seiya",
+      "Shun",
+      "Ikki",
+      "Hyoga"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele tem correntes.",
+    "explanation": "Shun é o Cavaleiro de Andrômeda."
+  },
+  {
+    "id": "CDZ-M07",
+    "pool": "M",
+    "question": "Quem é o Cavaleiro de Fênix?",
+    "options": [
+      "Seiya",
+      "Shun",
+      "Ikki",
+      "Shiryu"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele é irmão de Shun.",
+    "explanation": "Ikki é o irmão mais velho de Shun e usa a armadura de Fênix."
+  },
+  {
+    "id": "CDZ-M08",
+    "pool": "M",
+    "question": "Como se chama a deusa que os cavaleiros protegem?",
+    "options": [
+      "Ártemis",
+      "Afrodite",
+      "Hera",
+      "Atena"
+    ],
+    "answerIndex": 3,
+    "hint": "É a deusa da sabedoria e da guerra.",
+    "explanation": "Os cavaleiros protegem a deusa Atena."
+  },
+  {
+    "id": "CDZ-M09",
+    "pool": "M",
+    "question": "Qual é o nome humano da deusa Atena?",
+    "options": [
+      "Saori Kido",
+      "Marin",
+      "Shaina",
+      "Jabu"
+    ],
+    "answerIndex": 0,
+    "hint": "Ela é muito rica.",
+    "explanation": "Saori Kido é a reencarnação de Atena."
+  },
+  {
+    "id": "CDZ-M10",
+    "pool": "M",
+    "question": "Como se chama o local sagrado onde vivem os cavaleiros mais fortes?",
+    "options": [
+      "Castelo",
+      "Santuário",
+      "Palácio",
+      "Templo de gelo"
+    ],
+    "answerIndex": 1,
+    "hint": "É na Grécia.",
+    "explanation": "O Santuário é a casa dos cavaleiros de Atena."
+  },
+  {
+    "id": "CDZ-M11",
+    "pool": "M",
+    "question": "Quantas Casas do Zodíaco existem?",
+    "options": [
+      "Dez",
+      "Sete",
+      "Doze",
+      "Quinze"
+    ],
+    "answerIndex": 2,
+    "hint": "Como os meses do ano.",
+    "explanation": "São doze Casas, uma para cada signo."
+  },
+  {
+    "id": "CDZ-M12",
+    "pool": "M",
+    "question": "Qual é a cor das armaduras dos cavaleiros mais poderosos?",
+    "options": [
+      "Verde",
+      "Prateada",
+      "Preta",
+      "Dourada"
+    ],
+    "answerIndex": 3,
+    "hint": "Brilha como o sol.",
+    "explanation": "As armaduras de ouro são as mais poderosas."
+  },
+  {
+    "id": "CDZ-M13",
+    "pool": "M",
+    "question": "Qual é a energia que os cavaleiros usam para lutar?",
+    "options": [
+      "Cosmo",
+      "Fumaça",
+      "Ki",
+      "Magia verde"
+    ],
+    "answerIndex": 0,
+    "hint": "É como uma energia do universo.",
+    "explanation": "O Cosmo é a energia dos cavaleiros."
+  },
+  {
+    "id": "CDZ-M14",
+    "pool": "M",
+    "question": "Qual é o golpe de gelo de Hyoga?",
+    "options": [
+      "Meteoro de Pégaso",
+      "Pó de Diamante",
+      "Cólera do Dragão",
+      "Ave Fênix"
+    ],
+    "answerIndex": 1,
+    "hint": "São cristais gelados.",
+    "explanation": "O Pó de Diamante congela os inimigos."
+  },
+  {
+    "id": "CDZ-M15",
+    "pool": "M",
+    "question": "Qual é o golpe famoso de Shiryu?",
+    "options": [
+      "Corrente de Andrômeda",
+      "Pó de Diamante",
+      "Cólera do Dragão",
+      "Meteoro de Pégaso"
+    ],
+    "answerIndex": 2,
+    "hint": "O dragão sobe pelos ares.",
+    "explanation": "A Cólera do Dragão é o golpe de Shiryu."
+  },
+  {
+    "id": "CDZ-M16",
+    "pool": "M",
+    "question": "Qual é a arma principal de Shun?",
+    "options": [
+      "Escudo",
+      "Espada",
+      "Arco",
+      "Correntes"
+    ],
+    "answerIndex": 3,
+    "hint": "Elas se mexem sozinhas.",
+    "explanation": "As correntes de Andrômeda protegem e atacam."
+  },
+  {
+    "id": "CDZ-M17",
+    "pool": "M",
+    "question": "Qual é o golpe famoso de Ikki?",
+    "options": [
+      "Ave Fênix",
+      "Meteoro de Pégaso",
+      "Pó de Diamante",
+      "Cólera do Dragão"
+    ],
+    "answerIndex": 0,
+    "hint": "Parece um pássaro de fogo.",
+    "explanation": "A Ave Fênix é um golpe de fogo de Ikki."
+  },
+  {
+    "id": "CDZ-M18",
+    "pool": "M",
+    "question": "Quem é a irmã que Seiya procura?",
+    "options": [
+      "Saori",
+      "Seika",
+      "Shaina",
+      "Marin"
+    ],
+    "answerIndex": 1,
+    "hint": "Ela foi levada quando ele era pequeno.",
+    "explanation": "Seiya procura sua irmã Seika."
+  },
+  {
+    "id": "CDZ-M19",
+    "pool": "M",
+    "question": "De que são feitas as armaduras dos cavaleiros?",
+    "options": [
+      "Madeira",
+      "Plástico",
+      "Metal especial que renasce com sangue",
+      "Algodão"
+    ],
+    "answerIndex": 2,
+    "hint": "Elas se reparam com sangue.",
+    "explanation": "As armaduras são consertadas com sangue de cavaleiro."
+  },
+  {
+    "id": "CDZ-M20",
+    "pool": "M",
+    "question": "Qual cavaleiro de ouro é o de Sagitário?",
+    "options": [
+      "Milo",
+      "Mu",
+      "Shaka",
+      "Aiolos"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele protegeu a bebê Saori.",
+    "explanation": "Aiolos é o Cavaleiro de Sagitário."
+  },
+  {
+    "id": "CDZ-M21",
+    "pool": "M",
+    "question": "Qual cavaleiro de ouro é o de Leão?",
+    "options": [
+      "Aiolia",
+      "Aldebaran",
+      "Shura",
+      "Camus"
+    ],
+    "answerIndex": 0,
+    "hint": "É irmão de Aiolos.",
+    "explanation": "Aiolia é o Cavaleiro de Leão."
+  },
+  {
+    "id": "CDZ-M22",
+    "pool": "M",
+    "question": "Qual cavaleiro de ouro é o de Virgem?",
+    "options": [
+      "Mu",
+      "Shaka",
+      "Milo",
+      "Aldebaran"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele quase sempre está de olhos fechados.",
+    "explanation": "Shaka de Virgem é o homem mais próximo de Deus."
+  },
+  {
+    "id": "CDZ-M23",
+    "pool": "M",
+    "question": "Qual cavaleiro de ouro é o de Áries?",
+    "options": [
+      "Aldebaran",
+      "Shaka",
+      "Mu",
+      "Dohko"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele conserta armaduras.",
+    "explanation": "Mu de Áries repara armaduras."
+  },
+  {
+    "id": "CDZ-M24",
+    "pool": "M",
+    "question": "Qual cavaleiro de ouro é o de Touro?",
+    "options": [
+      "Shura",
+      "Mu",
+      "Milo",
+      "Aldebaran"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele é bem grandão.",
+    "explanation": "Aldebaran de Touro é gigante e amigo dos cavaleiros."
+  },
+  {
+    "id": "CDZ-M25",
+    "pool": "M",
+    "question": "Qual cavaleiro de ouro é o de Aquário?",
+    "options": [
+      "Camus",
+      "Milo",
+      "Shura",
+      "Afrodite"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é mestre de Hyoga.",
+    "explanation": "Camus de Aquário domina o gelo."
+  },
+  {
+    "id": "CDZ-M26",
+    "pool": "M",
+    "question": "Qual cavaleiro de ouro é o de Escorpião?",
+    "options": [
+      "Camus",
+      "Milo",
+      "Aiolia",
+      "Shaka"
+    ],
+    "answerIndex": 1,
+    "hint": "Usa a Agulha Escarlate.",
+    "explanation": "Milo de Escorpião usa a Agulha Escarlate."
+  },
+  {
+    "id": "CDZ-M27",
+    "pool": "M",
+    "question": "Qual cavaleiro de ouro é o de Capricórnio?",
+    "options": [
+      "Aldebaran",
+      "Mu",
+      "Shura",
+      "Aiolos"
+    ],
+    "answerIndex": 2,
+    "hint": "Seu golpe é uma espada.",
+    "explanation": "Shura de Capricórnio usa a Excalibur."
+  },
+  {
+    "id": "CDZ-M28",
+    "pool": "M",
+    "question": "Qual cavaleiro de ouro é o de Peixes?",
+    "options": [
+      "Milo",
+      "Shaka",
+      "Camus",
+      "Afrodite"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele usa rosas.",
+    "explanation": "Afrodite de Peixes ataca com rosas."
+  },
+  {
+    "id": "CDZ-M29",
+    "pool": "M",
+    "question": "Qual cavaleiro de ouro é o de Câncer?",
+    "options": [
+      "Máscara da Morte",
+      "Mu",
+      "Shaka",
+      "Aldebaran"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele coleciona máscaras.",
+    "explanation": "Máscara da Morte é o Cavaleiro de Câncer."
+  },
+  {
+    "id": "CDZ-M30",
+    "pool": "M",
+    "question": "Qual cavaleiro de ouro é o de Libra?",
+    "options": [
+      "Mu",
+      "Dohko",
+      "Shaka",
+      "Milo"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele é bem velho.",
+    "explanation": "Dohko de Libra, o Mestre Ancião, tem mais de 200 anos."
+  },
+  {
+    "id": "CDZ-M31",
+    "pool": "M",
+    "question": "Quem é o cavaleiro de ouro de Gêmeos?",
+    "options": [
+      "Mu",
+      "Aiolia",
+      "Saga",
+      "Shura"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele tem um irmão gêmeo.",
+    "explanation": "Saga de Gêmeos tem um lado bom e um lado mal."
+  },
+  {
+    "id": "CDZ-M32",
+    "pool": "M",
+    "question": "Quem é a Cavaleira de Cobra que odeia Seiya no começo?",
+    "options": [
+      "June",
+      "Marin",
+      "Saori",
+      "Shaina"
+    ],
+    "answerIndex": 3,
+    "hint": "Ela usa uma armadura de cobra.",
+    "explanation": "Shaina é a Cavaleira de Cobra."
+  },
+  {
+    "id": "CDZ-M33",
+    "pool": "M",
+    "question": "Quem é a cavaleira de Camaleão amiga de Shun?",
+    "options": [
+      "June",
+      "Marin",
+      "Shaina",
+      "Saori"
+    ],
+    "answerIndex": 0,
+    "hint": "Ela treinou com Shun.",
+    "explanation": "June é a Cavaleira de Camaleão."
+  },
+  {
+    "id": "CDZ-M34",
+    "pool": "M",
+    "question": "Como se chama o torneio que abre a série (a Guerra Galáctica)?",
+    "options": [
+      "Torneio Pokémon",
+      "Guerra Galáctica",
+      "Liga Pokémon",
+      "Copa Cosmo"
+    ],
+    "answerIndex": 1,
+    "hint": "Os cavaleiros lutam pela armadura de ouro.",
+    "explanation": "A Guerra Galáctica é um torneio dos cavaleiros de bronze."
+  },
+  {
+    "id": "CDZ-M35",
+    "pool": "M",
+    "question": "Qual é o nome do rival que usa a armadura de Unicórnio?",
+    "options": [
+      "Shun",
+      "Seiya",
+      "Jabu",
+      "Ikki"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele é amigo e rival.",
+    "explanation": "Jabu de Unicórnio é um dos Cavaleiros de Bronze."
+  },
+  {
+    "id": "CDZ-M36",
+    "pool": "M",
+    "question": "Quem é o mestre de Seiya?",
+    "options": [
+      "Mu",
+      "Dohko",
+      "Camus",
+      "Marin"
+    ],
+    "answerIndex": 3,
+    "hint": "Ela usa uma máscara.",
+    "explanation": "Marin é a mestra de Seiya."
+  },
+  {
+    "id": "CDZ-M37",
+    "pool": "M",
+    "question": "Quem é o Mestre de Shiryu?",
+    "options": [
+      "Dohko de Libra",
+      "Camus",
+      "Mu",
+      "Milo"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele vive na China.",
+    "explanation": "Dohko treinou Shiryu na China."
+  },
+  {
+    "id": "CDZ-M38",
+    "pool": "M",
+    "question": "Quem é o mestre de Hyoga?",
+    "options": [
+      "Dohko",
+      "Camus",
+      "Mu",
+      "Marin"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele vive no gelo da Sibéria.",
+    "explanation": "Camus de Aquário ensina Hyoga."
+  },
+  {
+    "id": "CDZ-M39",
+    "pool": "M",
+    "question": "Em qual país fica o Santuário?",
+    "options": [
+      "Egito",
+      "Japão",
+      "Grécia",
+      "China"
+    ],
+    "answerIndex": 2,
+    "hint": "Os deuses gregos moram lá.",
+    "explanation": "O Santuário fica na Grécia."
+  },
+  {
+    "id": "CDZ-M40",
+    "pool": "M",
+    "question": "Quem é o deus dos mares?",
+    "options": [
+      "Atena",
+      "Hades",
+      "Zeus",
+      "Poseidon"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele tem um tridente.",
+    "explanation": "Poseidon é o deus dos mares."
+  },
+  {
+    "id": "CDZ-M41",
+    "pool": "M",
+    "question": "Quem é o deus do submundo?",
+    "options": [
+      "Hades",
+      "Poseidon",
+      "Zeus",
+      "Ares"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele comanda os mortos.",
+    "explanation": "Hades é o deus dos mortos."
+  },
+  {
+    "id": "CDZ-M42",
+    "pool": "M",
+    "question": "Qual é o nome do pequeno aprendiz de Mu?",
+    "options": [
+      "Jabu",
+      "Kiki",
+      "Seika",
+      "Shun"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele é bem pequenininho.",
+    "explanation": "Kiki é o aprendiz de Mu."
+  },
+  {
+    "id": "CDZ-M43",
+    "pool": "M",
+    "question": "Qual a arma de Shiryu no escudo do Dragão?",
+    "options": [
+      "Arco",
+      "Espada",
+      "Escudo do Dragão",
+      "Machado"
+    ],
+    "answerIndex": 2,
+    "hint": "Quase nada o fura.",
+    "explanation": "O Escudo do Dragão é a defesa de Shiryu."
+  },
+  {
+    "id": "CDZ-M44",
+    "pool": "M",
+    "question": "Quem usa o Pó de Diamante?",
+    "options": [
+      "Ikki",
+      "Seiya",
+      "Shun",
+      "Hyoga"
+    ],
+    "answerIndex": 3,
+    "hint": "Congela tudo.",
+    "explanation": "Hyoga é quem domina o gelo."
+  },
+  {
+    "id": "CDZ-M45",
+    "pool": "M",
+    "question": "Qual a cor da armadura de Hyoga?",
+    "options": [
+      "Branca",
+      "Preta",
+      "Roxa",
+      "Dourada"
+    ],
+    "answerIndex": 0,
+    "hint": "Combina com o gelo.",
+    "explanation": "A armadura do Cisne é branca."
+  },
+  {
+    "id": "CDZ-M46",
+    "pool": "M",
+    "question": "Quem protegeu a bebê Saori ao fugir do Santuário?",
+    "options": [
+      "Mu",
+      "Aiolos",
+      "Seiya",
+      "Dohko"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele era um cavaleiro de ouro.",
+    "explanation": "Aiolos fugiu com a bebê Atena."
+  },
+  {
+    "id": "CDZ-S01",
+    "pool": "S",
+    "question": "Qual é o nome do cavaleiro que conserta armaduras e vive no Tibete?",
+    "options": [
+      "Dohko",
+      "Shaka",
+      "Mu de Áries",
+      "Camus"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele é o primeiro a aparecer na batalha das doze casas.",
+    "explanation": "Mu de Áries conserta as armaduras."
+  },
+  {
+    "id": "CDZ-S02",
+    "pool": "S",
+    "question": "Quem foi o falso Grande Mestre do Santuário?",
+    "options": [
+      "Dohko",
+      "Aiolos",
+      "Mu",
+      "Saga"
+    ],
+    "answerIndex": 3,
+    "hint": "Era o Cavaleiro de Gêmeos.",
+    "explanation": "Saga se passou por Grande Mestre."
+  },
+  {
+    "id": "CDZ-S03",
+    "pool": "S",
+    "question": "Quem é o irmão gêmeo de Saga?",
+    "options": [
+      "Kanon",
+      "Aiolia",
+      "Shura",
+      "Milo"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele ficou preso no Cabo Sunion.",
+    "explanation": "Kanon é o irmão gêmeo de Saga."
+  },
+  {
+    "id": "CDZ-S04",
+    "pool": "S",
+    "question": "Qual é o nome do golpe de Shura de Capricórnio?",
+    "options": [
+      "Agulha Escarlate",
+      "Excalibur",
+      "Pó de Diamante",
+      "Ave Fênix"
+    ],
+    "answerIndex": 1,
+    "hint": "Corta como uma espada.",
+    "explanation": "A Excalibur é o golpe de Shura."
+  },
+  {
+    "id": "CDZ-S05",
+    "pool": "S",
+    "question": "Qual é o golpe de Milo de Escorpião?",
+    "options": [
+      "Rosas Diabólicas",
+      "Excalibur",
+      "Agulha Escarlate",
+      "Ave Fênix"
+    ],
+    "answerIndex": 2,
+    "hint": "Perfura quinze vezes.",
+    "explanation": "Milo usa a Agulha Escarlate."
+  },
+  {
+    "id": "CDZ-S06",
+    "pool": "S",
+    "question": "Qual é o golpe de Aldebaran de Touro?",
+    "options": [
+      "Cólera do Dragão",
+      "Excalibur",
+      "Agulha Escarlate",
+      "Grande Chifre"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele investe como um touro.",
+    "explanation": "Aldebaran usa o Grande Chifre."
+  },
+  {
+    "id": "CDZ-S07",
+    "pool": "S",
+    "question": "Qual é o golpe famoso de Aiolia de Leão?",
+    "options": [
+      "Relâmpago de Plasma",
+      "Excalibur",
+      "Ave Fênix",
+      "Pó de Diamante"
+    ],
+    "answerIndex": 0,
+    "hint": "São raios.",
+    "explanation": "O Relâmpago de Plasma é o golpe de Aiolia."
+  },
+  {
+    "id": "CDZ-S08",
+    "pool": "S",
+    "question": "Qual é o golpe de Shaka de Virgem?",
+    "options": [
+      "Agulha Escarlate",
+      "Tesouro do Céu",
+      "Cólera do Dragão",
+      "Relâmpago de Plasma"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele abre os olhos para usar.",
+    "explanation": "Shaka usa o Tesouro do Céu."
+  },
+  {
+    "id": "CDZ-S09",
+    "pool": "S",
+    "question": "Qual é o golpe de Dohko de Libra?",
+    "options": [
+      "Corrente de Andrômeda",
+      "Meteoro de Pégaso",
+      "Cólera dos Cem Dragões",
+      "Ave Fênix"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele tem cem dragões.",
+    "explanation": "Dohko usa a Cólera dos Cem Dragões."
+  },
+  {
+    "id": "CDZ-S10",
+    "pool": "S",
+    "question": "Quem usa as Rosas Diabólicas?",
+    "options": [
+      "Mu",
+      "Shaka",
+      "Milo",
+      "Afrodite"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele é de Peixes.",
+    "explanation": "Afrodite usa rosas perfumadas e mortais."
+  },
+  {
+    "id": "CDZ-S11",
+    "pool": "S",
+    "question": "Quem usa a Onda do Inferno?",
+    "options": [
+      "Máscara da Morte",
+      "Mu",
+      "Aiolia",
+      "Shaka"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele manda almas para o Yomotsu.",
+    "explanation": "Máscara da Morte usa a Onda do Inferno."
+  },
+  {
+    "id": "CDZ-S12",
+    "pool": "S",
+    "question": "Quem é o grande vilão que Atena enfrenta no Hades?",
+    "options": [
+      "Poseidon",
+      "Hades",
+      "Ares",
+      "Apolo"
+    ],
+    "answerIndex": 1,
+    "hint": "É o deus do submundo.",
+    "explanation": "Atena enfrenta Hades na saga final."
+  },
+  {
+    "id": "CDZ-S13",
+    "pool": "S",
+    "question": "Como se chamam os guerreiros do deus Poseidon?",
+    "options": [
+      "Cavaleiros de Prata",
+      "Spectros",
+      "Generais Marinas",
+      "Cavaleiros Negros"
+    ],
+    "answerIndex": 2,
+    "hint": "Eles usam escamas.",
+    "explanation": "Os Generais Marinas servem Poseidon."
+  },
+  {
+    "id": "CDZ-S14",
+    "pool": "S",
+    "question": "Como se chamam os guerreiros do deus Hades?",
+    "options": [
+      "Cavaleiros de Bronze",
+      "Generais Marinas",
+      "Cavaleiros de Ouro",
+      "Spectros"
+    ],
+    "answerIndex": 3,
+    "hint": "Eles vestem sapuris.",
+    "explanation": "Os Spectros servem Hades."
+  },
+  {
+    "id": "CDZ-S15",
+    "pool": "S",
+    "question": "O que Saori usa para ser Atena e protege Seiya?",
+    "options": [
+      "Báculo de Atena",
+      "Espada",
+      "Escudo",
+      "Arco"
+    ],
+    "answerIndex": 0,
+    "hint": "Ela segura em batalha.",
+    "explanation": "O Báculo de Atena é o símbolo da deusa."
+  },
+  {
+    "id": "CDZ-S16",
+    "pool": "S",
+    "question": "Qual flecha atinge Atena no peito?",
+    "options": [
+      "A Flecha de Prata",
+      "A Flecha de Ouro",
+      "A Flecha de Bronze",
+      "A Flecha do Dragão"
+    ],
+    "answerIndex": 1,
+    "hint": "Foi lançada por Saga.",
+    "explanation": "A Flecha de Ouro atinge Atena."
+  },
+  {
+    "id": "CDZ-S17",
+    "pool": "S",
+    "question": "Qual é a primeira casa que os cavaleiros precisam atravessar?",
+    "options": [
+      "Casa de Gêmeos",
+      "Casa de Peixes",
+      "Casa de Áries",
+      "Casa de Libra"
+    ],
+    "answerIndex": 2,
+    "hint": "Guardada por Mu.",
+    "explanation": "A Casa de Áries é a primeira."
+  },
+  {
+    "id": "CDZ-S18",
+    "pool": "S",
+    "question": "Qual é a última casa antes do Grande Mestre?",
+    "options": [
+      "Casa de Touro",
+      "Casa de Áries",
+      "Casa de Libra",
+      "Casa de Peixes"
+    ],
+    "answerIndex": 3,
+    "hint": "Guardada por Afrodite.",
+    "explanation": "A Casa de Peixes é a décima segunda."
+  },
+  {
+    "id": "CDZ-S19",
+    "pool": "S",
+    "question": "Quem luta contra Hyoga na Casa de Aquário?",
+    "options": [
+      "Camus",
+      "Milo",
+      "Shaka",
+      "Dohko"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é seu mestre.",
+    "explanation": "Hyoga enfrenta seu mestre Camus."
+  },
+  {
+    "id": "CDZ-S20",
+    "pool": "S",
+    "question": "Quem passa pela Casa de Virgem e encontra Shaka?",
+    "options": [
+      "Seiya",
+      "Ikki",
+      "Shiryu",
+      "Hyoga"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele aparece sempre quando é preciso.",
+    "explanation": "Ikki enfrenta Shaka na Casa de Virgem."
+  },
+  {
+    "id": "CDZ-S21",
+    "pool": "S",
+    "question": "Qual é o nome do cavaleiro de Lagarto?",
+    "options": [
+      "Camus",
+      "Shura",
+      "Misty",
+      "Milo"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele é bem vaidoso.",
+    "explanation": "Misty de Lagarto é um Cavaleiro de Prata."
+  },
+  {
+    "id": "CDZ-S22",
+    "pool": "S",
+    "question": "Qual é o nome do cavaleiro de Unicórnio?",
+    "options": [
+      "Nachi",
+      "Ban",
+      "Geki",
+      "Jabu"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele é amigo de Seiya.",
+    "explanation": "Jabu é o Cavaleiro de Unicórnio."
+  },
+  {
+    "id": "CDZ-S23",
+    "pool": "S",
+    "question": "Qual é o nome do cavaleiro de Lobo?",
+    "options": [
+      "Nachi",
+      "Ban",
+      "Geki",
+      "Ichi"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é amigo de Seiya.",
+    "explanation": "Nachi é o Cavaleiro de Lobo."
+  },
+  {
+    "id": "CDZ-S24",
+    "pool": "S",
+    "question": "Qual é o nome do cavaleiro de Urso?",
+    "options": [
+      "Nachi",
+      "Geki",
+      "Ban",
+      "Ichi"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele é forte e grande.",
+    "explanation": "Geki é o Cavaleiro de Urso."
+  },
+  {
+    "id": "CDZ-S25",
+    "pool": "S",
+    "question": "Qual é o nome do cavaleiro de Leão Menor?",
+    "options": [
+      "Nachi",
+      "Geki",
+      "Ban",
+      "Ichi"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele é um jovem lutador.",
+    "explanation": "Ban é o Cavaleiro de Leão Menor."
+  },
+  {
+    "id": "CDZ-S26",
+    "pool": "S",
+    "question": "Qual é o nome do cavaleiro de Hidra?",
+    "options": [
+      "Geki",
+      "Nachi",
+      "Ban",
+      "Ichi"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele é um dos \"Cavaleiros de Bronze\".",
+    "explanation": "Ichi é o Cavaleiro de Hidra."
+  },
+  {
+    "id": "CDZ-S27",
+    "pool": "S",
+    "question": "Qual é o golpe mais forte de Shun que usa o poder da nebulosa?",
+    "options": [
+      "Nebulosa de Andrômeda",
+      "Corrente de Andrômeda",
+      "Cólera do Dragão",
+      "Ave Fênix"
+    ],
+    "answerIndex": 0,
+    "hint": "Seu poder cresce com o cosmo.",
+    "explanation": "A Nebulosa de Andrômeda é o golpe final de Shun."
+  },
+  {
+    "id": "CDZ-S28",
+    "pool": "S",
+    "question": "Como se chama o grande Cavaleiro de Ouro velho amigo de Mu?",
+    "options": [
+      "Aldebaran",
+      "Dohko",
+      "Milo",
+      "Camus"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele viveu na Guerra Santa anterior.",
+    "explanation": "Dohko lutou na Guerra Santa anterior."
+  },
+  {
+    "id": "CDZ-S29",
+    "pool": "S",
+    "question": "Qual é o nome da Guerra Santa contra o deus Hades?",
+    "options": [
+      "Guerra Fria",
+      "Guerra dos Tronos",
+      "Guerra Santa",
+      "Guerra das Casas"
+    ],
+    "answerIndex": 2,
+    "hint": "Atena contra Hades.",
+    "explanation": "Os cavaleiros lutam na Guerra Santa contra Hades."
+  },
+  {
+    "id": "CDZ-S30",
+    "pool": "S",
+    "question": "Quem é a mulher que treina Seiya?",
+    "options": [
+      "June",
+      "Shaina",
+      "Saori",
+      "Marin"
+    ],
+    "answerIndex": 3,
+    "hint": "Ela usa uma máscara e armadura de águia.",
+    "explanation": "Marin é a mestra de Seiya."
+  },
+  {
+    "id": "CDZ-S31",
+    "pool": "S",
+    "question": "Quem destruiu o Muro das Lamentações?",
+    "options": [
+      "Os cavaleiros de ouro",
+      "Seiya",
+      "Ikki",
+      "Shiryu"
+    ],
+    "answerIndex": 0,
+    "hint": "Eles se sacrificam juntos.",
+    "explanation": "Os cavaleiros de ouro juntos derrubam o Muro das Lamentações."
+  },
+  {
+    "id": "CDZ-S32",
+    "pool": "S",
+    "question": "Quantos Cavaleiros de Bronze principais são os protagonistas?",
+    "options": [
+      "Quatro",
+      "Cinco",
+      "Três",
+      "Sete"
+    ],
+    "answerIndex": 1,
+    "hint": "Pégaso, Dragão, Cisne, Andrômeda e Fênix.",
+    "explanation": "Os cinco protagonistas são Seiya, Shiryu, Hyoga, Shun e Ikki."
+  },
+  {
+    "id": "CDZ-S33",
+    "pool": "S",
+    "question": "Qual é o nome do Cavaleiro de Ouro que protegia a bebê Saori?",
+    "options": [
+      "Aldebaran",
+      "Saga",
+      "Aiolos",
+      "Shaka"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele era de Sagitário.",
+    "explanation": "Aiolos protegeu Atena bebê."
+  },
+  {
+    "id": "CDZ-S34",
+    "pool": "S",
+    "question": "Qual cavaleiro de ouro foi traidor injustamente acusado?",
+    "options": [
+      "Camus",
+      "Mu",
+      "Shaka",
+      "Aiolos"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele foi acusado por Saga.",
+    "explanation": "Aiolos foi acusado de traição por Saga."
+  },
+  {
+    "id": "CDZ-S35",
+    "pool": "S",
+    "question": "Quem enfrentou Shura na Casa de Capricórnio?",
+    "options": [
+      "Shiryu",
+      "Seiya",
+      "Hyoga",
+      "Shun"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele tem um Escudo do Dragão.",
+    "explanation": "Shiryu enfrenta Shura de Capricórnio."
+  },
+  {
+    "id": "CDZ-S36",
+    "pool": "S",
+    "question": "Em qual ilha Ikki treinou?",
+    "options": [
+      "Ilha de Páscoa",
+      "Ilha da Rainha da Morte",
+      "Ilha do Dragão",
+      "Ilha de Gelo"
+    ],
+    "answerIndex": 1,
+    "hint": "É um lugar muito perigoso.",
+    "explanation": "Ikki treinou na Ilha da Rainha da Morte."
+  },
+  {
+    "id": "CDZ-S37",
+    "pool": "S",
+    "question": "Onde Hyoga treinou?",
+    "options": [
+      "China",
+      "Grécia",
+      "Sibéria",
+      "Egito"
+    ],
+    "answerIndex": 2,
+    "hint": "Lugar de muito gelo.",
+    "explanation": "Hyoga treinou nas terras geladas da Sibéria."
+  },
+  {
+    "id": "CDZ-S38",
+    "pool": "S",
+    "question": "Onde Shiryu treinou?",
+    "options": [
+      "Egito",
+      "Grécia",
+      "Sibéria",
+      "Cinco Picos Antigos, na China"
+    ],
+    "answerIndex": 3,
+    "hint": "Seu mestre era Dohko.",
+    "explanation": "Shiryu treinou na China com Dohko."
+  },
+  {
+    "id": "CDZ-S39",
+    "pool": "S",
+    "question": "Quem é o irmão mais velho de Aiolia?",
+    "options": [
+      "Aiolos",
+      "Saga",
+      "Shura",
+      "Milo"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele protegeu Atena bebê.",
+    "explanation": "Aiolos é o irmão mais velho de Aiolia."
+  },
+  {
+    "id": "CDZ-S40",
+    "pool": "S",
+    "question": "Qual é a defesa de Mu de Áries que bloqueia golpes?",
+    "options": [
+      "Escudo do Dragão",
+      "Muralha de Cristal",
+      "Corrente de Andrômeda",
+      "Pó de Diamante"
+    ],
+    "answerIndex": 1,
+    "hint": "Parece um espelho.",
+    "explanation": "Mu usa a Muralha de Cristal."
+  },
+  {
+    "id": "CDZ-S41",
+    "pool": "S",
+    "question": "Qual golpe de Seiya é ainda mais forte que o Meteoro de Pégaso?",
+    "options": [
+      "Cólera do Dragão",
+      "Pó de Diamante",
+      "Cometa de Pégaso",
+      "Ave Fênix"
+    ],
+    "answerIndex": 2,
+    "hint": "Parece um só golpe enorme.",
+    "explanation": "O Cometa de Pégaso é o golpe mais forte de Seiya."
+  },
+  {
+    "id": "CDZ-S42",
+    "pool": "S",
+    "question": "Quais são os deuses gêmeos que servem Hades?",
+    "options": [
+      "Poseidon e Atena",
+      "Zeus e Hera",
+      "Ares e Apolo",
+      "Hypnos e Thanatos"
+    ],
+    "answerIndex": 3,
+    "hint": "Um é o Sono e o outro a Morte.",
+    "explanation": "Hypnos (Sono) e Thanatos (Morte) servem Hades."
+  },
+  {
+    "id": "CDZ-S43",
+    "pool": "S",
+    "question": "Qual é o nome do Juiz do Inferno de Wyvern?",
+    "options": [
+      "Radamanthys",
+      "Minos",
+      "Aiacos",
+      "Kanon"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele tem uma armadura de dragão.",
+    "explanation": "Radamanthys é o Juiz de Wyvern."
+  },
+  {
+    "id": "CDZ-S44",
+    "pool": "S",
+    "question": "Quem comanda o deus Poseidon na Guerra Santa dos mares?",
+    "options": [
+      "Seiya",
+      "Julian Solo",
+      "Saori",
+      "Jabu"
+    ],
+    "answerIndex": 1,
+    "hint": "Poseidon se esconde em um humano.",
+    "explanation": "Julian Solo é o corpo humano de Poseidon."
+  },
+  {
+    "id": "CDZ-S45",
+    "pool": "S",
+    "question": "Quem enviou crianças órfãs para treinar pelo mundo?",
+    "options": [
+      "Dohko",
+      "Saga",
+      "Mitsumasa Kido",
+      "Poseidon"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele era o avô de Saori.",
+    "explanation": "Mitsumasa Kido enviou os cavaleiros de bronze para treinar."
+  },
+  {
+    "id": "CDZ-S46",
+    "pool": "S",
+    "question": "Qual é o nome da Cavaleira de Águia?",
+    "options": [
+      "Saori",
+      "Shaina",
+      "June",
+      "Marin"
+    ],
+    "answerIndex": 3,
+    "hint": "Ela treinou Seiya.",
+    "explanation": "Marin é a Cavaleira de Águia."
+  },
+  {
+    "id": "CDZ-S47",
+    "pool": "S",
+    "question": "Qual é o nome do Santuário onde fica o Grande Mestre?",
+    "options": [
+      "Santuário de Atena",
+      "Templo de Poseidon",
+      "Castelo de Hades",
+      "Palácio de Zeus"
+    ],
+    "answerIndex": 0,
+    "hint": "Fica no topo.",
+    "explanation": "O Grande Mestre fica no Santuário de Atena."
+  },
+  {
+    "id": "CDZ-S48",
+    "pool": "S",
+    "question": "Qual é o nome do cavaleiro de ouro mais antigo e sábio?",
+    "options": [
+      "Mu",
+      "Dohko",
+      "Shura",
+      "Aiolia"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele cuida de Shiryu.",
+    "explanation": "Dohko é o mais velho dos cavaleiros de ouro."
+  }
+]

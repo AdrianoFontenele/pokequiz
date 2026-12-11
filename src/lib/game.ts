@@ -36,10 +36,12 @@ export function idsOf(qs: Question[], pool: Pool): string[] {
 /** Baralho por pool: sem repetir até esgotar, depois reembaralha. */
 export function draw(qs: Question[], decks: Decks, pool: Pool): { q: Question; decks: Decks } {
   const byId = new Map(qs.map((q) => [q.id, q]));
+  // o baralho guarda as cartas de todos os temas; só mexe nas do tema atual
+  const others = decks[pool].filter((id) => !byId.has(id));
   let deck = decks[pool].filter((id) => byId.has(id));
   if (!deck.length) deck = shuffle(idsOf(qs, pool));
   const [id, ...rest] = deck;
-  return { q: byId.get(id)!, decks: { ...decks, [pool]: rest } };
+  return { q: byId.get(id)!, decks: { ...decks, [pool]: [...rest, ...others] } };
 }
 
 export function mix(q: Question, p: number): Item {
@@ -112,7 +114,7 @@ export function loadLocal(): Local {
   let prizeSeen = false;
   try {
     const d = JSON.parse(localStorage.getItem(K.decks) ?? "null");
-    const ids = (a: unknown): a is string[] => Array.isArray(a) && a.length <= 120 && a.every((x) => typeof x === "string" && x.length <= 8);
+    const ids = (a: unknown): a is string[] => Array.isArray(a) && a.length <= 400 && a.every((x) => typeof x === "string" && x.length <= 10);
     if (d && ids(d.S) && ids(d.M)) decks = d;
     prizeSeen = localStorage.getItem(K.prize) === "1";
     localStorage.removeItem("pokequiz_code_v1"); // código de família: recurso removido

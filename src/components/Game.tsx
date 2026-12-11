@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Robot from "./Robot";
 import Leaderboard from "./Leaderboard";
 import RoomHost from "./RoomHost";
+import { ThemeCtx } from "./ThemeCtx";
+import { THEMES, THEME_KEY, bundledFor, isTheme, themeOf, type ThemeId } from "@/lib/themes";
 import {
   BUNDLED,
   GLY,
@@ -28,7 +30,7 @@ import {
   type Question,
   type SavedGame,
 } from "@/lib/game";
-import { audioInit, burst, isMuted, isNatural, musicStart, onTalking, sfx, shush, speak, toggleMute, toggleNatural } from "@/lib/sound";
+import { audioInit, burst, isMuted, isNatural, musicStart, onTalking, setMusic, sfx, shush, speak, toggleMute, toggleNatural } from "@/lib/sound";
 import { flushGames, loadQuestions, queueGame } from "@/lib/sync";
 
 type Mode = "duo" | "friends";
@@ -86,6 +88,9 @@ export default function Game() {
   const [saved, setSaved] = useState<SavedGame | null>(null);
 
   const gRef = useRef<G | null>(null);
+  const [theme, setTheme] = useState<ThemeId>("pokemon");
+  const [pickOpen, setPickOpen] = useState(false);
+  const themeRef = useRef<ThemeId>("pokemon");
   const qsRef = useRef<Question[]>(BUNDLED);
   const decksRef = useRef<Decks>({ S: [], M: [] });
   const prizeRef = useRef(false);
@@ -142,8 +147,17 @@ export default function Game() {
       const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
       setIos(/iPhone|iPad|iPod/.test(navigator.userAgent) && !standalone);
       setReady(true);
-      void loadQuestions().then((qs) => {
-        if (qs) qsRef.current = qs;
+      let th: ThemeId = "pokemon";
+      try {
+        const v = localStorage.getItem(THEME_KEY);
+        if (isTheme(v)) th = v;
+      } catch {}
+      themeRef.current = th;
+      setTheme(th);
+      qsRef.current = bundledFor(th);
+      setMusic(themeOf(th).music);
+      void loadQuestions(th).then((qs) => {
+        if (qs && themeRef.current === th) qsRef.current = qs;
       });
       void syncNow();
     });
@@ -334,6 +348,20 @@ export default function Game() {
       "duo",
     );
 
+  function chooseTheme(id: ThemeId) {
+    themeRef.current = id;
+    setTheme(id);
+    setPickOpen(false);
+    try {
+      localStorage.setItem(THEME_KEY, id);
+    } catch {}
+    qsRef.current = bundledFor(id);
+    setMusic(themeOf(id).music);
+    void loadQuestions(id).then((qs) => {
+      if (qs && themeRef.current === id) qsRef.current = qs;
+    });
+    speak(themeOf(id).name + "! Vamos jogar?");
+  }
   function openRoom() {
     audioInit();
     void musicStart();
@@ -494,7 +522,7 @@ export default function Game() {
   const total = g ? g.order.length : 8;
 
   return (
-    <>
+    <ThemeCtx.Provider value={theme}>
       <div
         ref={splashEl}
         className={"splash" + (splash ? " on" : "")}
@@ -579,6 +607,25 @@ export default function Game() {
                   </button>
                 </div>
               )}
+              {prizeSeen && (
+                <div className="themes">
+                  <button className="themebtn" aria-expanded={pickOpen} onClick={() => setPickOpen((o) => !o)}>
+                    🎨 Trocar de tema <small>(agora: {themeOf(theme).name})</small>
+                  </button>
+                  {pickOpen && (
+                    <div className="themelist">
+                      {THEMES.filter((t) => t.id !== theme).map((t) => (
+                        <button key={t.id} onClick={() => chooseTheme(t.id)}>
+                          <b>
+                            {t.emoji} {t.name}
+                          </b>
+                          <small>{t.blurb}</small>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
             {installEvt && (
               <button
@@ -595,7 +642,7 @@ export default function Game() {
           </section>
         )}
 
-        {screen === "host" && <RoomHost talk={talk} onExit={() => show("intro")} />}
+        {screen === "host" && <RoomHost talk={talk} theme={theme} onExit={() => show("intro")} />}
 
         {screen === "setup" && (
           <section className="screen on" id="setup">
@@ -814,6 +861,6 @@ export default function Game() {
       </button>
 
 
-    </>
+    </ThemeCtx.Provider>
   );
 }
