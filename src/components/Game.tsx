@@ -5,7 +5,7 @@ import Robot from "./Robot";
 import Leaderboard from "./Leaderboard";
 import RoomPlay from "./RoomPlay";
 import { ThemeCtx } from "./ThemeCtx";
-import { THEMES, THEME_KEY, bundledFor, isTheme, themeOf, type ThemeId } from "@/lib/themes";
+import { THEMES, THEME_KEY, bundledFor, isTheme, musicOf, resolveTheme, themeOf, type ThemeId } from "@/lib/themes";
 import {
   BUNDLED,
   GLY,
@@ -75,6 +75,7 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
   const [ready, setReady] = useState(false);
   const [screen, setScreen] = useState<Screen>("intro");
   const [prizeSeen, setPrizeSeen] = useState(false);
+  const [prizeSeed, setPrizeSeed] = useState("0");
   const [g, setG] = useState<G | null>(null);
   const [splash, setSplash] = useState<Splash>(null);
   const [talk, setTalk] = useState(false);
@@ -158,7 +159,8 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
       themeRef.current = th;
       setTheme(th);
       qsRef.current = bundledFor(th);
-      setMusic(themeOf(th).music);
+      setMusic(musicOf(th));
+      setPrizeSeed(String(Math.random()));
       void loadQuestions(th).then((qs) => {
         if (qs && themeRef.current === th) qsRef.current = qs;
       });
@@ -359,7 +361,7 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
       localStorage.setItem(THEME_KEY, id);
     } catch {}
     qsRef.current = bundledFor(id);
-    setMusic(themeOf(id).music);
+    setMusic(musicOf(id));
     void loadQuestions(id).then((qs) => {
       if (qs && themeRef.current === id) qsRef.current = qs;
     });
@@ -466,14 +468,14 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
       txt =
         win.length > 1
           ? "Empate! Sofia e Matias são Treinadores Mestres."
-          : (win[0] === 0 ? "Sofia é a campeã!" : "Matias é o campeão!") + " Mas " + themeOf(theme).prize.a + " abre pros dois.";
+          : (win[0] === 0 ? "Sofia é a campeã!" : "Matias é o campeão!") + " Mas " + themeOf(resolveTheme(theme, prizeSeed)).prize.a + " abre pros dois.";
       title = "Parabéns, Sofia e Matias!";
       if (!prizeRef.current) {
         first = true;
         msg = PRIZE_MSG;
       } else msg = "Vocês mandaram muito bem na prova do Professor Carvalhobot. Joguem de novo ou chamem os amiguinhos!";
     } else {
-      txt = (win.length > 1 ? "Empate entre " + listNames(win.map((i) => names[i])) + "!" : names[win[0]] + " venceu a prova!") + " Todos abrem " + themeOf(theme).prize.a + ".";
+      txt = (win.length > 1 ? "Empate entre " + listNames(win.map((i) => names[i])) + "!" : names[win[0]] + " venceu a prova!") + " Todos abrem " + themeOf(resolveTheme(theme, prizeSeed)).prize.a + ".";
     }
     const endp = txt + " Vocês acertaram " + hits + " de " + total + ".";
     setEnd({
@@ -496,7 +498,7 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
 
   function openBall() {
     setBall("shake");
-    speak("Vamos ver o que tem " + (theme === "yyh" ? "no " : "na ") + themeOf(theme).prize.a.replace(/^(a|o) /, "") + "!");
+    speak("Vamos ver o que tem " + (resolveTheme(theme, prizeSeed) === "yyh" ? "no " : "na ") + themeOf(resolveTheme(theme, prizeSeed)).prize.a.replace(/^(a|o) /, "") + "!");
     setTimeout(() => {
       setBall("open");
       sfx("win");
@@ -777,7 +779,7 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
             </div>
             {ball !== "done" && (
               <div className="ballwrap">
-                <div className={"ball bt-" + theme + (ball === "shake" ? " shake" : ball === "open" ? " open" : "")} aria-hidden="true">
+                <div className={"ball bt-" + resolveTheme(theme, prizeSeed) + (ball === "shake" ? " shake" : ball === "open" ? " open" : "")} aria-hidden="true">
                   <div className="h t" />
                   <div className="h b" />
                   <div className="band" />
@@ -787,7 +789,7 @@ export default function Game({ initialRoom }: { initialRoom?: string }) {
             )}
             {ball === "idle" && (
               <button className="cta" onClick={openBall}>
-                Abrir {themeOf(theme).prize.a}
+                Abrir {themeOf(resolveTheme(theme, prizeSeed)).prize.a}
               </button>
             )}
             {ball === "done" && (

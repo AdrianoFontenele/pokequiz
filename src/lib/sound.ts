@@ -4,10 +4,10 @@ let AC: AudioContext | null = null;
 let master: GainNode | null = null;
 let duck: GainNode | null = null;
 let musicOn = false;
-let musicUrl = "/fundo.m4a";
+let musicKey = "/fundo.m4a";
+let tracks: string[] = ["/fundo.m4a"];
 let musicNode: AudioBufferSourceNode | null = null;
-let musicBuf: AudioBuffer | null = null;
-let musicBufUrl = "";
+const bufs = new Map<string, AudioBuffer>();
 let musicOffset = 0;
 let chipTimer: ReturnType<typeof setInterval> | null = null;
 let mStep = 0;
@@ -207,66 +207,101 @@ function startChip() {
   chipTimer = setInterval(chipTick, 120);
 }
 
-/** Troca a música do tema. Se já estiver tocando, passa para a nova. */
-export function setMusic(url: string) {
-  if (url === musicUrl) return;
-  musicUrl = url;
+/** Uma faixa só (toca em laço) ou várias (modo aleatório: terminou uma, sorteia a próxima, sem repetir a mesma em seguida). */
+export function setMusic(urls: string | string[]) {
+  const list = Array.isArray(urls) ? urls : [urls];
+  const key = list.join("|");
+  if (key === musicKey) return;
+  musicKey = key;
+  tracks = list;
+  musicOffset = 0;
   if (musicOn) {
     musicOn = false;
     void musicStart();
   }
 }
 
-/** Faz a música tocar a partir de `sec` segundos (todos os celulares da sala usam o mesmo relógio). */
-export function musicSeek(sec: number) {
-  musicOffset = Math.max(0, sec);
-  if (!AC || !duck || !musicOn || !musicBuf || musicBufUrl !== musicUrl) return;
+function stopNode() {
   if (musicNode) {
+    musicNode.onended = null;
     try {
       musicNode.stop();
     } catch {}
+    musicNode = null;
   }
+}
+
+async function loadTrack(url: string): Promise<AudioBuffer> {
+  const have = bufs.get(url);
+  if (have) return have;
+  if (!AC) throw new Error("sem áudio");
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("sem áudio");
+  const buf = await AC.decodeAudioData(await res.arrayBuffer());
+  bufs.set(url, buf);
+  return buf;
+}
+
+/** Faz a música tocar a partir de `sec` segundos (todos os celulares da sala usam o mesmo relógio). Só vale com uma faixa. */
+export function musicSeek(sec: number) {
+  musicOffset = Math.max(0, sec);
+  if (!AC || !duck || !musicOn || tracks.length !== 1) return;
+  const buf = bufs.get(tracks[0]);
+  if (!buf) return;
+  stopNode();
   const src = AC.createBufferSource();
-  src.buffer = musicBuf;
+  src.buffer = buf;
   src.loop = true;
   src.connect(duck);
-  src.start(0, musicOffset % musicBuf.duration);
+  src.start(0, musicOffset % buf.duration);
   musicNode = src;
+}
+
+function pickRandom(except: string): string {
+  const pool = tracks.length > 1 ? tracks.filter((u) => u !== except) : tracks;
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 
 export async function musicStart() {
   audioInit();
   if (!AC || !duck || musicOn) return;
   musicOn = true;
-  const mine = musicUrl;
-  if (musicNode) {
-    try {
-      musicNode.stop();
-    } catch {}
-    musicNode = null;
-  }
+  const mine = musicKey;
+  stopNode();
   if (chipTimer) {
     clearInterval(chipTimer);
     chipTimer = null;
   }
   try {
-    let buf = musicBufUrl === mine ? musicBuf : null;
-    if (!buf) {
-      const res = await fetch(mine);
-      if (!res.ok) throw new Error("sem áudio");
-      buf = await AC.decodeAudioData(await res.arrayBuffer());
-      musicBuf = buf;
-      musicBufUrl = mine;
+    if (tracks.length === 1) {
+      const buf = await loadTrack(tracks[0]);
+      if (musicKey !== mine || !musicOn) return;
+      const src = AC.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      src.connect(duck);
+      src.start(0, musicOffset % buf.duration);
+      musicNode = src;
+      return;
     }
-    if (musicUrl !== mine) return;
-    const src = AC.createBufferSource();
-    src.buffer = buf;
-    src.loop = true;
-    src.connect(duck);
-    src.start(0, musicOffset % buf.duration);
-    musicNode = src;
+    // modo aleatório: ninguém sabe qual vai começar nem qual vem depois
+    const playNext = async (prev: string) => {
+      const url = pickRandom(prev);
+      const buf = await loadTrack(url);
+      if (musicKey !== mine || !musicOn || !AC || !duck) return;
+      const src = AC.createBufferSource();
+      src.buffer = buf;
+      src.connect(duck);
+      src.onended = () => {
+        if (musicNode === src && musicKey === mine && musicOn) void playNext(url).catch(() => {});
+      };
+      stopNode();
+      src.start(0);
+      musicNode = src;
+    };
+    await playNext("");
   } catch {
-    if (musicUrl === mine) startChip();
+    if (musicKey === mine) startChip();
   }
 }
 

@@ -7,9 +7,9 @@ import RoomBoard from "./RoomBoard";
 import { GLY, listNames, medal } from "@/lib/game";
 import { AVATARS, MAX_Q, MIN_Q, ROOM_CODE_RE, ROUND_SECS, THEME_VOTE_MS, rankOf, roundComment, type RoomState } from "@/lib/room";
 import { useLeft, useRoomState } from "@/lib/useRoom";
-import { audioInit, burst, musicSeek, musicStart, sfx } from "@/lib/sound";
+import { audioInit, burst, musicSeek, musicStart, setMusic, sfx } from "@/lib/sound";
 import { ThemeCtx, useTheme } from "./ThemeCtx";
-import { THEMES, isTheme, themeOf, type ThemeId } from "@/lib/themes";
+import { THEMES, isTheme, musicOf, resolveTheme, themeOf, type ThemeId } from "@/lib/themes";
 
 type Saved = { code: string; id: string; nick: string; avatar: string; token?: string };
 const CUR = "pokequiz_room_cur";
@@ -39,6 +39,8 @@ type Stage = "menu" | "create" | "code" | "profile" | "room";
 export default function RoomPlay({ theme, initialCode, onExit }: { theme: string; initialCode?: string; onExit: () => void }) {
   const [roomTheme, setRoomTheme] = useState<ThemeId | null>(null);
   const ctxTheme = useTheme();
+  // ao sair da sala, a música volta a ser a do tema do aparelho
+  useEffect(() => () => setMusic(musicOf(ctxTheme)), [ctxTheme]);
   return (
     <ThemeCtx.Provider value={roomTheme ?? ctxTheme}>
       <RoomPlayInner theme={theme} initialCode={initialCode} onExit={onExit} onRoomTheme={setRoomTheme} />
@@ -282,7 +284,10 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
   // robô e prêmio seguem o tema da sala, não o do aparelho
   const roomThemeId = s?.theme;
   useEffect(() => {
-    if (isTheme(roomThemeId)) onRoomTheme(roomThemeId);
+    if (isTheme(roomThemeId)) {
+      onRoomTheme(roomThemeId);
+      setMusic(musicOf(roomThemeId)); // a música também segue o tema da sala
+    }
   }, [roomThemeId, onRoomTheme]);
 
   // sala encerrada, expirada ou jogador removido: volta ao menu
@@ -560,11 +565,11 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
     );
   }
 
-  return <Final s={s} meId={id} isHost={!!token} onAgain={(y) => void again(y)} onContinue={() => void act("continue")} />;
+  return <Final s={s} meId={id} code={code} isHost={!!token} onAgain={(y) => void again(y)} onContinue={() => void act("continue")} />;
 }
 
-function Final({ s, meId, isHost, onAgain, onContinue }: { s: RoomState; meId: string; isHost: boolean; onAgain: (yes: boolean) => void; onContinue: () => void }) {
-  const theme = useTheme();
+function Final({ s, meId, code, isHost, onAgain, onContinue }: { s: RoomState; meId: string; code: string; isHost: boolean; onAgain: (yes: boolean) => void; onContinue: () => void }) {
+  const theme = resolveTheme(useTheme(), code);
   const [ball, setBall] = useState<"idle" | "shake" | "open" | "done">("idle");
   useEffect(() => {
     const t1 = setTimeout(() => setBall("shake"), 500);

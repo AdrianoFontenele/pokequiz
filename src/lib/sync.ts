@@ -16,6 +16,10 @@ async function call(path: string, init?: RequestInit): Promise<Response | null> 
 }
 
 export async function loadQuestions(theme = "pokemon"): Promise<Question[] | null> {
+  if (theme === "todos") {
+    const all = await Promise.all(["pokemon", "dbz", "cdz", "yyh"].map((t) => loadQuestions(t)));
+    return all.every(Boolean) ? all.flatMap((x) => x!) : null;
+  }
   const r = await call("/api/questions?theme=" + encodeURIComponent(theme));
   if (!r || !r.ok) return null;
   const data = (await r.json()) as Question[];
