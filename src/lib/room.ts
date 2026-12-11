@@ -25,7 +25,31 @@ export const PHASE_MS: Partial<Record<Phase, number>> = {
   ranking: RANK_MS,
 };
 
-export type PubPlayer = { id: string; nick: string; score: number; prev: number; hits: number };
+export const AVATARS: { e: string; n: string }[] = [
+  { e: "🦫", n: "Capivara" },
+  { e: "🦆", n: "Pato" },
+  { e: "🧑‍🎤", n: "Roqueiro" },
+  { e: "🐱", n: "Gatinho" },
+  { e: "🐶", n: "Cachorrinho" },
+  { e: "🦊", n: "Raposa" },
+  { e: "🐼", n: "Panda" },
+  { e: "🦄", n: "Unicórnio" },
+  { e: "🐸", n: "Sapo" },
+  { e: "🐙", n: "Polvo" },
+  { e: "🦖", n: "Dinossauro" },
+  { e: "🐧", n: "Pinguim" },
+  { e: "🚀", n: "Foguete" },
+  { e: "🤖", n: "Robô" },
+  { e: "🥷", n: "Ninja" },
+  { e: "🧙", n: "Mago" },
+  { e: "🐢", n: "Tartaruga" },
+  { e: "🦁", n: "Leão" },
+  { e: "🐵", n: "Macaquinho" },
+  { e: "👽", n: "Alienígena" },
+];
+export const isAvatar = (e: unknown): e is string => typeof e === "string" && AVATARS.some((a) => a.e === e);
+
+export type PubPlayer = { id: string; nick: string; avatar: string; score: number; prev: number; hits: number };
 
 export type RoomState = {
   phase: Phase;
@@ -37,7 +61,9 @@ export type RoomState = {
   question: { q: string; o: string[] } | null;
   reveal: { correct: number; explanation: string; counts: number[]; rightCount: number; avgLeft: number | null } | null;
   players: PubPlayer[];
-  me: { nick: string; score: number; prev: number; hits: number; rank: number; choice: number | null; points: number | null; correct: boolean | null } | null;
+  /** ms desde que o jogo começou (para sincronizar a música). Nulo no lobby. */
+  sinceStartMs: number | null;
+  me: { nick: string; avatar: string; score: number; prev: number; hits: number; rank: number; choice: number | null; points: number | null; correct: boolean | null } | null;
   host: boolean;
 };
 

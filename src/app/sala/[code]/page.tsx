@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import RoomPlayer from "@/components/RoomPlayer";
+import Game from "@/components/Game";
 
 export const metadata: Metadata = {
   title: "PokéQuiz: entrar na sala",
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 
 export default async function Page({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  return <RoomPlayer code={code.toUpperCase()} />;
+  return <Game initialRoom={code.toUpperCase()} />;
 }

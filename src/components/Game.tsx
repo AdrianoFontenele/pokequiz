@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Robot from "./Robot";
 import Leaderboard from "./Leaderboard";
-import RoomHost from "./RoomHost";
+import RoomPlay from "./RoomPlay";
 import { ThemeCtx } from "./ThemeCtx";
 import { THEMES, THEME_KEY, bundledFor, isTheme, themeOf, type ThemeId } from "@/lib/themes";
 import {
@@ -34,7 +34,7 @@ import { audioInit, burst, isMuted, isNatural, musicStart, onTalking, setMusic, 
 import { flushGames, loadQuestions, queueGame } from "@/lib/sync";
 
 type Mode = "duo" | "friends";
-type Screen = "intro" | "setup" | "game" | "end" | "host";
+type Screen = "intro" | "setup" | "game" | "end" | "multi";
 type Fb = { ok: boolean; title: string; text: string; retry: boolean; msg: string };
 type G = {
   mode: Mode;
@@ -71,7 +71,7 @@ const PRIZE_MSG =
 const PRIZE_SAY =
   "Parabéns, Sofia e Matias! Vocês ganharam! E como prêmio, cento e cinquenta reais para cada um. O prêmio já está na conta do papai e da mamãe. Agora é só vocês irem junto com o papai e a mamãe na loja de cartinhas de Pokémon e comprar as cartas de vocês. Que vocês consigam as melhores cartas e tenham muita sorte. Parabéns e feliz aniversário! Agora aproveite o jogo e jogue com seus amiguinhos!";
 
-export default function Game() {
+export default function Game({ initialRoom }: { initialRoom?: string }) {
   const [ready, setReady] = useState(false);
   const [screen, setScreen] = useState<Screen>("intro");
   const [prizeSeen, setPrizeSeen] = useState(false);
@@ -147,6 +147,9 @@ export default function Game() {
       const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
       setIos(/iPhone|iPad|iPod/.test(navigator.userAgent) && !standalone);
       setReady(true);
+      if (initialRoom) {
+        setScreen("multi");
+      }
       let th: ThemeId = "pokemon";
       try {
         const v = localStorage.getItem(THEME_KEY);
@@ -186,7 +189,7 @@ export default function Game() {
       window.removeEventListener("online", online);
       window.removeEventListener("beforeinstallprompt", beforeInstall);
     };
-  }, [syncNow]);
+  }, [syncNow, initialRoom]);
 
   // M6: a cada troca de tela o foco vai para o conteúdo (leitor de tela e teclado)
   useEffect(() => {
@@ -365,7 +368,7 @@ export default function Game() {
   function openRoom() {
     audioInit();
     void musicStart();
-    show("host");
+    show("multi");
   }
   function openSetup() {
     if (!rows.length)
@@ -545,7 +548,7 @@ export default function Game() {
         <h2 className={splash?.cls ?? ""}>{splash?.h}</h2>
         <p>{splash?.p}</p>
       </div>
-      <main ref={mainRef} tabIndex={-1} className={screen === "host" ? "wide" : ""}>
+      <main ref={mainRef} tabIndex={-1}>
         {screen === "intro" && (
           <section className="screen on" id="intro">
             <div className="title">
@@ -602,8 +605,8 @@ export default function Game() {
                     <small>Todos no mesmo celular, um de cada vez. Cada um escreve o nome e a idade.</small>
                   </button>
                   <button onClick={openRoom}>
-                    <b>Jogar todos juntos</b>
-                    <small>Cada um no seu celular, ao mesmo tempo. Esta tela mostra o placar e um QR Code para entrar.</small>
+                    <b>Jogar em vários celulares</b>
+                    <small>Cada um no seu celular, ao mesmo tempo. Uma pessoa cria a sala e os outros entram com o código.</small>
                   </button>
                 </div>
               )}
@@ -642,7 +645,7 @@ export default function Game() {
           </section>
         )}
 
-        {screen === "host" && <RoomHost talk={talk} theme={theme} onExit={() => show("intro")} />}
+        {screen === "multi" && <RoomPlay theme={theme} initialCode={initialRoom} onExit={() => show("intro")} />}
 
         {screen === "setup" && (
           <section className="screen on" id="setup">

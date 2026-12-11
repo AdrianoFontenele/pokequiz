@@ -170,6 +170,16 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-o
 .themelist button{display:block;text-align:left;background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:16px;padding:12px 14px}
 .themelist b{display:block;font-family:var(--font-lilita);font-weight:400;font-size:1.25rem}
 .themelist small{display:block;margin-top:3px;font-weight:700;opacity:.8}
+/* ---- jogo em vários celulares ---- */
+.avatars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 14px}
+.av{font-size:1.9rem;line-height:1;padding:8px 0;border-radius:14px;background:#fff;border:3px solid var(--navy)}
+.av.on{background:var(--gold);box-shadow:0 0 0 3px var(--navy);transform:scale(1.06)}
+.codein{text-align:center;letter-spacing:.35em;font-family:var(--font-lilita);font-size:2rem}
+.rmrow.me{outline:4px solid var(--gold)}
+#roomlobby .qrbox{margin:6px 0 14px}
+#roomlobby .roomqr{width:min(60vw,240px)}
+#roomlobby .roomcode{font-size:2.6rem}
+.choose.card{display:grid}
 /* ---- jogo em sala ("todos juntos") ---- */
 main.wide{max-width:1100px}
 main.roomplayer{min-height:100vh}
