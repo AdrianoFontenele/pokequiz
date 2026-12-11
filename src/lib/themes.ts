@@ -4,7 +4,10 @@ import dbz from "@/data/perguntas-dbz.json";
 import cdz from "@/data/perguntas-cdz.json";
 import yyh from "@/data/perguntas-yyh.json";
 
-export type ThemeId = "pokemon" | "dbz" | "cdz" | "yyh";
+import { THEME_IDS, isTheme, type ThemeId } from "./themeids";
+
+export { THEME_IDS, isTheme };
+export type { ThemeId };
 /** O prêmio que abre no fim da partida: Pokébola, Esfera do Dragão, caixa da armadura ou ovo do Puu. */
 export type Prize = { A: string; a: string };
 export type Theme = { id: ThemeId; name: string; blurb: string; music: string; emoji: string; prize: Prize };
@@ -17,8 +20,6 @@ export const THEMES: Theme[] = [
   { id: "cdz", name: "Cavaleiros do Zodíaco", blurb: "Seiya, as armaduras e as Doze Casas.", music: "/fundo.m4a", emoji: "🛡️", prize: { A: "A Caixa da Armadura", a: "a Caixa da Armadura" } },
   { id: "yyh", name: "Yu Yu Hakusho", blurb: "Yusuke, Kuwabara, Kurama e Hiei.", music: "/fundo.m4a", emoji: "👻", prize: { A: "O Ovo do Puu", a: "o Ovo do Puu" } },
 ];
-export const THEME_IDS = THEMES.map((t) => t.id) as ThemeId[];
-export const isTheme = (x: unknown): x is ThemeId => typeof x === "string" && (THEME_IDS as string[]).includes(x);
 export const themeOf = (id: ThemeId): Theme => THEMES.find((t) => t.id === id) ?? THEMES[0];
 
 const BUNDLES: Record<ThemeId, Question[]> = {

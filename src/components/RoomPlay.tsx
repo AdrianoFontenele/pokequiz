@@ -5,11 +5,11 @@ import QR from "./QR";
 import Robot from "./Robot";
 import RoomBoard from "./RoomBoard";
 import { GLY, listNames, medal } from "@/lib/game";
-import { AVATARS, MAX_Q, MIN_Q, ROOM_CODE_RE, ROUND_SECS, rankOf, roundComment, type RoomState } from "@/lib/room";
+import { AVATARS, MAX_Q, MIN_Q, ROOM_CODE_RE, ROUND_SECS, THEME_VOTE_MS, rankOf, roundComment, type RoomState } from "@/lib/room";
 import { useLeft, useRoomState } from "@/lib/useRoom";
 import { audioInit, burst, musicSeek, musicStart, sfx } from "@/lib/sound";
 import { ThemeCtx, useTheme } from "./ThemeCtx";
-import { isTheme, type ThemeId } from "@/lib/themes";
+import { THEMES, isTheme, themeOf, type ThemeId } from "@/lib/themes";
 
 type Saved = { code: string; id: string; nick: string; avatar: string; token?: string };
 const CUR = "pokequiz_room_cur";
@@ -293,6 +293,7 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
   // música no mesmo ponto em todos os celulares: o relógio é o do servidor
   useEffect(() => {
     if (!snap || synced.current || snap.state.sinceStartMs === null) return;
+    if (!(["intro", "question", "reveal", "ranking"] as string[]).includes(snap.state.phase)) return;
     synced.current = true;
     audioInit();
     void musicStart();
@@ -304,6 +305,11 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
   useEffect(() => {
     const st = snapRef.current;
     if (!st) return;
+    if (st.phase === "theme") {
+      // nova partida a caminho: zera a escolha da rodada e sincroniza a música de novo no início
+      synced.current = false;
+      queueMicrotask(() => setSel(null));
+    }
     if (st.phase === "reveal" && st.reveal) {
       const ok = st.me?.correct === true;
       sfx(ok ? "ok" : "no");
@@ -322,11 +328,21 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
       await fetch("/api/rooms/" + code + "/answer", { method: "POST", headers: JSON_H, body: JSON.stringify({ playerId: id, round: s.round, choice: i }) });
     } catch {}
   }
-  async function act(action: "start" | "skip" | "end") {
+  async function act(action: "start" | "skip" | "end" | "continue") {
     if (!token) return;
     await fetch("/api/rooms/" + code + "/host", { method: "POST", headers: { ...JSON_H, "x-host-token": token }, body: JSON.stringify({ action }) }).catch(() => {});
   }
   // no final a sala não é apagada: os outros ainda estão vendo o ranking (ela some sozinha em 30 min)
+  async function again(yes: boolean) {
+    await fetch("/api/rooms/" + code + "/again", { method: "POST", headers: JSON_H, body: JSON.stringify({ playerId: id, again: yes }) }).catch(() => {});
+    if (!yes) {
+      onLeave(true);
+      onExit();
+    }
+  }
+  async function vote(theme: string) {
+    await fetch("/api/rooms/" + code + "/vote", { method: "POST", headers: JSON_H, body: JSON.stringify({ playerId: id, theme }) }).catch(() => {});
+  }
   async function finish(del: boolean) {
     if (token && del) await act("end");
     onLeave(true);
@@ -502,10 +518,52 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
     );
   }
 
-  return <Final s={s} meId={id} onDone={() => void finish(false)} />;
+  if (s.phase === "theme" && s.themeVote) {
+    const tv = s.themeVote;
+    return (
+      <section className="screen on" id="roomtheme">
+        <div className="title">
+          <h1>{tv.round === 2 ? "Empate! Votem de novo" : "Qual tema vamos jogar?"}</h1>
+          <p>{tv.round === 2 ? "Só os temas empatados continuam na votação." : "Escolha o tema da próxima partida. Vence o mais votado."}</p>
+        </div>
+        <div className="timer" aria-hidden="true">
+          <i style={{ transform: `scaleX(${Math.min(1, left / THEME_VOTE_MS)})` }} />
+        </div>
+        <div className="themevote">
+          {THEMES.filter((t) => tv.candidates.includes(t.id)).map((t) => (
+            <button key={t.id} className={"tv" + (tv.myVote === t.id ? " on" : "")} aria-pressed={tv.myVote === t.id} onClick={() => void vote(t.id)}>
+              <span className="em">{t.emoji}</span>
+              <b>{t.name}</b>
+              <i className="n">{tv.counts[t.id] ?? 0}</i>
+            </button>
+          ))}
+        </div>
+        <p className="roomhint" role="status">
+          {tv.myVote ? "Voto registrado! Pode trocar até acabar o tempo." : "Toque no tema que você quer."}
+        </p>
+      </section>
+    );
+  }
+
+  if (s.phase === "picked" && s.picked) {
+    const t = themeOf(isTheme(s.picked.theme) ? s.picked.theme : "pokemon");
+    return (
+      <section className="screen on" id="roompicked">
+        <div className="title bigtitle">
+          <div className="bigemoji" aria-hidden="true">
+            {t.emoji}
+          </div>
+          <h1>{t.name}</h1>
+          <p>{s.picked.tie ? "Empatou de novo, então eu sorteei entre os empatados!" : "Foi o tema mais votado!"} A partida já vai começar.</p>
+        </div>
+      </section>
+    );
+  }
+
+  return <Final s={s} meId={id} isHost={!!token} onAgain={(y) => void again(y)} onContinue={() => void act("continue")} />;
 }
 
-function Final({ s, meId, onDone }: { s: RoomState; meId: string; onDone: () => void }) {
+function Final({ s, meId, isHost, onAgain, onContinue }: { s: RoomState; meId: string; isHost: boolean; onAgain: (yes: boolean) => void; onContinue: () => void }) {
   const theme = useTheme();
   const [ball, setBall] = useState<"idle" | "shake" | "open" | "done">("idle");
   useEffect(() => {
@@ -564,8 +622,22 @@ function Final({ s, meId, onDone }: { s: RoomState; meId: string; onDone: () => 
               </div>
             ))}
           </div>
-          <button className="cta" onClick={onDone}>
-            Voltar ao início
+          {me?.again ? (
+            <p className="roomhint" role="status">
+              Você quer jogar de novo! Esperando os outros decidirem ({s.again?.yes ?? 0} de {s.again?.total ?? 0} já querem).
+            </p>
+          ) : (
+            <button className="cta gold" onClick={() => onAgain(true)}>
+              Jogar de novo
+            </button>
+          )}
+          {isHost && (s.again?.yes ?? 0) > 0 && (s.again?.yes ?? 0) < (s.again?.total ?? 0) && (
+            <button className="again" onClick={onContinue}>
+              Seguir só com quem já decidiu
+            </button>
+          )}
+          <button className="again" onClick={() => onAgain(false)}>
+            Sair
           </button>
         </>
       )}
