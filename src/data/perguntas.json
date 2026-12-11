@@ -1,0 +1,1682 @@
+[
+  {
+    "id": "S01",
+    "pool": "S",
+    "question": "Qual tipo de Pokémon é super eficaz contra Água?",
+    "options": [
+      "Fogo",
+      "Elétrico",
+      "Pedra",
+      "Normal"
+    ],
+    "answerIndex": 1,
+    "hint": "Pense no raio do Pikachu.",
+    "explanation": "Elétrico vence Água. Planta também!"
+  },
+  {
+    "id": "S02",
+    "pool": "S",
+    "question": "No cantinho da carta, qual símbolo indica uma carta rara?",
+    "options": [
+      "Círculo",
+      "Losango",
+      "Estrela",
+      "Quadrado"
+    ],
+    "answerIndex": 2,
+    "hint": "Círculo é comum e losango é incomum.",
+    "explanation": "A estrela marca as cartas raras."
+  },
+  {
+    "id": "S03",
+    "pool": "S",
+    "question": "Qual destes é uma evolução do Eevee?",
+    "options": [
+      "Pikachu",
+      "Snorlax",
+      "Gengar",
+      "Sylveon"
+    ],
+    "answerIndex": 3,
+    "hint": "Ele aparece na caixa de 30 anos.",
+    "explanation": "Sylveon vem do Eevee, junto com Vaporeon, Jolteon e outros."
+  },
+  {
+    "id": "S04",
+    "pool": "S",
+    "question": "Mewtwo foi criado a partir do DNA de qual Pokémon?",
+    "options": [
+      "Mew",
+      "Pikachu",
+      "Ditto",
+      "Charizard"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome já é uma pista.",
+    "explanation": "Mewtwo nasceu do DNA do Mew."
+  },
+  {
+    "id": "S05",
+    "pool": "S",
+    "question": "Qual é o número do Pikachu na Pokédex?",
+    "options": [
+      "1",
+      "25",
+      "150",
+      "151"
+    ],
+    "answerIndex": 1,
+    "hint": "É um número redondo, entre 20 e 30.",
+    "explanation": "Pikachu é o número 25."
+  },
+  {
+    "id": "S06",
+    "pool": "S",
+    "question": "Qual Pokémon evolui para Charizard?",
+    "options": [
+      "Charmander",
+      "Charmeleon",
+      "Squirtle",
+      "Wartortle"
+    ],
+    "answerIndex": 1,
+    "hint": "É a forma do meio da linha de fogo.",
+    "explanation": "Charmander vira Charmeleon e depois Charizard."
+  },
+  {
+    "id": "S07",
+    "pool": "S",
+    "question": "Como se chama o rival do Ash no começo do desenho?",
+    "options": [
+      "Gary",
+      "Brock",
+      "James",
+      "Tracey"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é neto do Professor Carvalho.",
+    "explanation": "O rival é o Gary."
+  },
+  {
+    "id": "S08",
+    "pool": "S",
+    "question": "Quem é o chefe da Equipe Rocket?",
+    "options": [
+      "Giovanni",
+      "Archie",
+      "Cyrus",
+      "Lance"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele também lidera o ginásio de Viridian.",
+    "explanation": "Giovanni comanda a Equipe Rocket."
+  },
+  {
+    "id": "S09",
+    "pool": "S",
+    "question": "Qual tipo é super eficaz contra Planta?",
+    "options": [
+      "Água",
+      "Fogo",
+      "Elétrico",
+      "Normal"
+    ],
+    "answerIndex": 1,
+    "hint": "Planta queima fácil.",
+    "explanation": "Fogo vence Planta."
+  },
+  {
+    "id": "S10",
+    "pool": "S",
+    "question": "Qual tipo não sofre dano de ataques Elétricos?",
+    "options": [
+      "Água",
+      "Voador",
+      "Terra",
+      "Normal"
+    ],
+    "answerIndex": 2,
+    "hint": "Pense no que 'aterra' a eletricidade.",
+    "explanation": "Pokémon do tipo Terra são imunes a Elétrico."
+  },
+  {
+    "id": "S11",
+    "pool": "S",
+    "question": "Quantos tipos de Pokémon existem hoje?",
+    "options": [
+      "15",
+      "17",
+      "18",
+      "20"
+    ],
+    "answerIndex": 2,
+    "hint": "São mais de 17 e menos de 20.",
+    "explanation": "Existem 18 tipos."
+  },
+  {
+    "id": "S12",
+    "pool": "S",
+    "question": "Qual pedra faz o Pikachu evoluir para Raichu?",
+    "options": [
+      "Pedra do Fogo",
+      "Pedra da Água",
+      "Pedra do Trovão",
+      "Pedra da Lua"
+    ],
+    "answerIndex": 2,
+    "hint": "Combina com o tipo dele.",
+    "explanation": "A Pedra do Trovão evolui o Pikachu."
+  },
+  {
+    "id": "S13",
+    "pool": "S",
+    "question": "Qual lendário de Kanto é a ave de gelo?",
+    "options": [
+      "Zapdos",
+      "Moltres",
+      "Articuno",
+      "Lugia"
+    ],
+    "answerIndex": 2,
+    "hint": "O nome lembra o Ártico.",
+    "explanation": "Articuno é a ave de gelo."
+  },
+  {
+    "id": "S14",
+    "pool": "S",
+    "question": "Qual é o número 1 da Pokédex?",
+    "options": [
+      "Bulbasaur",
+      "Charmander",
+      "Pikachu",
+      "Mew"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é um inicial de Planta.",
+    "explanation": "Bulbasaur é o número 1."
+  },
+  {
+    "id": "S15",
+    "pool": "S",
+    "question": "Qual Pokémon é o número 151 da Pokédex?",
+    "options": [
+      "Mewtwo",
+      "Mew",
+      "Celebi",
+      "Lugia"
+    ],
+    "answerIndex": 1,
+    "hint": "É o último de Kanto, pequeno e rosa.",
+    "explanation": "Mew é o número 151."
+  },
+  {
+    "id": "S16",
+    "pool": "S",
+    "question": "Magikarp evolui para qual Pokémon?",
+    "options": [
+      "Gyarados",
+      "Dragonite",
+      "Lapras",
+      "Seaking"
+    ],
+    "answerIndex": 0,
+    "hint": "A evolução é bem feroz.",
+    "explanation": "Magikarp vira Gyarados."
+  },
+  {
+    "id": "S17",
+    "pool": "S",
+    "question": "Em qual região começa a primeira geração de Pokémon?",
+    "options": [
+      "Johto",
+      "Kanto",
+      "Hoenn",
+      "Sinnoh"
+    ],
+    "answerIndex": 1,
+    "hint": "É onde ficam Pallet e Viridian.",
+    "explanation": "Tudo começou em Kanto."
+  },
+  {
+    "id": "S18",
+    "pool": "S",
+    "question": "Quantos Pokémon existiam na primeira geração?",
+    "options": [
+      "100",
+      "151",
+      "251",
+      "386"
+    ],
+    "answerIndex": 1,
+    "hint": "É o número do Mew.",
+    "explanation": "A primeira geração tem 151 Pokémon."
+  },
+  {
+    "id": "S19",
+    "pool": "S",
+    "question": "Que tipo de Pokémon o líder Brock usa?",
+    "options": [
+      "Pedra",
+      "Água",
+      "Fogo",
+      "Elétrico"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é o primeiro líder de Kanto.",
+    "explanation": "Brock usa Pokémon do tipo Pedra."
+  },
+  {
+    "id": "S20",
+    "pool": "S",
+    "question": "Que tipo de Pokémon a líder Misty usa?",
+    "options": [
+      "Fogo",
+      "Água",
+      "Planta",
+      "Gelo"
+    ],
+    "answerIndex": 1,
+    "hint": "O ginásio dela tem uma piscina.",
+    "explanation": "Misty usa Pokémon de Água."
+  },
+  {
+    "id": "S21",
+    "pool": "S",
+    "question": "Qual evolução do Eevee surge com a Pedra da Água?",
+    "options": [
+      "Vaporeon",
+      "Jolteon",
+      "Flareon",
+      "Espeon"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome lembra vapor.",
+    "explanation": "Vaporeon evolui com a Pedra da Água."
+  },
+  {
+    "id": "S22",
+    "pool": "S",
+    "question": "De que tipo é o Jolteon?",
+    "options": [
+      "Fogo",
+      "Água",
+      "Elétrico",
+      "Psíquico"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele solta faíscas.",
+    "explanation": "Jolteon é do tipo Elétrico."
+  },
+  {
+    "id": "S23",
+    "pool": "S",
+    "question": "O que quer dizer 'shiny' nos jogos?",
+    "options": [
+      "Pokémon muito forte",
+      "Pokémon de cor diferente e raro",
+      "Pokémon de outro tipo",
+      "Pokémon bebê"
+    ],
+    "answerIndex": 1,
+    "hint": "Brilha de um jeito especial.",
+    "explanation": "Shiny é um Pokémon com cores diferentes e bem raro."
+  },
+  {
+    "id": "S24",
+    "pool": "S",
+    "question": "Nas cartas, o que significa HP?",
+    "options": [
+      "Pontos de vida",
+      "Poder de ataque",
+      "Pontos de energia",
+      "Habilidade"
+    ],
+    "answerIndex": 0,
+    "hint": "Mostra quanto dano ele aguenta.",
+    "explanation": "HP são os pontos de vida."
+  },
+  {
+    "id": "S25",
+    "pool": "S",
+    "question": "O que você anexa ao Pokémon pra ele poder atacar nas cartas?",
+    "options": [
+      "Treinador",
+      "Energia",
+      "Item",
+      "Estádio"
+    ],
+    "answerIndex": 1,
+    "hint": "O custo do ataque aparece em símbolos.",
+    "explanation": "Os ataques precisam de cartas de Energia."
+  },
+  {
+    "id": "S26",
+    "pool": "S",
+    "question": "Quantas cartas tem um baralho padrão do Pokémon TCG?",
+    "options": [
+      "40",
+      "50",
+      "60",
+      "100"
+    ],
+    "answerIndex": 2,
+    "hint": "É o número de minutos de uma hora.",
+    "explanation": "O baralho tem 60 cartas."
+  },
+  {
+    "id": "S27",
+    "pool": "S",
+    "question": "Quantos Pokémon cabem no Banco no jogo de cartas?",
+    "options": [
+      "3",
+      "5",
+      "6",
+      "10"
+    ],
+    "answerIndex": 1,
+    "hint": "É a quantidade de dedos de uma mão.",
+    "explanation": "O Banco comporta 5 Pokémon."
+  },
+  {
+    "id": "S28",
+    "pool": "S",
+    "question": "Em que ano saíram os primeiros jogos de Pokémon no Game Boy?",
+    "options": [
+      "1986",
+      "1996",
+      "2006",
+      "2016"
+    ],
+    "answerIndex": 1,
+    "hint": "Faz 30 anos em 2026.",
+    "explanation": "Os primeiros jogos saíram em 1996."
+  },
+  {
+    "id": "S29",
+    "pool": "S",
+    "question": "Quem criou o Pokémon?",
+    "options": [
+      "Satoshi Tajiri",
+      "Shigeru Miyamoto",
+      "Hideo Kojima",
+      "Masahiro Sakurai"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele gostava de colecionar insetos quando criança.",
+    "explanation": "Satoshi Tajiri criou o Pokémon."
+  },
+  {
+    "id": "S30",
+    "pool": "S",
+    "question": "Qual empresa desenvolveu os primeiros jogos de Pokémon?",
+    "options": [
+      "Capcom",
+      "Game Freak",
+      "Sega",
+      "Sony"
+    ],
+    "answerIndex": 1,
+    "hint": "O nome tem a palavra 'Game'.",
+    "explanation": "A Game Freak desenvolveu os jogos."
+  },
+  {
+    "id": "S31",
+    "pool": "S",
+    "question": "Em qual console saíram Pokémon Red e Blue?",
+    "options": [
+      "Game Boy",
+      "Nintendo 64",
+      "Super Nintendo",
+      "GameCube"
+    ],
+    "answerIndex": 0,
+    "hint": "Era portátil.",
+    "explanation": "Saíram no Game Boy."
+  },
+  {
+    "id": "S32",
+    "pool": "S",
+    "question": "Qual Pokémon consegue se transformar em qualquer outro?",
+    "options": [
+      "Mew",
+      "Ditto",
+      "Gengar",
+      "Abra"
+    ],
+    "answerIndex": 1,
+    "hint": "Parece uma gelatina roxa.",
+    "explanation": "Ditto se transforma em outros Pokémon."
+  },
+  {
+    "id": "S33",
+    "pool": "S",
+    "question": "Qual é a evolução final do Squirtle?",
+    "options": [
+      "Wartortle",
+      "Blastoise",
+      "Gyarados",
+      "Lapras"
+    ],
+    "answerIndex": 1,
+    "hint": "Tem canhões no casco.",
+    "explanation": "Squirtle vira Wartortle e depois Blastoise."
+  },
+  {
+    "id": "S34",
+    "pool": "S",
+    "question": "Qual é a evolução final do Bulbasaur?",
+    "options": [
+      "Ivysaur",
+      "Venusaur",
+      "Victreebel",
+      "Vileplume"
+    ],
+    "answerIndex": 1,
+    "hint": "Tem uma flor enorme nas costas.",
+    "explanation": "Bulbasaur vira Ivysaur e depois Venusaur."
+  },
+  {
+    "id": "S35",
+    "pool": "S",
+    "question": "Qual Pokémon é a evolução final de Gastly?",
+    "options": [
+      "Haunter",
+      "Gengar",
+      "Misdreavus",
+      "Mismagius"
+    ],
+    "answerIndex": 1,
+    "hint": "Tem um sorrisão e é roxo.",
+    "explanation": "Gastly vira Haunter e depois Gengar."
+  },
+  {
+    "id": "S36",
+    "pool": "S",
+    "question": "Qual Pokémon aparece na capa do Pokémon Red original?",
+    "options": [
+      "Charizard",
+      "Blastoise",
+      "Pikachu",
+      "Mewtwo"
+    ],
+    "answerIndex": 0,
+    "hint": "É laranja e voa soltando fogo.",
+    "explanation": "Charizard está na capa do Red."
+  },
+  {
+    "id": "S37",
+    "pool": "S",
+    "question": "Qual é a cidade natal do Ash?",
+    "options": [
+      "Pallet",
+      "Viridian",
+      "Cerulean",
+      "Lavender"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome lembra uma paleta de pintura.",
+    "explanation": "Ash mora em Pallet."
+  },
+  {
+    "id": "S38",
+    "pool": "S",
+    "question": "Qual tipo é super eficaz contra Dragão?",
+    "options": [
+      "Fogo",
+      "Gelo",
+      "Planta",
+      "Normal"
+    ],
+    "answerIndex": 1,
+    "hint": "Dragões não gostam de frio.",
+    "explanation": "Gelo vence Dragão."
+  },
+  {
+    "id": "S39",
+    "pool": "S",
+    "question": "Qual lendário de Kanto é a ave elétrica?",
+    "options": [
+      "Zapdos",
+      "Articuno",
+      "Moltres",
+      "Ho-Oh"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome começa com Z, como um raio.",
+    "explanation": "Zapdos é a ave elétrica."
+  },
+  {
+    "id": "S40",
+    "pool": "S",
+    "question": "Qual lendário de Kanto é a ave de fogo?",
+    "options": [
+      "Moltres",
+      "Zapdos",
+      "Articuno",
+      "Lugia"
+    ],
+    "answerIndex": 0,
+    "hint": "As penas parecem chamas.",
+    "explanation": "Moltres é a ave de fogo."
+  },
+  {
+    "id": "S41",
+    "pool": "S",
+    "question": "Qual tipo é super eficaz contra Pedra?",
+    "options": [
+      "Água",
+      "Fogo",
+      "Normal",
+      "Voador"
+    ],
+    "answerIndex": 0,
+    "hint": "Pedra e água: pense no mar batendo nas rochas.",
+    "explanation": "Água vence Pedra."
+  },
+  {
+    "id": "S42",
+    "pool": "S",
+    "question": "Psíquico é super eficaz contra qual tipo?",
+    "options": [
+      "Lutador",
+      "Fogo",
+      "Água",
+      "Dragão"
+    ],
+    "answerIndex": 0,
+    "hint": "É o tipo dos golpes físicos.",
+    "explanation": "Psíquico vence Lutador e Veneno."
+  },
+  {
+    "id": "S43",
+    "pool": "S",
+    "question": "Qual tipo não sofre dano de ataques Normais?",
+    "options": [
+      "Fantasma",
+      "Fogo",
+      "Água",
+      "Voador"
+    ],
+    "answerIndex": 0,
+    "hint": "Os golpes passam direto por ele.",
+    "explanation": "Fantasma é imune a golpes Normais."
+  },
+  {
+    "id": "S44",
+    "pool": "S",
+    "question": "Qual tipo é super eficaz contra Voador?",
+    "options": [
+      "Elétrico",
+      "Terra",
+      "Fogo",
+      "Normal"
+    ],
+    "answerIndex": 0,
+    "hint": "Pense num raio atingindo uma ave.",
+    "explanation": "Elétrico vence Voador. Gelo e Pedra também."
+  },
+  {
+    "id": "S45",
+    "pool": "S",
+    "question": "Qual região vem depois de Kanto na segunda geração?",
+    "options": [
+      "Johto",
+      "Hoenn",
+      "Sinnoh",
+      "Unova"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome começa com J.",
+    "explanation": "A segunda geração é em Johto."
+  },
+  {
+    "id": "S46",
+    "pool": "S",
+    "question": "Qual é o inicial de Planta de Johto?",
+    "options": [
+      "Chikorita",
+      "Treecko",
+      "Turtwig",
+      "Snivy"
+    ],
+    "answerIndex": 0,
+    "hint": "Tem uma folha enorme na cabeça.",
+    "explanation": "Chikorita é o inicial de Planta de Johto."
+  },
+  {
+    "id": "S47",
+    "pool": "S",
+    "question": "Qual é o inicial de Fogo de Hoenn?",
+    "options": [
+      "Torchic",
+      "Cyndaquil",
+      "Chimchar",
+      "Tepig"
+    ],
+    "answerIndex": 0,
+    "hint": "É um pintinho.",
+    "explanation": "Torchic é o pintinho de fogo de Hoenn."
+  },
+  {
+    "id": "S48",
+    "pool": "S",
+    "question": "Qual Pokémon aparece na capa do Pokémon Ruby?",
+    "options": [
+      "Groudon",
+      "Kyogre",
+      "Rayquaza",
+      "Lugia"
+    ],
+    "answerIndex": 0,
+    "hint": "É vermelho e vive na terra.",
+    "explanation": "Groudon está na capa do Ruby."
+  },
+  {
+    "id": "S49",
+    "pool": "S",
+    "question": "Qual Pokémon está na capa do Pokémon Silver?",
+    "options": [
+      "Lugia",
+      "Ho-Oh",
+      "Mew",
+      "Celebi"
+    ],
+    "answerIndex": 0,
+    "hint": "É branco e prateado.",
+    "explanation": "Lugia está na capa do Silver."
+  },
+  {
+    "id": "S50",
+    "pool": "S",
+    "question": "Quantas insígnias um treinador precisa pra entrar na Liga em Kanto?",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "answerIndex": 2,
+    "hint": "É o dobro de quatro.",
+    "explanation": "São 8 insígnias."
+  },
+  {
+    "id": "S51",
+    "pool": "S",
+    "question": "Qual destes é Água e Voador ao mesmo tempo?",
+    "options": [
+      "Gyarados",
+      "Magikarp",
+      "Lapras",
+      "Vaporeon"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é um dragão marinho.",
+    "explanation": "Gyarados é Água e Voador."
+  },
+  {
+    "id": "S52",
+    "pool": "S",
+    "question": "Qual destes é Fogo e Voador ao mesmo tempo?",
+    "options": [
+      "Charizard",
+      "Charmander",
+      "Arcanine",
+      "Ninetales"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele tem asas.",
+    "explanation": "Charizard é Fogo e Voador."
+  },
+  {
+    "id": "S53",
+    "pool": "S",
+    "question": "Quantos Pokémon iniciais o jogador escolhe no começo de Kanto?",
+    "options": [
+      "1",
+      "3",
+      "6",
+      "8"
+    ],
+    "answerIndex": 1,
+    "hint": "Planta, Fogo e Água.",
+    "explanation": "São 3 opções de inicial."
+  },
+  {
+    "id": "S54",
+    "pool": "S",
+    "question": "Qual Pokémon é conhecido como o Pokémon Semente?",
+    "options": [
+      "Bulbasaur",
+      "Oddish",
+      "Exeggcute",
+      "Tangela"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele carrega a semente nas costas.",
+    "explanation": "Bulbasaur é o Pokémon Semente."
+  },
+  {
+    "id": "S55",
+    "pool": "S",
+    "question": "Em Pokémon, o que é um golpe crítico?",
+    "options": [
+      "Um golpe com dano extra",
+      "Um golpe que sempre erra",
+      "Um golpe que cura",
+      "Um golpe que muda o tipo"
+    ],
+    "answerIndex": 0,
+    "hint": "Aparece de vez em quando e dói mais.",
+    "explanation": "Golpe crítico causa mais dano."
+  },
+  {
+    "id": "S56",
+    "pool": "S",
+    "question": "No jogo de cartas, o que você ganha ao nocautear um Pokémon do adversário?",
+    "options": [
+      "Uma carta de Prêmio",
+      "Mais energia",
+      "O baralho todo",
+      "Nada"
+    ],
+    "answerIndex": 0,
+    "hint": "Quem pega todas vence.",
+    "explanation": "Você pega uma carta de Prêmio."
+  },
+  {
+    "id": "S57",
+    "pool": "S",
+    "question": "Quais são os mascotes dos jogos 'Let's Go' do Switch?",
+    "options": [
+      "Pikachu e Eevee",
+      "Charmander e Squirtle",
+      "Mew e Mewtwo",
+      "Snorlax e Jigglypuff"
+    ],
+    "answerIndex": 0,
+    "hint": "Um é amarelo e outro marrom.",
+    "explanation": "Os mascotes são Pikachu e Eevee."
+  },
+  {
+    "id": "S58",
+    "pool": "S",
+    "question": "Qual jogo de celular usa a câmera pra capturar Pokémon na rua?",
+    "options": [
+      "Pokémon GO",
+      "Pokémon Quest",
+      "Pokémon Café",
+      "Pokémon Snap"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome é um verbo de ir.",
+    "explanation": "Pokémon GO usa realidade aumentada."
+  },
+  {
+    "id": "S59",
+    "pool": "S",
+    "question": "O que se faz no jogo Pokémon Snap?",
+    "options": [
+      "Tira fotos dos Pokémon",
+      "Luta contra o Rocket",
+      "Corre de bicicleta",
+      "Cozinha"
+    ],
+    "answerIndex": 0,
+    "hint": "Snap lembra o som de uma câmera.",
+    "explanation": "Em Pokémon Snap você fotografa os Pokémon."
+  },
+  {
+    "id": "S60",
+    "pool": "S",
+    "question": "Qual Pokémon evolui para Pidgeotto e depois para Pidgeot?",
+    "options": [
+      "Pidgey",
+      "Rattata",
+      "Zubat",
+      "Spearow"
+    ],
+    "answerIndex": 0,
+    "hint": "Começa com Pidg...",
+    "explanation": "Pidgey vira Pidgeotto e depois Pidgeot."
+  },
+  {
+    "id": "M01",
+    "pool": "M",
+    "question": "O que usamos para capturar Pokémon?",
+    "options": [
+      "Mochila",
+      "Pokébola",
+      "Chapéu",
+      "Bicicleta"
+    ],
+    "answerIndex": 1,
+    "hint": "É vermelha e branca.",
+    "explanation": "A Pokébola é o jeito de capturar."
+  },
+  {
+    "id": "M02",
+    "pool": "M",
+    "question": "Qual destes Pokémon iniciais é do tipo Fogo?",
+    "options": [
+      "Bulbasaur",
+      "Squirtle",
+      "Charmander",
+      "Pikachu"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele tem fogo na ponta do rabo.",
+    "explanation": "Charmander tem uma chama no rabo."
+  },
+  {
+    "id": "M03",
+    "pool": "M",
+    "question": "Qual Pokémon dorme muito e bloqueia o caminho?",
+    "options": [
+      "Snorlax",
+      "Pidgey",
+      "Magikarp",
+      "Psyduck"
+    ],
+    "answerIndex": 0,
+    "hint": "É grandão e adora comer.",
+    "explanation": "Snorlax é o dorminhoco gigante."
+  },
+  {
+    "id": "M04",
+    "pool": "M",
+    "question": "Quantos anos o Pokémon está comemorando?",
+    "options": [
+      "10",
+      "20",
+      "30",
+      "50"
+    ],
+    "answerIndex": 2,
+    "hint": "É o número que aparece na caixa das cartas.",
+    "explanation": "São 30 anos de Pokémon!"
+  },
+  {
+    "id": "M05",
+    "pool": "M",
+    "question": "De que cor é o Pikachu?",
+    "options": [
+      "Azul",
+      "Verde",
+      "Amarelo",
+      "Roxo"
+    ],
+    "answerIndex": 2,
+    "hint": "Cor do sol.",
+    "explanation": "Pikachu é amarelo."
+  },
+  {
+    "id": "M06",
+    "pool": "M",
+    "question": "Qual é o mascote do Pokémon?",
+    "options": [
+      "Pikachu",
+      "Snorlax",
+      "Meowth",
+      "Magikarp"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele solta raios.",
+    "explanation": "Pikachu é o mascote."
+  },
+  {
+    "id": "M07",
+    "pool": "M",
+    "question": "Qual Pokémon tem uma plantinha nas costas?",
+    "options": [
+      "Charmander",
+      "Squirtle",
+      "Bulbasaur",
+      "Pidgey"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele é verde e azulado.",
+    "explanation": "Bulbasaur carrega uma planta nas costas."
+  },
+  {
+    "id": "M08",
+    "pool": "M",
+    "question": "Qual Pokémon é uma tartaruguinha azul?",
+    "options": [
+      "Squirtle",
+      "Pikachu",
+      "Snorlax",
+      "Meowth"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele solta jatos de água.",
+    "explanation": "Squirtle é a tartaruga de Água."
+  },
+  {
+    "id": "M09",
+    "pool": "M",
+    "question": "Qual Pokémon laranja voa e solta fogo pela boca?",
+    "options": [
+      "Blastoise",
+      "Charizard",
+      "Venusaur",
+      "Pikachu"
+    ],
+    "answerIndex": 1,
+    "hint": "Parece um dragão.",
+    "explanation": "Charizard voa e solta fogo."
+  },
+  {
+    "id": "M10",
+    "pool": "M",
+    "question": "Qual Pokémon rosa canta e faz todo mundo dormir?",
+    "options": [
+      "Jigglypuff",
+      "Pikachu",
+      "Snorlax",
+      "Meowth"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele tem um cachinho na testa.",
+    "explanation": "Jigglypuff canta e todo mundo cochila."
+  },
+  {
+    "id": "M11",
+    "pool": "M",
+    "question": "Qual Pokémon fala igual gente e anda com a Equipe Rocket?",
+    "options": [
+      "Meowth",
+      "Pikachu",
+      "Eevee",
+      "Psyduck"
+    ],
+    "answerIndex": 0,
+    "hint": "É um gatinho.",
+    "explanation": "Meowth é o gato falante da Equipe Rocket."
+  },
+  {
+    "id": "M12",
+    "pool": "M",
+    "question": "Qual Pokémon amarelo parece um patinho com dor de cabeça?",
+    "options": [
+      "Psyduck",
+      "Pikachu",
+      "Snorlax",
+      "Charmander"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome tem 'duck', que é pato.",
+    "explanation": "Psyduck é o patinho que vive com dor de cabeça."
+  },
+  {
+    "id": "M13",
+    "pool": "M",
+    "question": "Qual Pokémon é um peixinho vermelho que só pula?",
+    "options": [
+      "Gyarados",
+      "Magikarp",
+      "Squirtle",
+      "Eevee"
+    ],
+    "answerIndex": 1,
+    "hint": "Ele vira um dragão marinho depois.",
+    "explanation": "Magikarp é o peixinho que pula."
+  },
+  {
+    "id": "M14",
+    "pool": "M",
+    "question": "Qual Pokémon pode evoluir para várias formas diferentes?",
+    "options": [
+      "Eevee",
+      "Pikachu",
+      "Snorlax",
+      "Psyduck"
+    ],
+    "answerIndex": 0,
+    "hint": "É marrom e fofinho.",
+    "explanation": "Eevee evolui de muitos jeitos."
+  },
+  {
+    "id": "M15",
+    "pool": "M",
+    "question": "O que o Pikachu solta?",
+    "options": [
+      "Fogo",
+      "Água",
+      "Choque elétrico",
+      "Gelo"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele é do tipo Elétrico.",
+    "explanation": "Pikachu solta choques e raios."
+  },
+  {
+    "id": "M16",
+    "pool": "M",
+    "question": "Como se chama o treinador que viaja com o Pikachu no desenho?",
+    "options": [
+      "Ash",
+      "Gary",
+      "Brock",
+      "James"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome dele lembra uma árvore.",
+    "explanation": "Ash é o treinador do Pikachu."
+  },
+  {
+    "id": "M17",
+    "pool": "M",
+    "question": "Qual Pokémon roxo é fantasma e vive sorrindo?",
+    "options": [
+      "Gengar",
+      "Pikachu",
+      "Snorlax",
+      "Squirtle"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele assusta, mas é brincalhão.",
+    "explanation": "Gengar é o fantasma sorridente."
+  },
+  {
+    "id": "M18",
+    "pool": "M",
+    "question": "Pra que serve uma Poção?",
+    "options": [
+      "Pra curar o Pokémon",
+      "Pra voar",
+      "Pra capturar",
+      "Pra dormir"
+    ],
+    "answerIndex": 0,
+    "hint": "Ela ajuda o Pokémon que se machucou.",
+    "explanation": "A Poção cura o Pokémon."
+  },
+  {
+    "id": "M19",
+    "pool": "M",
+    "question": "Quais são as cores da Pokébola?",
+    "options": [
+      "Vermelha e branca",
+      "Azul e verde",
+      "Preta e amarela",
+      "Rosa e roxa"
+    ],
+    "answerIndex": 0,
+    "hint": "As mesmas cores do Pikachu... não, olhe a bola.",
+    "explanation": "A Pokébola é vermelha e branca."
+  },
+  {
+    "id": "M20",
+    "pool": "M",
+    "question": "O que o Charizard solta pela boca?",
+    "options": [
+      "Fogo",
+      "Água",
+      "Gelo",
+      "Folhas"
+    ],
+    "answerIndex": 0,
+    "hint": "Esquenta tudo.",
+    "explanation": "Charizard solta fogo."
+  },
+  {
+    "id": "M21",
+    "pool": "M",
+    "question": "Quantos Pokémon um treinador leva na equipe?",
+    "options": [
+      "2",
+      "4",
+      "6",
+      "10"
+    ],
+    "answerIndex": 2,
+    "hint": "É o número de lados de um dado.",
+    "explanation": "A equipe tem até 6 Pokémon."
+  },
+  {
+    "id": "M22",
+    "pool": "M",
+    "question": "Qual Pokémon rosa tem um ovinho na barriga e cura os outros?",
+    "options": [
+      "Chansey",
+      "Pikachu",
+      "Snorlax",
+      "Meowth"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele trabalha no Centro Pokémon.",
+    "explanation": "Chansey carrega um ovinho e cura os outros."
+  },
+  {
+    "id": "M23",
+    "pool": "M",
+    "question": "Qual Pokémon é um passarinho marrom bem comum?",
+    "options": [
+      "Pidgey",
+      "Charizard",
+      "Gengar",
+      "Snorlax"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele sabe voar.",
+    "explanation": "Pidgey é o passarinho comum."
+  },
+  {
+    "id": "M24",
+    "pool": "M",
+    "question": "Qual Pokémon pequeno, rosa e lendário flutua?",
+    "options": [
+      "Mew",
+      "Mewtwo",
+      "Snorlax",
+      "Squirtle"
+    ],
+    "answerIndex": 0,
+    "hint": "Parece um gatinho rosa.",
+    "explanation": "Mew é rosa, pequeno e lendário."
+  },
+  {
+    "id": "M25",
+    "pool": "M",
+    "question": "Quem é a amiga do Ash que usa Pokémon de Água?",
+    "options": [
+      "Misty",
+      "Jessie",
+      "Mel",
+      "Lara"
+    ],
+    "answerIndex": 0,
+    "hint": "Ela tem cabelo laranja.",
+    "explanation": "Misty é a líder dos Pokémon de Água."
+  },
+  {
+    "id": "M26",
+    "pool": "M",
+    "question": "Quem é o amigo do Ash que cozinha e usa Pokémon de Pedra?",
+    "options": [
+      "Brock",
+      "Gary",
+      "James",
+      "Tracey"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele vive de olhos fechados.",
+    "explanation": "Brock cozinha e usa Pokémon de Pedra."
+  },
+  {
+    "id": "M27",
+    "pool": "M",
+    "question": "Como se chama a equipe de Jessie e James?",
+    "options": [
+      "Equipe Rocket",
+      "Equipe Azul",
+      "Equipe Verde",
+      "Equipe Pizza"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome lembra um foguete.",
+    "explanation": "Jessie e James são da Equipe Rocket."
+  },
+  {
+    "id": "M28",
+    "pool": "M",
+    "question": "De que tipo é o Pikachu?",
+    "options": [
+      "Fogo",
+      "Água",
+      "Elétrico",
+      "Planta"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele solta raios.",
+    "explanation": "Pikachu é do tipo Elétrico."
+  },
+  {
+    "id": "M29",
+    "pool": "M",
+    "question": "De que cor é o Charmander?",
+    "options": [
+      "Laranja",
+      "Azul",
+      "Verde",
+      "Rosa"
+    ],
+    "answerIndex": 0,
+    "hint": "A cor do fogo.",
+    "explanation": "Charmander é laranja."
+  },
+  {
+    "id": "M30",
+    "pool": "M",
+    "question": "Como se chama quando um Pokémon muda de forma e fica mais forte?",
+    "options": [
+      "Evolução",
+      "Dormir",
+      "Voar",
+      "Cantar"
+    ],
+    "answerIndex": 0,
+    "hint": "Pikachu vira Raichu.",
+    "explanation": "Isso se chama evolução."
+  },
+  {
+    "id": "M31",
+    "pool": "M",
+    "question": "Qual Pokémon azul tem canhões nas costas?",
+    "options": [
+      "Blastoise",
+      "Pikachu",
+      "Charmander",
+      "Snorlax"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é a evolução final da tartaruga.",
+    "explanation": "Blastoise tem canhões de água."
+  },
+  {
+    "id": "M32",
+    "pool": "M",
+    "question": "Qual Pokémon tem uma flor enorme nas costas?",
+    "options": [
+      "Venusaur",
+      "Charizard",
+      "Pikachu",
+      "Meowth"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele evolui do Bulbasaur.",
+    "explanation": "Venusaur tem uma flor gigante."
+  },
+  {
+    "id": "M33",
+    "pool": "M",
+    "question": "Qual Pokémon nasce de uma lagartinha verde e vira borboleta?",
+    "options": [
+      "Butterfree",
+      "Pikachu",
+      "Pidgey",
+      "Gengar"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome tem 'butter'... e 'fly'.",
+    "explanation": "Butterfree é a borboleta Pokémon."
+  },
+  {
+    "id": "M34",
+    "pool": "M",
+    "question": "Qual Pokémon é a evolução do Pikachu?",
+    "options": [
+      "Raichu",
+      "Pichu",
+      "Eevee",
+      "Meowth"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele é laranja.",
+    "explanation": "Pikachu evolui para Raichu."
+  },
+  {
+    "id": "M35",
+    "pool": "M",
+    "question": "Qual a cor das bochechas do Pikachu?",
+    "options": [
+      "Vermelha",
+      "Azul",
+      "Verde",
+      "Preta"
+    ],
+    "answerIndex": 0,
+    "hint": "A cor do tomate.",
+    "explanation": "As bochechas do Pikachu são vermelhas."
+  },
+  {
+    "id": "M36",
+    "pool": "M",
+    "question": "Qual Pokémon é a ave elétrica amarela lendária?",
+    "options": [
+      "Zapdos",
+      "Articuno",
+      "Magikarp",
+      "Snorlax"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome começa com Z.",
+    "explanation": "Zapdos é a ave elétrica."
+  },
+  {
+    "id": "M37",
+    "pool": "M",
+    "question": "O que o Professor Carvalho entrega aos novos treinadores?",
+    "options": [
+      "Um Pokémon inicial",
+      "Uma bicicleta",
+      "Uma pizza",
+      "Um carro"
+    ],
+    "answerIndex": 0,
+    "hint": "É o começo da aventura.",
+    "explanation": "Ele entrega o primeiro Pokémon."
+  },
+  {
+    "id": "M38",
+    "pool": "M",
+    "question": "Qual destes NÃO é um Pokémon?",
+    "options": [
+      "Pikachu",
+      "Charmander",
+      "Mario",
+      "Eevee"
+    ],
+    "answerIndex": 2,
+    "hint": "Ele é de outro jogo, de bigode.",
+    "explanation": "Mario é de outro jogo da Nintendo."
+  },
+  {
+    "id": "M39",
+    "pool": "M",
+    "question": "Qual Pokémon é um ratinho roxo bem comum?",
+    "options": [
+      "Rattata",
+      "Pikachu",
+      "Charmander",
+      "Squirtle"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome lembra 'rato'.",
+    "explanation": "Rattata é o ratinho roxo."
+  },
+  {
+    "id": "M40",
+    "pool": "M",
+    "question": "Qual Pokémon lembra uma gelatina roxa que vira qualquer outro?",
+    "options": [
+      "Ditto",
+      "Pikachu",
+      "Snorlax",
+      "Mew"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele se transforma.",
+    "explanation": "Ditto imita outros Pokémon."
+  },
+  {
+    "id": "M41",
+    "pool": "M",
+    "question": "Qual Pokémon é uma cobra gigante feita de pedras?",
+    "options": [
+      "Onix",
+      "Pikachu",
+      "Snorlax",
+      "Eevee"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome começa com O.",
+    "explanation": "Onix é a cobra de pedra."
+  },
+  {
+    "id": "M42",
+    "pool": "M",
+    "question": "Qual Pokémon parece uma pedra com dois braços?",
+    "options": [
+      "Geodude",
+      "Pikachu",
+      "Charmander",
+      "Squirtle"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele vive em cavernas.",
+    "explanation": "Geodude parece uma pedra com braços."
+  },
+  {
+    "id": "M43",
+    "pool": "M",
+    "question": "Qual Pokémon azul é um morcego?",
+    "options": [
+      "Zubat",
+      "Pidgey",
+      "Meowth",
+      "Psyduck"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele voa de noite.",
+    "explanation": "Zubat é o morcego Pokémon."
+  },
+  {
+    "id": "M44",
+    "pool": "M",
+    "question": "Qual Pokémon é uma raposinha de fogo com seis caudas?",
+    "options": [
+      "Vulpix",
+      "Eevee",
+      "Rattata",
+      "Pikachu"
+    ],
+    "answerIndex": 0,
+    "hint": "O pelo é laranja.",
+    "explanation": "Vulpix tem seis caudas."
+  },
+  {
+    "id": "M45",
+    "pool": "M",
+    "question": "Qual Pokémon azul carrega gente nas costas pela água?",
+    "options": [
+      "Lapras",
+      "Pikachu",
+      "Snorlax",
+      "Zubat"
+    ],
+    "answerIndex": 0,
+    "hint": "Parece um dinossauro marinho.",
+    "explanation": "Lapras leva gente pelo mar."
+  },
+  {
+    "id": "M46",
+    "pool": "M",
+    "question": "Qual Pokémon é um dragão laranja bonzinho?",
+    "options": [
+      "Dragonite",
+      "Gengar",
+      "Meowth",
+      "Pidgey"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele voa e entrega cartas.",
+    "explanation": "Dragonite é o dragão laranja."
+  },
+  {
+    "id": "M47",
+    "pool": "M",
+    "question": "Qual Pokémon nasce de um ovo com manchas coloridas?",
+    "options": [
+      "Togepi",
+      "Pikachu",
+      "Squirtle",
+      "Magikarp"
+    ],
+    "answerIndex": 0,
+    "hint": "É branquinho e pequeno.",
+    "explanation": "Togepi nasce de um ovinho colorido."
+  },
+  {
+    "id": "M48",
+    "pool": "M",
+    "question": "Qual Pokémon bebê vira Pikachu?",
+    "options": [
+      "Pichu",
+      "Raichu",
+      "Eevee",
+      "Meowth"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome é parecido com o do Pikachu.",
+    "explanation": "Pichu evolui para Pikachu."
+  },
+  {
+    "id": "M49",
+    "pool": "M",
+    "question": "Qual Pokémon rosa e fofo com fitas é do tipo Fada?",
+    "options": [
+      "Sylveon",
+      "Snorlax",
+      "Gengar",
+      "Onix"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele evolui do Eevee.",
+    "explanation": "Sylveon é a Eevee-fada com fitas."
+  },
+  {
+    "id": "M50",
+    "pool": "M",
+    "question": "Qual Pokémon é um sapo ninja azul?",
+    "options": [
+      "Greninja",
+      "Pikachu",
+      "Psyduck",
+      "Snorlax"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome termina com ninja.",
+    "explanation": "Greninja é o sapo ninja."
+  },
+  {
+    "id": "M51",
+    "pool": "M",
+    "question": "Qual Pokémon é um cachorro azul lutador?",
+    "options": [
+      "Lucario",
+      "Pikachu",
+      "Eevee",
+      "Meowth"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele usa aura.",
+    "explanation": "Lucario é o lutador de aura."
+  },
+  {
+    "id": "M52",
+    "pool": "M",
+    "question": "Qual Pokémon usa um osso como arma?",
+    "options": [
+      "Cubone",
+      "Pikachu",
+      "Snorlax",
+      "Magikarp"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele usa um crânio na cabeça.",
+    "explanation": "Cubone carrega um osso."
+  },
+  {
+    "id": "M53",
+    "pool": "M",
+    "question": "Qual Pokémon rosa é muito lento e sonolento?",
+    "options": [
+      "Slowpoke",
+      "Pikachu",
+      "Meowth",
+      "Pidgey"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome tem 'slow', que é lento.",
+    "explanation": "Slowpoke é bem lentinho."
+  },
+  {
+    "id": "M54",
+    "pool": "M",
+    "question": "Qual Pokémon parece uma Pokébola, mas é perigoso?",
+    "options": [
+      "Voltorb",
+      "Pikachu",
+      "Charmander",
+      "Eevee"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele pode explodir.",
+    "explanation": "Voltorb parece uma Pokébola."
+  },
+  {
+    "id": "M55",
+    "pool": "M",
+    "question": "Qual Pokémon é um cavalinho de fogo?",
+    "options": [
+      "Ponyta",
+      "Pikachu",
+      "Squirtle",
+      "Psyduck"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome lembra pônei.",
+    "explanation": "Ponyta é o pônei de fogo."
+  },
+  {
+    "id": "M56",
+    "pool": "M",
+    "question": "Qual Pokémon é um cachorrinho de fogo?",
+    "options": [
+      "Growlithe",
+      "Pikachu",
+      "Squirtle",
+      "Magikarp"
+    ],
+    "answerIndex": 0,
+    "hint": "O nome lembra 'growl', que é rosnar.",
+    "explanation": "Growlithe é o cachorrinho de fogo."
+  },
+  {
+    "id": "M57",
+    "pool": "M",
+    "question": "O Meowth se parece com qual animal?",
+    "options": [
+      "Gato",
+      "Cachorro",
+      "Peixe",
+      "Cavalo"
+    ],
+    "answerIndex": 0,
+    "hint": "Ele faz 'miau'.",
+    "explanation": "Meowth parece um gato."
+  },
+  {
+    "id": "M58",
+    "pool": "M",
+    "question": "O que sai da Pokébola quando ela abre?",
+    "options": [
+      "Um Pokémon",
+      "Um sapato",
+      "Uma fruta",
+      "Um livro"
+    ],
+    "answerIndex": 0,
+    "hint": "É o que o treinador captura.",
+    "explanation": "Dentro da Pokébola fica um Pokémon."
+  },
+  {
+    "id": "M59",
+    "pool": "M",
+    "question": "Quem cuida dos Pokémon no Centro Pokémon?",
+    "options": [
+      "Enfermeira Joy",
+      "Misty",
+      "Brock",
+      "Jessie"
+    ],
+    "answerIndex": 0,
+    "hint": "Ela usa uniforme e touca rosa.",
+    "explanation": "A Enfermeira Joy cura os Pokémon."
+  },
+  {
+    "id": "M60",
+    "pool": "M",
+    "question": "O que o Ash sempre usa na cabeça?",
+    "options": [
+      "Boné",
+      "Chapéu de palha",
+      "Capacete",
+      "Óculos"
+    ],
+    "answerIndex": 0,
+    "hint": "É vermelho e branco.",
+    "explanation": "Ash usa um boné."
+  }
+]

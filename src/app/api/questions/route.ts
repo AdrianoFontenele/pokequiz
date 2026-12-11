@@ -1,0 +1,36 @@
+import { NextResponse } from "next/server";
+import { sql } from "@/lib/db";
+
+export const runtime = "nodejs";
+
+type Row = {
+  id: string;
+  pool: "S" | "M";
+  question: string;
+  options: string[];
+  answer_index: number;
+  hint: string;
+  explanation: string;
+};
+
+export async function GET() {
+  try {
+    const rows = (await sql().query(
+      "select id, pool, question, options, answer_index, hint, explanation from questions where active order by id",
+    )) as Row[];
+    const body = rows.map((r) => ({
+      id: r.id,
+      pool: r.pool,
+      question: r.question,
+      options: r.options,
+      answerIndex: r.answer_index,
+      hint: r.hint,
+      explanation: r.explanation,
+    }));
+    return NextResponse.json(body, {
+      headers: { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=3600" },
+    });
+  } catch {
+    return NextResponse.json({ error: "indisponivel" }, { status: 503 });
+  }
+}

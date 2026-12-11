@@ -1,0 +1,36 @@
+# PokéQuiz do Carvalhobot
+
+App web público e instalável (PWA) de quiz de Pokémon, feito para o aniversário de Sofia (12) e Matias (9) e para jogar com amiguinhos. Abre por link ou QR Code, sem login e sem conta. Visual e comportamento seguem o protótipo `PokeQuiz_arquivos/referencia/index.html`, que manda em caso de dúvida.
+
+## Stack
+- Next.js (App Router) + TypeScript estrito, deploy na Vercel (projeto `pokequiz`, equipe `PokeQuiz`).
+- Neon Postgres (projeto `PokeQuiz`, região `aws-sa-east-1`) via `@neondatabase/serverless`. Variável `DATABASE_URL`.
+- PWA com service worker manual (`public/sw.js`), offline completo depois da primeira visita.
+- Sem autenticação, sem analytics, sem cookies de terceiros.
+
+## Onde está o contexto
+- Prompt e material originais: `PokeQuiz_arquivos/` (`PROMPT_Claude_Code.md`, `referencia/`, `icones/`, `perguntas.json`). Não editar; é a fonte da verdade.
+- Plano de produto: ainda não criado. Ao criar, colocar o link aqui e ler só a seção "Pendências e próximos passos" ao começar.
+- Arquitetura em uma linha: o estado local (`localStorage`) é a fonte primária; o servidor guarda só o código da família, baralho, "prêmio já visto" e resultados agregados.
+
+## Ambientes
+- **Ambiente único, que é produção** (decisão do Adriano em 11/12/2026: projeto pequeno, um só banco Neon). Não há dev separado, então: conferir `DATABASE_URL` antes de qualquer comando de banco e nunca rodar comando destrutivo (`drop`, `truncate`, `delete` sem `where`).
+- `npm run db:setup` aplica `db/schema.sql` e faz seed das 120 perguntas (idempotente, usa `on conflict`).
+- Variáveis vêm da Vercel para `.env.local` pelo CLI, sem passar pelo chat.
+
+## Privacidade (crianças)
+- Nunca salvar nomes nem idades dos amiguinhos no banco. Ficam só no aparelho.
+- O banco guarda apenas: perguntas, código da família, baralho, `prize_seen` e resultados agregados (modo, nº de jogadores, acertos, total).
+- IP só entra no rate limit como hash, nunca em claro e nunca em log.
+
+## Regras próprias
+- Fidelidade ao protótipo: paleta, textos em português, animações, sons e comportamento não mudam sem pedido.
+- O prêmio de R$ 150 aparece **uma única vez** por família. Nunca voltar `prize_seen` de `true` para `false`.
+- Não usar imagens nem músicas oficiais de Pokémon.
+- `#reiniciar` na URL limpa o estado local (só para testes).
+
+## Ações que só o Adriano faz em painéis
+- Autorizar conectores (Vercel, Neon) com a conta do projeto.
+- Integração Neon na Vercel (injeta `DATABASE_URL`) e variáveis marcadas Sensitive.
+- Desativar a Deployment Protection (SSO) da Vercel para o app abrir sem login.
+- Mesclar PRs.

@@ -1,0 +1,196 @@
+/* Voz (Web Speech), música de fundo e efeitos (Web Audio). Só roda no navegador. */
+
+let AC: AudioContext | null = null;
+let master: GainNode | null = null;
+let duck: GainNode | null = null;
+let musicOn = false;
+let chipTimer: ReturnType<typeof setInterval> | null = null;
+let mStep = 0;
+let mNext = 0;
+
+let natural = true;
+let muted = false;
+let ptVoice: SpeechSynthesisVoice | null = null;
+let talkingCb: (on: boolean) => void = () => {};
+
+const SS: SpeechSynthesis | null = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
+
+export function onTalking(cb: (on: boolean) => void) {
+  talkingCb = cb;
+}
+export const isMuted = () => muted;
+export const isNatural = () => natural;
+
+function pickVoice() {
+  if (!SS) return;
+  const v = SS.getVoices().filter((x) => /^pt/i.test(x.lang));
+  const score = (x: SpeechSynthesisVoice) => {
+    const n = x.name + " ";
+    let r = 0;
+    if (/^pt[-_]BR/i.test(x.lang)) r += 10;
+    if (/natural|neural|online/i.test(n)) r += 8;
+    if (/premium|enhanced|siri/i.test(n)) r += 6;
+    if (/google|luciana|felipe|francisca|antonio|thalita|microsoft/i.test(n)) r += 3;
+    return r;
+  };
+  v.sort((a, b) => score(b) - score(a));
+  ptVoice = v[0] ?? null;
+}
+if (SS) {
+  pickVoice();
+  SS.onvoiceschanged = pickVoice;
+}
+
+function talking(on: boolean) {
+  if (AC && duck) duck.gain.setTargetAtTime(on ? 0.18 : 0.6, AC.currentTime, 0.12);
+  talkingCb(on);
+}
+
+export function shush() {
+  if (SS) SS.cancel();
+  talking(false);
+}
+
+export function speak(text: string, cb?: () => void) {
+  let done = false;
+  const fin = () => {
+    if (done) return;
+    done = true;
+    talking(false);
+    if (cb) cb();
+  };
+  if (muted || !SS) {
+    setTimeout(fin, 1900);
+    return fin;
+  }
+  try {
+    SS.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "pt-BR";
+    if (ptVoice) u.voice = ptVoice;
+    u.pitch = natural ? 1.05 : 0.6;
+    u.rate = natural ? 1 : 0.95;
+    u.onstart = () => talking(true);
+    u.onend = () => setTimeout(fin, 500);
+    u.onerror = () => setTimeout(fin, 800);
+    SS.speak(u);
+    setTimeout(fin, 9000);
+  } catch {
+    setTimeout(fin, 1900);
+  }
+  return fin;
+}
+
+export function toggleNatural(): boolean {
+  natural = !natural;
+  speak(natural ? "Olá! Esta é a minha voz natural." : "Bip bop! Esta é a minha voz de robô.");
+  return natural;
+}
+
+export function toggleMute(): boolean {
+  muted = !muted;
+  if (muted) shush();
+  audioInit();
+  if (master) master.gain.value = muted ? 0 : 1;
+  return muted;
+}
+
+export function audioInit() {
+  if (AC) {
+    if (AC.state === "suspended") void AC.resume();
+    return;
+  }
+  try {
+    const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    AC = new Ctor();
+    master = AC.createGain();
+    master.gain.value = muted ? 0 : 1;
+    master.connect(AC.destination);
+    duck = AC.createGain();
+    duck.gain.value = 0.6;
+    duck.connect(master);
+  } catch {
+    AC = null;
+  }
+}
+
+const hz = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
+function tone(f: number, t: number, d: number, type: OscillatorType, v: number, dest: AudioNode) {
+  if (!AC) return;
+  const o = AC.createOscillator();
+  const g = AC.createGain();
+  o.type = type;
+  o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(v, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g);
+  g.connect(dest);
+  o.start(t);
+  o.stop(t + d + 0.03);
+}
+
+/* musiquinha 8 bits de reserva (como no protótipo) */
+const LEAD = [72, 0, 76, 0, 79, 76, 0, 72, 74, 0, 77, 0, 81, 77, 0, 74, 76, 0, 79, 0, 83, 79, 76, 0, 77, 76, 74, 72, 74, 0, 67, 0];
+const BASS = [48, 50, 52, 53];
+function chipTick() {
+  if (!AC || !duck) return;
+  while (mNext < AC.currentTime + 0.4) {
+    const i = mStep % 32;
+    const L = LEAD[i];
+    if (L) tone(hz(L), mNext, 0.2, "square", 0.05, duck);
+    if (i % 2 === 0) tone(hz(BASS[Math.floor(i / 8)] + (i % 8 === 4 ? 7 : 0)), mNext, 0.26, "triangle", 0.12, duck);
+    mNext += 0.2;
+    mStep++;
+  }
+}
+function startChip() {
+  if (chipTimer || !AC) return;
+  mNext = AC.currentTime + 0.1;
+  chipTimer = setInterval(chipTick, 120);
+}
+
+export async function musicStart() {
+  audioInit();
+  if (!AC || !duck || musicOn) return;
+  musicOn = true;
+  try {
+    const res = await fetch("/fundo.mp3");
+    if (!res.ok) throw new Error("sem áudio");
+    const buf = await AC.decodeAudioData(await res.arrayBuffer());
+    const src = AC.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    src.connect(duck);
+    src.start();
+  } catch {
+    startChip();
+  }
+}
+
+export function sfx(kind: "ok" | "no" | "win") {
+  if (!AC || !master || muted) return;
+  const t = AC.currentTime + 0.02;
+  if (kind === "ok") [659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.09, 0.18, "square", 0.12, master!));
+  else if (kind === "no") {
+    tone(196, t, 0.22, "sawtooth", 0.1, master);
+    tone(147, t + 0.2, 0.35, "sawtooth", 0.1, master);
+  } else [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, t + i * 0.13, 0.3, "square", 0.12, master!));
+}
+
+export function burst(ok: boolean) {
+  const set = ok ? ["⭐", "✨", "🌟"] : ["💫", "☁️"];
+  const n = ok ? 18 : 7;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span");
+    s.className = "star";
+    s.textContent = set[i % set.length];
+    const a = Math.random() * Math.PI * 2;
+    const d = 90 + Math.random() * (ok ? 170 : 70);
+    s.style.setProperty("--dx", Math.cos(a) * d + "px");
+    s.style.setProperty("--dy", Math.sin(a) * d + (ok ? 0 : 60) + "px");
+    s.style.setProperty("--r", Math.random() * 360 - 180 + "deg");
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1000);
+  }
+}

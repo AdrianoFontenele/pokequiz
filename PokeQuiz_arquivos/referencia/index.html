@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Prova do Professor Carvalhobot</title>
+<meta name="claude:search" content="Quiz de Pokémon para duas crianças jogarem revezando no mesmo celular, em estilo Kahoot, com perguntas de múltipla escolha, pontos por velocidade e uma Pokébola que abre no final para revelar um prêmio. Visual de carta colecionável azul e amarela.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14275e;
+  --blue:#2a4fb8;
+  --sky:#e6eefc;
+  --gold:#ffcb05;
+  --red:#e5383b;
+  --green:#1f9d55;
+  --ink:#10193a;
+  --p1:#2a4fb8;
+  --p2:#d6336c;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  font-family:'Nunito',system-ui,sans-serif;font-weight:600;color:var(--ink);
+  background:var(--navy);
+  background-image:radial-gradient(circle at 20% 10%,#2a4fb8 0,transparent 45%),radial-gradient(circle at 90% 90%,#0d1a40 0,transparent 55%);
+  display:flex;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+}
+main{width:100%;max-width:520px;display:flex;flex-direction:column;min-height:calc(100vh - 32px);padding-bottom:76px}
+h1,h2,.big{font-family:'Lilita One',sans-serif;font-weight:400;letter-spacing:.01em}
+.screen{display:none;flex:1;flex-direction:column;gap:18px}
+.screen.on{display:flex}
+.card{background:var(--sky);border-radius:22px;padding:22px;border:5px solid var(--gold);box-shadow:0 0 0 3px var(--navy),0 14px 0 -2px rgba(0,0,0,.25)}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+
+/* intro */
+.title{color:#fff;text-align:center;padding-top:12px}
+.title h1{font-size:clamp(2.4rem,11vw,3.4rem);line-height:1;color:var(--gold);text-shadow:0 4px 0 var(--blue),0 8px 0 rgba(0,0,0,.25)}
+.title p{margin-top:16px;font-size:1.1rem;line-height:1.45;color:#dbe6ff}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-weight:800;font-size:.95rem}
+.field input{font:inherit;font-weight:800;font-size:1.15rem;padding:14px 16px;border-radius:14px;border:3px solid var(--navy);background:#fff;color:var(--ink);width:100%}
+.hint{font-size:.9rem;opacity:.75;margin-top:-6px;margin-bottom:14px}
+.cta{background:var(--red);color:#fff;font-family:'Lilita One',sans-serif;font-size:1.6rem;padding:16px 22px;border-radius:18px;box-shadow:0 6px 0 #9d1d20;width:100%;transition:transform .08s,box-shadow .08s}
+.cta:active{transform:translateY(5px);box-shadow:0 1px 0 #9d1d20}
+.cta.gold{background:var(--gold);color:var(--navy);box-shadow:0 6px 0 #b48d00}
+.cta.gold:active{box-shadow:0 1px 0 #b48d00}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo .hint,.duo .cta,.duo .friendsbtn{grid-column:1/-1;margin-bottom:0;margin-top:0}
+.pl{border-radius:16px;padding:16px 8px;text-align:center;color:#fff;border:3px solid #fff}
+.pl b{display:block;font-family:'Lilita One';font-weight:400;font-size:1.9rem}
+.pl small{font-weight:800;opacity:.9}
+.pl.p1{background:var(--p1)}.pl.p2{background:var(--p2)}
+.prog{position:relative;height:26px;border-radius:999px;background:rgba(255,255,255,.18);border:3px solid #fff}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:linear-gradient(90deg,#ffcb05,#ff9f1c);transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.prog em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.8rem;color:var(--navy);mix-blend-mode:normal;text-shadow:0 0 4px #fff}
+.splash{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;background:rgba(10,20,60,.94);color:#fff}
+.splash.on{display:flex;animation:fadein .25s}
+@keyframes fadein{from{opacity:0}}
+.splash h2{font-size:clamp(2.4rem,12vw,3.6rem);line-height:1.05;color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.3)}
+.splash h2.p2{color:#ff8fb8}
+.splash p{font-size:1.2rem;line-height:1.4;color:#dbe6ff;max-width:20em}
+.star{position:fixed;z-index:30;left:50%;top:45%;font-size:1.8rem;pointer-events:none;animation:fly .95s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.4);opacity:0}}
+.rb{width:110px;height:auto;display:block;margin:0 auto;overflow:visible}
+.rb .mouth{transform-box:fill-box;transform-origin:center}
+.talk .mouth{animation:yap .2s infinite alternate}
+.talk .bulb{animation:blink .5s infinite alternate}
+@keyframes yap{to{transform:scaleY(.25)}}
+@keyframes blink{to{fill:#fff}}
+.rb.big{width:150px}
+.rb.sm{width:70px;margin:0 auto 6px}
+.mute{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;z-index:40;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:1.3rem;border:2px solid #fff}
+.splash p{background:#fff;color:var(--navy);padding:14px 18px;border-radius:22px;font-weight:800;position:relative}
+.splash p::before{content:"";position:absolute;top:-12px;left:50%;margin-left:-12px;border:12px solid transparent;border-top:0;border-bottom-color:#fff}
+.story{background:#fff;color:var(--navy)!important;padding:16px 18px;border-radius:22px;text-align:left;font-weight:800;margin-top:14px!important;position:relative}
+.story::before{content:"";position:absolute;top:-12px;left:50%;margin-left:-12px;border:12px solid transparent;border-top:0;border-bottom-color:#fff}
+.listen{margin-top:12px;background:rgba(255,255,255,.16);color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:1rem}
+.prize .msg{background:#fff;border:4px solid var(--navy);border-radius:20px;padding:14px 16px;font-weight:800;text-align:left}
+.prize .bday{font-family:'Lilita One';font-size:1.9rem;color:var(--red);margin-top:14px}
+.vox{right:auto;left:12px;width:auto;border-radius:999px;padding:0 14px;font-size:.85rem;font-weight:800;font-family:inherit}
+.friendsbtn{margin-top:14px;width:100%;background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:16px;padding:13px;font-weight:800;font-size:1.05rem}
+.prow{display:grid;grid-template-columns:1fr 78px 40px;gap:8px;margin-bottom:10px}
+.prow input{font:inherit;font-weight:800;font-size:1.05rem;padding:12px;border-radius:12px;border:3px solid var(--navy);background:#fff;color:var(--ink);width:100%;min-width:0}
+.prow button{background:#fff;border:3px solid var(--navy);border-radius:12px;font-weight:800;color:var(--red);font-size:1.1rem}
+.addbtn{width:100%;margin:2px 0 14px;background:transparent;border:3px dashed var(--navy);border-radius:14px;padding:12px;font-weight:800;color:var(--navy);font-size:1rem}
+.rank{flex-wrap:wrap}.rank div{min-width:40%}
+.who.pc0{background:#2a4fb8}.who.pc1{background:#d6336c}.who.pc2{background:#1f9d55}.who.pc3{background:#d97706}.who.pc4{background:#7c3aed}.who.pc5{background:#0e7490}
+.friendsmsg{margin-top:14px;text-align:center!important;background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+.lbmsg{min-height:1.4em;font-weight:800;color:var(--gold);margin-bottom:8px;font-size:1.05rem}
+.lb{position:relative;margin:4px 0 16px;text-align:left}
+.lbr{position:absolute;left:0;right:0;height:42px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:12px;padding:0 12px;font-weight:800;transition:top .8s cubic-bezier(.3,1.3,.5,1)}
+.lbr.up{outline:3px solid var(--gold);z-index:2}
+.lbr .pos{width:2.2em;font-family:'Lilita One';font-weight:400;font-size:1.1rem}
+.lbr .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbr .sc{font-variant-numeric:tabular-nums}
+.lbr .mv{font-style:normal;color:#1f9d55;width:1.2em;text-align:center}
+#rbfb{display:none}
+/* quiz */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff}
+.who{font-family:'Lilita One';font-size:1.3rem;padding:6px 16px;border-radius:999px;background:var(--p1);border:3px solid #fff}
+.who.p2{background:var(--p2)}
+.scores{display:flex;gap:8px;font-weight:800;font-size:.95rem}
+.scores span{background:rgba(255,255,255,.14);border-radius:10px;padding:5px 10px}
+.timer{height:14px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--gold);border-radius:999px;transform-origin:left}
+.q{background:#fff;border-radius:20px;padding:22px 18px;text-align:center;font-family:'Lilita One';font-size:clamp(1.35rem,5.6vw,1.8rem);line-height:1.2;color:var(--navy);border:4px solid var(--navy);min-height:120px;display:flex;align-items:center;justify-content:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;align-items:center;gap:10px;min-height:92px;padding:12px;border-radius:16px;color:#fff;font-weight:800;font-size:1.05rem;text-align:left;line-height:1.15;box-shadow:0 6px 0 rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s,opacity .2s}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.opt .g{font-size:1.7rem;flex:none;width:1.6rem;text-align:center}
+.opt:nth-child(1){background:#e5383b}
+.opt:nth-child(2){background:#2a6fdb}
+.opt:nth-child(3){background:#d99a00}
+.opt:nth-child(4){background:#1f9d55}
+.opt.dim{opacity:.35}
+.opt.right{outline:5px solid #fff;animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.05)}}
+.fb{display:none;text-align:center;color:#fff}
+.fb.on{display:block}
+.fb h2{font-size:2rem;margin-bottom:6px}
+.fb p{font-size:1.05rem;line-height:1.4;margin-bottom:14px;color:#e4ecff}
+.fb.ok h2{color:var(--gold)}
+.fb.no h2{color:#ff9aa0}
+
+/* result */
+.rank{display:flex;gap:12px}
+.rank div{flex:1;text-align:center;border-radius:18px;padding:16px 8px;background:#fff;border:4px solid var(--navy)}
+.rank b{display:block;font-family:'Lilita One';font-weight:400;font-size:2.4rem;color:var(--navy)}
+.rank small{font-weight:800;font-size:.95rem}
+.rank .w{border-color:var(--gold);box-shadow:0 0 0 3px var(--navy)}
+
+/* pokeball */
+.ballwrap{display:grid;place-items:center;padding:10px 0}
+.ball{width:min(62vw,260px);aspect-ratio:1;position:relative;filter:drop-shadow(0 14px 0 rgba(0,0,0,.25))}
+.ball .h{position:absolute;left:0;width:100%;height:50%;overflow:hidden;transition:transform .7s cubic-bezier(.6,-.3,.4,1.4),opacity .6s .2s}
+.ball .h::before{box-sizing:border-box;content:"";position:absolute;left:0;width:100%;aspect-ratio:1;border-radius:50%;border:8px solid var(--ink)}
+.ball .t{top:0}.ball .t::before{top:0;background:var(--red)}
+.ball .b{bottom:0}.ball .b::before{bottom:0;background:#fff}
+.ball .band{position:absolute;left:0;top:calc(50% - 8px);width:100%;height:16px;background:var(--ink);z-index:2;transition:opacity .3s}
+.ball .btn{position:absolute;z-index:3;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:8px solid var(--ink);transition:opacity .3s}
+.ball.shake{animation:shake .6s 2}
+@keyframes shake{20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
+.ball.open .t{transform:translateY(-60%) rotate(-14deg);opacity:0}
+.ball.open .b{transform:translateY(60%) rotate(8deg);opacity:0}
+.ball.open .band,.ball.open .btn{opacity:0}
+
+/* prize card with foil */
+.prize{display:none;position:relative;text-align:center;padding:26px 20px;border-radius:24px;border:6px solid var(--gold);background:linear-gradient(135deg,#fff7c2,#ffe36b);box-shadow:0 0 0 3px var(--navy),0 14px 0 -2px rgba(0,0,0,.25);overflow:hidden;color:var(--navy)}
+.prize.on{display:block;animation:rise .8s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes rise{from{transform:translateY(40px) scale(.9);opacity:0}}
+.prize::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 45%,rgba(120,200,255,.35) 52%,rgba(255,120,200,.3) 58%,transparent 70%);background-size:250% 100%;animation:foil 3.2s ease-in-out infinite;pointer-events:none;mix-blend-mode:soft-light}
+@keyframes foil{from{background-position:130% 0}to{background-position:-130% 0}}
+.prize h2{font-size:2.3rem;line-height:1.05}
+.prize .amt{font-family:'Lilita One';font-size:4.2rem;line-height:1;color:var(--red);text-shadow:0 3px 0 rgba(0,0,0,.15);margin:10px 0 2px}
+.prize p{font-size:1.1rem;line-height:1.4;margin-top:8px}
+.receipt{margin-top:18px;border-radius:14px;border:4px solid var(--navy);background:#fff;overflow:hidden}
+.receipt img{display:block;width:100%;height:auto}
+.receipt:empty{display:none}
+.again{background:none;color:#cbd8ff;text-decoration:underline;font-weight:800;padding:10px;align-self:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash"><div id="rbsplash"></div><h2 id="sh"></h2><p id="sp"></p></div>
+<button class="mute" id="mute" aria-label="Ligar ou desligar a voz do professor">🔊</button>
+<button class="mute vox" id="vox">Voz: natural</button>
+<main>
+
+<section class="screen on" id="intro">
+  <div class="title">
+    <div id="rbintro"></div>
+    <h1>A Prova do Professor Carvalhobot</h1>
+    <p class="story" id="story">Oi, Sofia e Matias! Eu sou o Carvalhobot. Muito tempo atrás, o Professor Carvalho, o pesquisador de Pokémon, ficou sem tempo de aplicar as provas dos novos treinadores. Então ele juntou peças, uma faísca de energia do Pikachu e muita curiosidade, e criou um ajudante: eu! Minha missão é fazer a prova e abrir a Pokébola do prêmio pra quem mostrar que merece. Hoje a missão é de vocês!</p>
+    <p class="story" id="welcome" style="display:none">Oi de novo, treinadores! Eu sou o Carvalhobot. Quem vai encarar a prova hoje?</p>
+    <button class="listen" id="listen">🔊 Ouvir a minha história</button>
+  </div>
+  <div class="card duo">
+    <div class="pl p1"><b>Sofia</b><small>vai primeiro</small></div>
+    <div class="pl p2"><b>Matias</b><small>joga depois</small></div>
+    <p class="hint">Quatro perguntas para cada um. Os pontos vêm da resposta certa e da velocidade. Quem tiver mais pontos será o campeão. Errou? Tem mais uma chance.</p>
+    <button class="cta" id="start">Começar a prova</button>
+    <button class="friendsbtn" id="friends" style="display:none">Jogar com amigos</button>
+  </div>
+</section>
+
+<section class="screen" id="setup">
+  <div class="title"><h1>Quem vai jogar?</h1><p>Escreva o nome e a idade de cada treinador. Até 9 anos, as perguntas são mais fáceis. De 10 anos em diante, mais difíceis. O jogo é todo no mesmo celular: passem de mão em mão a cada vez.</p></div>
+  <div class="card">
+    <div id="rows"></div>
+    <button class="addbtn" id="addp">+ Adicionar jogador</button>
+    <button class="cta" id="gofriends">Começar a prova</button>
+  </div>
+  <button class="again" id="backsetup">Voltar</button>
+</section>
+
+<section class="screen" id="game">
+  <div class="top"><span class="who" id="who"></span><div class="scores" id="scores"></div></div>
+  <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="40" id="progbox"><i id="prog"></i><em id="progt">0 de 8 acertos</em></div>
+  <div class="timer" aria-hidden="true"><i id="bar"></i></div>
+  <div class="q" id="q" role="heading" aria-level="2"></div>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb"><div id="rbfb"></div><h2 id="fbt"></h2><p id="fbp"></p><div class="lbmsg" id="lbmsg"></div><div class="lb" id="lb"></div><button class="cta gold" id="next">Próxima</button></div>
+</section>
+
+<section class="screen" id="end">
+  <div class="title"><div id="rbend"></div><h1 id="endt">Prova concluída!</h1><p id="endp"></p></div>
+  <div class="rank" id="rank"></div>
+  <div class="ballwrap" id="ballwrap">
+    <div class="ball" id="ball" aria-hidden="true"><div class="h t"></div><div class="h b"></div><div class="band"></div><div class="btn"></div></div>
+  </div>
+  <button class="cta" id="openball">Abrir a Pokébola</button>
+  <div class="prize" id="prize">
+    <div id="rbprize"></div>
+    <h2 id="pz1">Parabéns, Sofia e Matias!</h2>
+    <div class="amt" id="pzamt">R$ 150</div>
+    <h2 id="pz2" style="font-size:1.6rem">para cada um</h2>
+    <p class="msg" id="pzmsg">Vocês ganharam! O prêmio já está na conta da mamãe. Agora é só ir com ela na loja de cartinhas de Pokémon e comprar as cartas de vocês. Que venham as melhores cartas e muita sorte!</p>
+    <p class="bday" id="pzbday">Feliz aniversário! 🎂</p>
+    <p class="msg friendsmsg" id="pzfriends">Agora aproveite o jogo e jogue com seus amiguinhos!</p>
+  </div>
+  <button class="cta gold" id="friends2" style="display:none">Jogar com amiguinhos</button>
+  <button class="cta" id="again" style="display:none">Jogar de novo</button>
+</section>
+
+</main>
+<script>
+
+function Q(q,o,a,h,e){return {q:q,o:o.split("|"),a:a,h:h,e:e};}
+var POOL_S = [
+Q("Qual tipo de Pokémon é super eficaz contra Água?","Fogo|Elétrico|Pedra|Normal",1,"Pense no raio do Pikachu.","Elétrico vence Água. Planta também!"),
+Q("No cantinho da carta, qual símbolo indica uma carta rara?","Círculo|Losango|Estrela|Quadrado",2,"Círculo é comum e losango é incomum.","A estrela marca as cartas raras."),
+Q("Qual destes é uma evolução do Eevee?","Pikachu|Snorlax|Gengar|Sylveon",3,"Ele aparece na caixa de 30 anos.","Sylveon vem do Eevee, junto com Vaporeon, Jolteon e outros."),
+Q("Mewtwo foi criado a partir do DNA de qual Pokémon?","Mew|Pikachu|Ditto|Charizard",0,"O nome já é uma pista.","Mewtwo nasceu do DNA do Mew."),
+Q("Qual é o número do Pikachu na Pokédex?","1|25|150|151",1,"É um número redondo, entre 20 e 30.","Pikachu é o número 25."),
+Q("Qual Pokémon evolui para Charizard?","Charmander|Charmeleon|Squirtle|Wartortle",1,"É a forma do meio da linha de fogo.","Charmander vira Charmeleon e depois Charizard."),
+Q("Como se chama o rival do Ash no começo do desenho?","Gary|Brock|James|Tracey",0,"Ele é neto do Professor Carvalho.","O rival é o Gary."),
+Q("Quem é o chefe da Equipe Rocket?","Giovanni|Archie|Cyrus|Lance",0,"Ele também lidera o ginásio de Viridian.","Giovanni comanda a Equipe Rocket."),
+Q("Qual tipo é super eficaz contra Planta?","Água|Fogo|Elétrico|Normal",1,"Planta queima fácil.","Fogo vence Planta."),
+Q("Qual tipo não sofre dano de ataques Elétricos?","Água|Voador|Terra|Normal",2,"Pense no que 'aterra' a eletricidade.","Pokémon do tipo Terra são imunes a Elétrico."),
+Q("Quantos tipos de Pokémon existem hoje?","15|17|18|20",2,"São mais de 17 e menos de 20.","Existem 18 tipos."),
+Q("Qual pedra faz o Pikachu evoluir para Raichu?","Pedra do Fogo|Pedra da Água|Pedra do Trovão|Pedra da Lua",2,"Combina com o tipo dele.","A Pedra do Trovão evolui o Pikachu."),
+Q("Qual lendário de Kanto é a ave de gelo?","Zapdos|Moltres|Articuno|Lugia",2,"O nome lembra o Ártico.","Articuno é a ave de gelo."),
+Q("Qual é o número 1 da Pokédex?","Bulbasaur|Charmander|Pikachu|Mew",0,"Ele é um inicial de Planta.","Bulbasaur é o número 1."),
+Q("Qual Pokémon é o número 151 da Pokédex?","Mewtwo|Mew|Celebi|Lugia",1,"É o último de Kanto, pequeno e rosa.","Mew é o número 151."),
+Q("Magikarp evolui para qual Pokémon?","Gyarados|Dragonite|Lapras|Seaking",0,"A evolução é bem feroz.","Magikarp vira Gyarados."),
+Q("Em qual região começa a primeira geração de Pokémon?","Johto|Kanto|Hoenn|Sinnoh",1,"É onde ficam Pallet e Viridian.","Tudo começou em Kanto."),
+Q("Quantos Pokémon existiam na primeira geração?","100|151|251|386",1,"É o número do Mew.","A primeira geração tem 151 Pokémon."),
+Q("Que tipo de Pokémon o líder Brock usa?","Pedra|Água|Fogo|Elétrico",0,"Ele é o primeiro líder de Kanto.","Brock usa Pokémon do tipo Pedra."),
+Q("Que tipo de Pokémon a líder Misty usa?","Fogo|Água|Planta|Gelo",1,"O ginásio dela tem uma piscina.","Misty usa Pokémon de Água."),
+Q("Qual evolução do Eevee surge com a Pedra da Água?","Vaporeon|Jolteon|Flareon|Espeon",0,"O nome lembra vapor.","Vaporeon evolui com a Pedra da Água."),
+Q("De que tipo é o Jolteon?","Fogo|Água|Elétrico|Psíquico",2,"Ele solta faíscas.","Jolteon é do tipo Elétrico."),
+Q("O que quer dizer 'shiny' nos jogos?","Pokémon muito forte|Pokémon de cor diferente e raro|Pokémon de outro tipo|Pokémon bebê",1,"Brilha de um jeito especial.","Shiny é um Pokémon com cores diferentes e bem raro."),
+Q("Nas cartas, o que significa HP?","Pontos de vida|Poder de ataque|Pontos de energia|Habilidade",0,"Mostra quanto dano ele aguenta.","HP são os pontos de vida."),
+Q("O que você anexa ao Pokémon pra ele poder atacar nas cartas?","Treinador|Energia|Item|Estádio",1,"O custo do ataque aparece em símbolos.","Os ataques precisam de cartas de Energia."),
+Q("Quantas cartas tem um baralho padrão do Pokémon TCG?","40|50|60|100",2,"É o número de minutos de uma hora.","O baralho tem 60 cartas."),
+Q("Quantos Pokémon cabem no Banco no jogo de cartas?","3|5|6|10",1,"É a quantidade de dedos de uma mão.","O Banco comporta 5 Pokémon."),
+Q("Em que ano saíram os primeiros jogos de Pokémon no Game Boy?","1986|1996|2006|2016",1,"Faz 30 anos em 2026.","Os primeiros jogos saíram em 1996."),
+Q("Quem criou o Pokémon?","Satoshi Tajiri|Shigeru Miyamoto|Hideo Kojima|Masahiro Sakurai",0,"Ele gostava de colecionar insetos quando criança.","Satoshi Tajiri criou o Pokémon."),
+Q("Qual empresa desenvolveu os primeiros jogos de Pokémon?","Capcom|Game Freak|Sega|Sony",1,"O nome tem a palavra 'Game'.","A Game Freak desenvolveu os jogos."),
+Q("Em qual console saíram Pokémon Red e Blue?","Game Boy|Nintendo 64|Super Nintendo|GameCube",0,"Era portátil.","Saíram no Game Boy."),
+Q("Qual Pokémon consegue se transformar em qualquer outro?","Mew|Ditto|Gengar|Abra",1,"Parece uma gelatina roxa.","Ditto se transforma em outros Pokémon."),
+Q("Qual é a evolução final do Squirtle?","Wartortle|Blastoise|Gyarados|Lapras",1,"Tem canhões no casco.","Squirtle vira Wartortle e depois Blastoise."),
+Q("Qual é a evolução final do Bulbasaur?","Ivysaur|Venusaur|Victreebel|Vileplume",1,"Tem uma flor enorme nas costas.","Bulbasaur vira Ivysaur e depois Venusaur."),
+Q("Qual Pokémon é a evolução final de Gastly?","Haunter|Gengar|Misdreavus|Mismagius",1,"Tem um sorrisão e é roxo.","Gastly vira Haunter e depois Gengar."),
+Q("Qual Pokémon aparece na capa do Pokémon Red original?","Charizard|Blastoise|Pikachu|Mewtwo",0,"É laranja e voa soltando fogo.","Charizard está na capa do Red."),
+Q("Qual é a cidade natal do Ash?","Pallet|Viridian|Cerulean|Lavender",0,"O nome lembra uma paleta de pintura.","Ash mora em Pallet."),
+Q("Qual tipo é super eficaz contra Dragão?","Fogo|Gelo|Planta|Normal",1,"Dragões não gostam de frio.","Gelo vence Dragão."),
+Q("Qual lendário de Kanto é a ave elétrica?","Zapdos|Articuno|Moltres|Ho-Oh",0,"O nome começa com Z, como um raio.","Zapdos é a ave elétrica."),
+Q("Qual lendário de Kanto é a ave de fogo?","Moltres|Zapdos|Articuno|Lugia",0,"As penas parecem chamas.","Moltres é a ave de fogo."),
+Q("Qual tipo é super eficaz contra Pedra?","Água|Fogo|Normal|Voador",0,"Pedra e água: pense no mar batendo nas rochas.","Água vence Pedra."),
+Q("Psíquico é super eficaz contra qual tipo?","Lutador|Fogo|Água|Dragão",0,"É o tipo dos golpes físicos.","Psíquico vence Lutador e Veneno."),
+Q("Qual tipo não sofre dano de ataques Normais?","Fantasma|Fogo|Água|Voador",0,"Os golpes passam direto por ele.","Fantasma é imune a golpes Normais."),
+Q("Qual tipo é super eficaz contra Voador?","Elétrico|Terra|Fogo|Normal",0,"Pense num raio atingindo uma ave.","Elétrico vence Voador. Gelo e Pedra também."),
+Q("Qual região vem depois de Kanto na segunda geração?","Johto|Hoenn|Sinnoh|Unova",0,"O nome começa com J.","A segunda geração é em Johto."),
+Q("Qual é o inicial de Planta de Johto?","Chikorita|Treecko|Turtwig|Snivy",0,"Tem uma folha enorme na cabeça.","Chikorita é o inicial de Planta de Johto."),
+Q("Qual é o inicial de Fogo de Hoenn?","Torchic|Cyndaquil|Chimchar|Tepig",0,"É um pintinho.","Torchic é o pintinho de fogo de Hoenn."),
+Q("Qual Pokémon aparece na capa do Pokémon Ruby?","Groudon|Kyogre|Rayquaza|Lugia",0,"É vermelho e vive na terra.","Groudon está na capa do Ruby."),
+Q("Qual Pokémon está na capa do Pokémon Silver?","Lugia|Ho-Oh|Mew|Celebi",0,"É branco e prateado.","Lugia está na capa do Silver."),
+Q("Quantas insígnias um treinador precisa pra entrar na Liga em Kanto?","4|6|8|10",2,"É o dobro de quatro.","São 8 insígnias."),
+Q("Qual destes é Água e Voador ao mesmo tempo?","Gyarados|Magikarp|Lapras|Vaporeon",0,"Ele é um dragão marinho.","Gyarados é Água e Voador."),
+Q("Qual destes é Fogo e Voador ao mesmo tempo?","Charizard|Charmander|Arcanine|Ninetales",0,"Ele tem asas.","Charizard é Fogo e Voador."),
+Q("Quantos Pokémon iniciais o jogador escolhe no começo de Kanto?","1|3|6|8",1,"Planta, Fogo e Água.","São 3 opções de inicial."),
+Q("Qual Pokémon é conhecido como o Pokémon Semente?","Bulbasaur|Oddish|Exeggcute|Tangela",0,"Ele carrega a semente nas costas.","Bulbasaur é o Pokémon Semente."),
+Q("Em Pokémon, o que é um golpe crítico?","Um golpe com dano extra|Um golpe que sempre erra|Um golpe que cura|Um golpe que muda o tipo",0,"Aparece de vez em quando e dói mais.","Golpe crítico causa mais dano."),
+Q("No jogo de cartas, o que você ganha ao nocautear um Pokémon do adversário?","Uma carta de Prêmio|Mais energia|O baralho todo|Nada",0,"Quem pega todas vence.","Você pega uma carta de Prêmio."),
+Q("Quais são os mascotes dos jogos 'Let's Go' do Switch?","Pikachu e Eevee|Charmander e Squirtle|Mew e Mewtwo|Snorlax e Jigglypuff",0,"Um é amarelo e outro marrom.","Os mascotes são Pikachu e Eevee."),
+Q("Qual jogo de celular usa a câmera pra capturar Pokémon na rua?","Pokémon GO|Pokémon Quest|Pokémon Café|Pokémon Snap",0,"O nome é um verbo de ir.","Pokémon GO usa realidade aumentada."),
+Q("O que se faz no jogo Pokémon Snap?","Tira fotos dos Pokémon|Luta contra o Rocket|Corre de bicicleta|Cozinha",0,"Snap lembra o som de uma câmera.","Em Pokémon Snap você fotografa os Pokémon."),
+Q("Qual Pokémon evolui para Pidgeotto e depois para Pidgeot?","Pidgey|Rattata|Zubat|Spearow",0,"Começa com Pidg...","Pidgey vira Pidgeotto e depois Pidgeot.")
+];
+var POOL_M = [
+Q("O que usamos para capturar Pokémon?","Mochila|Pokébola|Chapéu|Bicicleta",1,"É vermelha e branca.","A Pokébola é o jeito de capturar."),
+Q("Qual destes Pokémon iniciais é do tipo Fogo?","Bulbasaur|Squirtle|Charmander|Pikachu",2,"Ele tem fogo na ponta do rabo.","Charmander tem uma chama no rabo."),
+Q("Qual Pokémon dorme muito e bloqueia o caminho?","Snorlax|Pidgey|Magikarp|Psyduck",0,"É grandão e adora comer.","Snorlax é o dorminhoco gigante."),
+Q("Quantos anos o Pokémon está comemorando?","10|20|30|50",2,"É o número que aparece na caixa das cartas.","São 30 anos de Pokémon!"),
+Q("De que cor é o Pikachu?","Azul|Verde|Amarelo|Roxo",2,"Cor do sol.","Pikachu é amarelo."),
+Q("Qual é o mascote do Pokémon?","Pikachu|Snorlax|Meowth|Magikarp",0,"Ele solta raios.","Pikachu é o mascote."),
+Q("Qual Pokémon tem uma plantinha nas costas?","Charmander|Squirtle|Bulbasaur|Pidgey",2,"Ele é verde e azulado.","Bulbasaur carrega uma planta nas costas."),
+Q("Qual Pokémon é uma tartaruguinha azul?","Squirtle|Pikachu|Snorlax|Meowth",0,"Ele solta jatos de água.","Squirtle é a tartaruga de Água."),
+Q("Qual Pokémon laranja voa e solta fogo pela boca?","Blastoise|Charizard|Venusaur|Pikachu",1,"Parece um dragão.","Charizard voa e solta fogo."),
+Q("Qual Pokémon rosa canta e faz todo mundo dormir?","Jigglypuff|Pikachu|Snorlax|Meowth",0,"Ele tem um cachinho na testa.","Jigglypuff canta e todo mundo cochila."),
+Q("Qual Pokémon fala igual gente e anda com a Equipe Rocket?","Meowth|Pikachu|Eevee|Psyduck",0,"É um gatinho.","Meowth é o gato falante da Equipe Rocket."),
+Q("Qual Pokémon amarelo parece um patinho com dor de cabeça?","Psyduck|Pikachu|Snorlax|Charmander",0,"O nome tem 'duck', que é pato.","Psyduck é o patinho que vive com dor de cabeça."),
+Q("Qual Pokémon é um peixinho vermelho que só pula?","Gyarados|Magikarp|Squirtle|Eevee",1,"Ele vira um dragão marinho depois.","Magikarp é o peixinho que pula."),
+Q("Qual Pokémon pode evoluir para várias formas diferentes?","Eevee|Pikachu|Snorlax|Psyduck",0,"É marrom e fofinho.","Eevee evolui de muitos jeitos."),
+Q("O que o Pikachu solta?","Fogo|Água|Choque elétrico|Gelo",2,"Ele é do tipo Elétrico.","Pikachu solta choques e raios."),
+Q("Como se chama o treinador que viaja com o Pikachu no desenho?","Ash|Gary|Brock|James",0,"O nome dele lembra uma árvore.","Ash é o treinador do Pikachu."),
+Q("Qual Pokémon roxo é fantasma e vive sorrindo?","Gengar|Pikachu|Snorlax|Squirtle",0,"Ele assusta, mas é brincalhão.","Gengar é o fantasma sorridente."),
+Q("Pra que serve uma Poção?","Pra curar o Pokémon|Pra voar|Pra capturar|Pra dormir",0,"Ela ajuda o Pokémon que se machucou.","A Poção cura o Pokémon."),
+Q("Quais são as cores da Pokébola?","Vermelha e branca|Azul e verde|Preta e amarela|Rosa e roxa",0,"As mesmas cores do Pikachu... não, olhe a bola.","A Pokébola é vermelha e branca."),
+Q("O que o Charizard solta pela boca?","Fogo|Água|Gelo|Folhas",0,"Esquenta tudo.","Charizard solta fogo."),
+Q("Quantos Pokémon um treinador leva na equipe?","2|4|6|10",2,"É o número de lados de um dado.","A equipe tem até 6 Pokémon."),
+Q("Qual Pokémon rosa tem um ovinho na barriga e cura os outros?","Chansey|Pikachu|Snorlax|Meowth",0,"Ele trabalha no Centro Pokémon.","Chansey carrega um ovinho e cura os outros."),
+Q("Qual Pokémon é um passarinho marrom bem comum?","Pidgey|Charizard|Gengar|Snorlax",0,"Ele sabe voar.","Pidgey é o passarinho comum."),
+Q("Qual Pokémon pequeno, rosa e lendário flutua?","Mew|Mewtwo|Snorlax|Squirtle",0,"Parece um gatinho rosa.","Mew é rosa, pequeno e lendário."),
+Q("Quem é a amiga do Ash que usa Pokémon de Água?","Misty|Jessie|Mel|Lara",0,"Ela tem cabelo laranja.","Misty é a líder dos Pokémon de Água."),
+Q("Quem é o amigo do Ash que cozinha e usa Pokémon de Pedra?","Brock|Gary|James|Tracey",0,"Ele vive de olhos fechados.","Brock cozinha e usa Pokémon de Pedra."),
+Q("Como se chama a equipe de Jessie e James?","Equipe Rocket|Equipe Azul|Equipe Verde|Equipe Pizza",0,"O nome lembra um foguete.","Jessie e James são da Equipe Rocket."),
+Q("De que tipo é o Pikachu?","Fogo|Água|Elétrico|Planta",2,"Ele solta raios.","Pikachu é do tipo Elétrico."),
+Q("De que cor é o Charmander?","Laranja|Azul|Verde|Rosa",0,"A cor do fogo.","Charmander é laranja."),
+Q("Como se chama quando um Pokémon muda de forma e fica mais forte?","Evolução|Dormir|Voar|Cantar",0,"Pikachu vira Raichu.","Isso se chama evolução."),
+Q("Qual Pokémon azul tem canhões nas costas?","Blastoise|Pikachu|Charmander|Snorlax",0,"Ele é a evolução final da tartaruga.","Blastoise tem canhões de água."),
+Q("Qual Pokémon tem uma flor enorme nas costas?","Venusaur|Charizard|Pikachu|Meowth",0,"Ele evolui do Bulbasaur.","Venusaur tem uma flor gigante."),
+Q("Qual Pokémon nasce de uma lagartinha verde e vira borboleta?","Butterfree|Pikachu|Pidgey|Gengar",0,"O nome tem 'butter'... e 'fly'.","Butterfree é a borboleta Pokémon."),
+Q("Qual Pokémon é a evolução do Pikachu?","Raichu|Pichu|Eevee|Meowth",0,"Ele é laranja.","Pikachu evolui para Raichu."),
+Q("Qual a cor das bochechas do Pikachu?","Vermelha|Azul|Verde|Preta",0,"A cor do tomate.","As bochechas do Pikachu são vermelhas."),
+Q("Qual Pokémon é a ave elétrica amarela lendária?","Zapdos|Articuno|Magikarp|Snorlax",0,"O nome começa com Z.","Zapdos é a ave elétrica."),
+Q("O que o Professor Carvalho entrega aos novos treinadores?","Um Pokémon inicial|Uma bicicleta|Uma pizza|Um carro",0,"É o começo da aventura.","Ele entrega o primeiro Pokémon."),
+Q("Qual destes NÃO é um Pokémon?","Pikachu|Charmander|Mario|Eevee",2,"Ele é de outro jogo, de bigode.","Mario é de outro jogo da Nintendo."),
+Q("Qual Pokémon é um ratinho roxo bem comum?","Rattata|Pikachu|Charmander|Squirtle",0,"O nome lembra 'rato'.","Rattata é o ratinho roxo."),
+Q("Qual Pokémon lembra uma gelatina roxa que vira qualquer outro?","Ditto|Pikachu|Snorlax|Mew",0,"Ele se transforma.","Ditto imita outros Pokémon."),
+Q("Qual Pokémon é uma cobra gigante feita de pedras?","Onix|Pikachu|Snorlax|Eevee",0,"O nome começa com O.","Onix é a cobra de pedra."),
+Q("Qual Pokémon parece uma pedra com dois braços?","Geodude|Pikachu|Charmander|Squirtle",0,"Ele vive em cavernas.","Geodude parece uma pedra com braços."),
+Q("Qual Pokémon azul é um morcego?","Zubat|Pidgey|Meowth|Psyduck",0,"Ele voa de noite.","Zubat é o morcego Pokémon."),
+Q("Qual Pokémon é uma raposinha de fogo com seis caudas?","Vulpix|Eevee|Rattata|Pikachu",0,"O pelo é laranja.","Vulpix tem seis caudas."),
+Q("Qual Pokémon azul carrega gente nas costas pela água?","Lapras|Pikachu|Snorlax|Zubat",0,"Parece um dinossauro marinho.","Lapras leva gente pelo mar."),
+Q("Qual Pokémon é um dragão laranja bonzinho?","Dragonite|Gengar|Meowth|Pidgey",0,"Ele voa e entrega cartas.","Dragonite é o dragão laranja."),
+Q("Qual Pokémon nasce de um ovo com manchas coloridas?","Togepi|Pikachu|Squirtle|Magikarp",0,"É branquinho e pequeno.","Togepi nasce de um ovinho colorido."),
+Q("Qual Pokémon bebê vira Pikachu?","Pichu|Raichu|Eevee|Meowth",0,"O nome é parecido com o do Pikachu.","Pichu evolui para Pikachu."),
+Q("Qual Pokémon rosa e fofo com fitas é do tipo Fada?","Sylveon|Snorlax|Gengar|Onix",0,"Ele evolui do Eevee.","Sylveon é a Eevee-fada com fitas."),
+Q("Qual Pokémon é um sapo ninja azul?","Greninja|Pikachu|Psyduck|Snorlax",0,"O nome termina com ninja.","Greninja é o sapo ninja."),
+Q("Qual Pokémon é um cachorro azul lutador?","Lucario|Pikachu|Eevee|Meowth",0,"Ele usa aura.","Lucario é o lutador de aura."),
+Q("Qual Pokémon usa um osso como arma?","Cubone|Pikachu|Snorlax|Magikarp",0,"Ele usa um crânio na cabeça.","Cubone carrega um osso."),
+Q("Qual Pokémon rosa é muito lento e sonolento?","Slowpoke|Pikachu|Meowth|Pidgey",0,"O nome tem 'slow', que é lento.","Slowpoke é bem lentinho."),
+Q("Qual Pokémon parece uma Pokébola, mas é perigoso?","Voltorb|Pikachu|Charmander|Eevee",0,"Ele pode explodir.","Voltorb parece uma Pokébola."),
+Q("Qual Pokémon é um cavalinho de fogo?","Ponyta|Pikachu|Squirtle|Psyduck",0,"O nome lembra pônei.","Ponyta é o pônei de fogo."),
+Q("Qual Pokémon é um cachorrinho de fogo?","Growlithe|Pikachu|Squirtle|Magikarp",0,"O nome lembra 'growl', que é rosnar.","Growlithe é o cachorrinho de fogo."),
+Q("O Meowth se parece com qual animal?","Gato|Cachorro|Peixe|Cavalo",0,"Ele faz 'miau'.","Meowth parece um gato."),
+Q("O que sai da Pokébola quando ela abre?","Um Pokémon|Um sapato|Uma fruta|Um livro",0,"É o que o treinador captura.","Dentro da Pokébola fica um Pokémon."),
+Q("Quem cuida dos Pokémon no Centro Pokémon?","Enfermeira Joy|Misty|Brock|Jessie",0,"Ela usa uniforme e touca rosa.","A Enfermeira Joy cura os Pokémon."),
+Q("O que o Ash sempre usa na cabeça?","Boné|Chapéu de palha|Capacete|Óculos",0,"É vermelho e branco.","Ash usa um boné.")
+];
+
+var DKEY="pokequiz_decks_v1";
+function shufArr(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function loadDecks(){ try{ var d=JSON.parse(localStorage.getItem(DKEY)); if(d&&d.length===2) return d; }catch(e){} return null; }
+function saveDecks(d){ try{ localStorage.setItem(DKEY,JSON.stringify(d)); }catch(e){} }
+var DECKS=loadDecks()||[[],[]];
+function draw(k,n){
+  var pool=k?POOL_M:POOL_S, out=[];
+  for(var i=0;i<n;i++){
+    if(!DECKS[k].length) DECKS[k]=shufArr(pool.map(function(_,x){return x}));
+    out.push(pool[DECKS[k].shift()]);
+  }
+  return out;
+}
+function mix(q){
+  var idx=shufArr([0,1,2,3]), right=q.o[q.a];
+  var o=idx.map(function(i){return q.o[i]});
+  return {q:q.q,o:o,a:o.indexOf(right),h:q.h,e:q.e};
+}
+var GLY = ["▲","◆","●","■"];
+var TIME = 20;
+
+var $ = function(id){return document.getElementById(id)};
+var ROBOT='<svg class="rb %C" viewBox="0 0 120 140" role="img" aria-label="Professor Carvalhobot, um robô"><line x1="60" y1="8" x2="60" y2="24" stroke="#14275e" stroke-width="5"/><circle class="bulb" cx="60" cy="8" r="7" fill="#ffcb05" stroke="#14275e" stroke-width="3"/><rect x="14" y="52" width="9" height="28" rx="4" fill="#9fb4e6" stroke="#14275e" stroke-width="3"/><rect x="97" y="52" width="9" height="28" rx="4" fill="#9fb4e6" stroke="#14275e" stroke-width="3"/><rect x="22" y="24" width="76" height="70" rx="20" fill="#dbe6ff" stroke="#14275e" stroke-width="4"/><rect x="31" y="40" width="58" height="26" rx="13" fill="#14275e"/><circle cx="48" cy="53" r="7" fill="#5ee1ff"/><circle cx="72" cy="53" r="7" fill="#5ee1ff"/><circle cx="50" cy="51" r="2.2" fill="#fff"/><circle cx="74" cy="51" r="2.2" fill="#fff"/><rect class="mouth" x="46" y="76" width="28" height="9" rx="4.5" fill="#14275e"/><path d="M26 100 h68 l10 36 h-88z" fill="#fff" stroke="#14275e" stroke-width="4" stroke-linejoin="round"/><path d="M50 100 l10 16 l10 -16" fill="#dbe6ff" stroke="#14275e" stroke-width="3" stroke-linejoin="round"/><path d="M50 108 l10 5 l-10 5z M70 108 l-10 5 l10 5z" fill="#e5383b" stroke="#14275e" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="113" r="3.5" fill="#e5383b" stroke="#14275e" stroke-width="2"/></svg>';
+["rbsplash:big","rbintro:","rbfb:sm","rbend:","rbprize:sm"].forEach(function(x){var a=x.split(":"); var el=$(a[0]); if(el) el.innerHTML=ROBOT.replace("%C",a[1]);});
+
+var natural=true, muted=false, ptVoice=null, SS=window.speechSynthesis;
+function pickVoice(){ if(!SS) return; var v=SS.getVoices().filter(function(x){return /^pt/i.test(x.lang)});
+  var sc=function(x){ var n=x.name+" "; var r=0; if(/^pt[-_]BR/i.test(x.lang)) r+=10; if(/natural|neural|online/i.test(n)) r+=8; if(/premium|enhanced|siri/i.test(n)) r+=6; if(/google|luciana|felipe|francisca|antonio|thalita|microsoft/i.test(n)) r+=3; return r; };
+  v.sort(function(a,b){return sc(b)-sc(a)}); ptVoice=v[0]||null; }
+if(SS){ pickVoice(); SS.onvoiceschanged=pickVoice; }
+function talking(on){ if(AC&&duck) duck.gain.setTargetAtTime(on?0.18:0.6,AC.currentTime,0.12); var r=document.querySelectorAll(".rb"); for(var i=0;i<r.length;i++){ r[i].classList.toggle("talk",on); } }
+function shush(){ if(SS) SS.cancel(); talking(false); }
+function speak(text,cb){
+  var done=false, fin=function(){ if(done) return; done=true; talking(false); if(cb) cb(); };
+  if(muted||!SS){ setTimeout(fin,1900); return fin; }
+  try{
+    SS.cancel();
+    var u=new SpeechSynthesisUtterance(text); u.lang="pt-BR"; if(ptVoice) u.voice=ptVoice;
+    u.pitch=natural?1.05:0.6; u.rate=natural?1:0.95;
+    u.onstart=function(){talking(true)}; u.onend=function(){setTimeout(fin,500)}; u.onerror=function(){setTimeout(fin,800)};
+    SS.speak(u); setTimeout(fin,9000);
+  }catch(e){ setTimeout(fin,1900); }
+  return fin;
+}
+$("listen").onclick=function(){ audioInit(); musicStart(); speak($("story").textContent); };
+
+/* musiquinha 8 bits original + efeitos */
+var AC=null, master=null, duck=null, musicOn=false, mStep=0, mNext=0, mTimer=null;
+var LEAD=[72,0,76,0,79,76,0,72, 74,0,77,0,81,77,0,74, 76,0,79,0,83,79,76,0, 77,76,74,72,74,0,67,0];
+var BASS=[48,50,52,53];
+function hz(m){return 440*Math.pow(2,(m-69)/12)}
+function audioInit(){
+  if(AC) { if(AC.state==="suspended") AC.resume(); return; }
+  try{ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=muted?0:1; master.connect(AC.destination);
+       duck=AC.createGain(); duck.gain.value=0.6; duck.connect(master); }catch(e){ AC=null; }
+}
+function tone(f,t,d,type,v,dest){
+  var o=AC.createOscillator(), g=AC.createGain(); o.type=type; o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(v,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t+d+0.03);
+}
+function tick(){
+  if(!AC||!musicOn||!mTimer) return;
+  while(mNext<AC.currentTime+0.4){
+    var i=mStep%32, L=LEAD[i];
+    if(L) tone(hz(L),mNext,0.2,"square",0.05,duck);
+    if(i%2===0) tone(hz(BASS[Math.floor(i/8)]+(i%8===4?7:0)),mNext,0.26,"triangle",0.12,duck);
+    mNext+=0.2; mStep++;
+  }
+}
+function useChip(){ if(mTimer) return; mNext=AC.currentTime+0.1; mTimer=setInterval(tick,120); }
+function musicStart(){
+  audioInit(); if(!AC||musicOn) return; musicOn=true;
+  try{
+    var el=new Audio("fundo.mp3"); el.loop=true; el.preload="auto"; el.onerror=useChip;
+    AC.createMediaElementSource(el).connect(duck);
+    var pr=el.play(); if(pr&&pr.catch) pr.catch(useChip);
+  }catch(e){ useChip(); }
+}
+function sfx(kind){
+  if(!AC||muted) return; var t=AC.currentTime+0.02;
+  if(kind==="ok"){ [659,784,1047].forEach(function(f,i){tone(f,t+i*0.09,0.18,"square",0.12,master)}); }
+  else if(kind==="no"){ tone(196,t,0.22,"sawtooth",0.1,master); tone(147,t+0.2,0.35,"sawtooth",0.1,master); }
+  else if(kind==="win"){ [523,659,784,1047,784,1047,1319].forEach(function(f,i){tone(f,t+i*0.13,0.3,"square",0.12,master)}); }
+}
+$("vox").onclick=function(){ natural=!natural; this.textContent=natural?"Voz: natural":"Voz: robô"; speak(natural?"Olá! Esta é a minha voz natural.":"Bip bop! Esta é a minha voz de robô."); };
+$("mute").onclick=function(){ muted=!muted; this.textContent=muted?"🔇":"🔊"; if(muted) shush(); audioInit(); if(master) master.gain.value=muted?0:1; };
+var mode="duo", lastMode="", TOTAL=8, ages=[], hits=0, names, score, qi, order, tries, t0, timerId, locked;
+
+function show(id){
+  ["intro","setup","game","end"].forEach(function(s){$(s).classList.toggle("on", s===id)});
+  window.scrollTo(0,0);
+}
+function kindOf(age){ return age>=10?0:1; }
+function buildOrder(){
+  order=[];
+  for(var r=0;r<4;r++){ for(var i=0;i<names.length;i++){ order.push({p:i,d:mix(draw(kindOf(ages[i]),1)[0])}); } }
+  saveDecks(DECKS);
+}
+function startGame(list,m){
+  audioInit(); musicStart();
+  lastList=list; mode=m; names=list.map(function(x){return x.n}); ages=list.map(function(x){return x.a});
+  score=names.map(function(){return 0}); hits=0; qi=0; buildOrder(); TOTAL=order.length;
+  if(m!==lastMode){ rulesSeen=false; lastMode=m; }
+  show("game"); ask();
+}
+function start(){ startGame([{n:"Sofia",a:12},{n:"Matias",a:9}],"duo"); }
+function addRow(n,a){
+  var rows=$("rows"); if(rows.children.length>=6) return;
+  var d=document.createElement("div"); d.className="prow";
+  d.innerHTML='<input class="pn" maxlength="14" autocomplete="off" placeholder="Nome" aria-label="Nome do jogador"><input class="pa" type="number" inputmode="numeric" min="4" max="16" placeholder="Idade" aria-label="Idade"><button type="button" aria-label="Remover jogador">✕</button>';
+  d.children[0].value=n||""; d.children[1].value=a||"";
+  d.children[2].onclick=function(){ if($("rows").children.length>2) d.remove(); };
+  rows.appendChild(d);
+}
+function openSetup(){ if(!$("rows").children.length){ addRow("Sofia",12); addRow("Matias",9); } show("setup"); }
+function goFriends(){
+  var list=[].map.call($("rows").children,function(r,i){
+    var n=r.children[0].value.trim()||("Jogador "+(i+1)); var a=parseInt(r.children[1].value,10); if(!(a>0)) a=10;
+    return {n:n,a:a};
+  });
+  startGame(list,"friends");
+}
+function drawScores(){
+  $("scores").innerHTML = names.map(function(n,i){return "<span>"+esc(n)+" "+score[i]+"</span>"}).join("");
+}
+function esc(s){return s.replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function ask(){
+  var cur=order[qi]; tries=0; locked=false; prevScore=score.slice();
+  var w=$("who"); var pre=mode==="duo"?(cur.p?"Vez do ":"Vez da "):"Vez de "; w.textContent=pre+names[cur.p]+" ("+(qi+1)+"/"+TOTAL+")"; w.className="who pc"+(cur.p%6);
+  $("q").textContent=cur.d.q;
+  $("opts").innerHTML=cur.d.o.map(function(t,i){return '<button class="opt" data-i="'+i+'"><span class="g" aria-hidden="true">'+GLY[i]+'</span><span>'+esc(t)+'</span></button>'}).join("");
+  $("fb").className="fb"; drawScores(); drawProg(); if(qi===0&&!rulesSeen){ rulesSeen=true; rulesSplash(function(){ turnSplash(cur,function(){runTimer();}); }); } else turnSplash(cur,function(){runTimer();});
+}
+function drawProg(){
+  $("prog").style.width=(hits/TOTAL*100)+"%";
+  $("progt").textContent=hits+" de "+TOTAL+" acertos";
+  $("progbox").setAttribute("aria-valuenow",hits);
+}
+var splashT;
+var rulesSeen=false;
+function rulesSplash(done){
+  clearInterval(timerId); $("bar").style.transform="scaleX(1)";
+  var h=$("sh"), p=$("sp"), sp=$("splash");
+  h.className=""; h.textContent="Como funciona";
+  p.textContent="São quatro perguntas para cada um. Os pontos vêm da resposta certa e da velocidade na escolha. Quem tiver mais pontos será o campeão! "+(mode==="duo"?"Mamãe, ajude o Matias na leitura da pergunta.":"Se precisar, peça ajuda a um adulto para ler a pergunta.");
+  sp.classList.add("on");
+  var skipped=false, go=function(){ clearTimeout(splashT); sp.classList.remove("on"); sp.onclick=null; done(); };
+  speak(h.textContent+". "+p.textContent,function(){ if(!skipped) go(); });
+  sp.onclick=function(){ skipped=true; shush(); go(); };
+}
+function turnSplash(cur,done){
+  clearInterval(timerId); $("bar").style.transform="scaleX(1)";
+  var h=$("sh"), p=$("sp"), sp=$("splash"), n=names[cur.p];
+  var tot=score.reduce(function(a,b){return a+b},0);
+  h.className=(cur.p%2)?"p2":"";
+  if(qi===0){ h.textContent="Sua vez, "+n+"!"; p.textContent=(mode==="duo"?"Matias joga logo depois. ":"")+"Boa sorte, treinadores!"; }
+  else {
+    h.textContent=mode==="duo"?(cur.p?"Agora é a vez do "+n+"!":"Sua vez, "+n+"!"):"Agora é a vez de "+n+"!";
+    p.textContent="Vocês estão indo bem! Já são "+tot+" pontos e "+hits+" "+(hits===1?"acerto":"acertos")+".";
+  }
+  sp.classList.add("on");
+  var skipped=false, end=speak(h.textContent+". "+p.textContent,function(){ if(!skipped) go(); });
+  var go=function(){ clearTimeout(splashT); sp.classList.remove("on"); sp.onclick=null; done(); };
+  sp.onclick=function(){ skipped=true; shush(); go(); };
+}
+function burst(ok){
+  var set=ok?["⭐","✨","🌟"]:["💫","☁️"], n=ok?18:7;
+  for(var i=0;i<n;i++){
+    var s=document.createElement("span"); s.className="star"; s.textContent=set[i%set.length];
+    var a=Math.random()*Math.PI*2, d=90+Math.random()*(ok?170:70);
+    s.style.setProperty("--dx",Math.cos(a)*d+"px"); s.style.setProperty("--dy",(Math.sin(a)*d+(ok?0:60))+"px"); s.style.setProperty("--r",(Math.random()*360-180)+"deg");
+    document.body.appendChild(s); (function(e){setTimeout(function(){e.remove()},1000)})(s);
+  }
+}
+function runTimer(){
+  clearInterval(timerId);
+  var bar=$("bar"); t0=Date.now(); bar.style.transform="scaleX(1)";
+  timerId=setInterval(function(){
+    var left=Math.max(0,TIME-(Date.now()-t0)/1000);
+    bar.style.transform="scaleX("+(left/TIME)+")";
+    if(left<=0){clearInterval(timerId); answer(-1);}
+  },100);
+}
+function answer(i){
+  if(locked) return;
+  var cur=order[qi], d=cur.d, btns=$("opts").children;
+  clearInterval(timerId);
+  var left=Math.max(0,TIME-(Date.now()-t0)/1000);
+  if(i===d.a){
+    locked=true;
+    var pts=Math.round((500+left*25)*(tries?0.5:1));
+    score[cur.p]+=pts; hits++; drawScores(); drawProg(); burst(true); sfx("ok");
+    for(var k=0;k<btns.length;k++){btns[k].classList.toggle("dim",k!==d.a); if(k===d.a)btns[k].classList.add("right");}
+    feedback(true,"Acertou, "+names[cur.p]+"! +"+pts,d.e);
+  } else if(tries===0){
+    tries=1;
+    if(i>=0) btns[i].classList.add("dim"), btns[i].disabled=true;
+    burst(false); sfx("no"); feedback(false,i<0?"O tempo acabou, "+names[cur.p]+"!":"Quase, "+names[cur.p]+"!","Dica: "+d.h+" Tente de novo, vale metade dos pontos.", true);
+    t0=Date.now();
+  } else {
+    locked=true;
+    for(var k2=0;k2<btns.length;k2++){btns[k2].classList.toggle("dim",k2!==d.a); if(k2===d.a)btns[k2].classList.add("right");}
+    burst(false); sfx("no"); feedback(false,"Não foi dessa vez, "+names[cur.p],d.e);
+  }
+}
+var prevScore=[], LBH=48;
+function orderOf(sc){ return sc.map(function(_,i){return i}).sort(function(a,b){return sc[b]-sc[a]||a-b}); }
+function posLabel(sc,i){ var r=1; sc.forEach(function(v){ if(v>sc[i]) r++; }); return r; }
+function medal(r){ return r===1?"🏆":(r===2?"🥈":(r===3?"🥉":r+"º")); }
+function rankUpdate(){
+  var lb=$("lb"), n=names.length, before=orderOf(prevScore), after=orderOf(score);
+  lb.style.height=(n*LBH)+"px"; lb.innerHTML="";
+  var movedUp={}; 
+  after.forEach(function(i,k){ if(before.indexOf(i)>k) movedUp[i]=true; });
+  var rows={};
+  names.forEach(function(nm,i){
+    var d=document.createElement("div"); d.className="lbr"+(movedUp[i]?" up":"");
+    d.innerHTML='<span class="pos"></span><span class="nm">'+esc(nm)+'</span><span class="sc"></span><i class="mv">'+(movedUp[i]?"▲":"")+'</i>';
+    d.querySelector(".pos").textContent=medal(posLabel(prevScore,i));
+    d.querySelector(".sc").textContent=prevScore[i];
+    d.style.top=(before.indexOf(i)*LBH)+"px"; lb.appendChild(d); rows[i]=d;
+  });
+  setTimeout(function(){
+    names.forEach(function(nm,i){ var d=rows[i]; d.style.top=(after.indexOf(i)*LBH)+"px"; d.querySelector(".sc").textContent=score[i]; d.querySelector(".pos").textContent=medal(posLabel(score,i)); });
+  },350);
+  // mensagem de ultrapassagem
+  var msg="", best=99;
+  names.forEach(function(_,a){ names.forEach(function(_2,b){
+    if(a!==b && prevScore[a]<prevScore[b] && score[a]>score[b]){ var r=posLabel(score,a); if(r<best){ best=r; msg=names[a]+" ultrapassou "+names[b]+"!"; } }
+  }); });
+  if(!msg){ var ld=after[0], solo=score[after[0]]>(score[after[1]]||0); var wasSolo=prevScore[before[0]]>(prevScore[before[1]]||0);
+    if(solo && score[ld]>0 && (!wasSolo||before[0]!==ld)) msg=names[ld]+" está na frente!"; }
+  $("lbmsg").textContent=msg;
+  return msg;
+}
+function feedback(ok,t,p,retry){
+  $("fb").className="fb on "+(ok?"ok":"no");
+  $("fbt").textContent=t; $("fbp").textContent=p;
+  var rmsg=""; var lbe=$("lb"), lme=$("lbmsg");
+  if(retry){ lbe.style.display="none"; lme.textContent=""; } else { lbe.style.display="block"; rmsg=rankUpdate(); }
+  speak($("fbt").textContent+". "+p+(rmsg?" "+rmsg:""));
+  setTimeout(function(){ try{ $("next").scrollIntoView({behavior:"smooth",block:"end"}); }catch(e){} },450);
+  $("next").textContent = retry ? "Tentar de novo" : (qi===TOTAL-1?"Ver resultado":"Próxima");
+  $("next").dataset.retry = retry?"1":"";
+}
+function next(){
+  shush();
+  if($("next").dataset.retry){ $("fb").className="fb"; runTimer(); return; }
+  qi++; if(qi>=TOTAL) finish(); else ask();
+}
+var lastList=null;
+var UKEY="pokequiz_friends_v1", unlocked=false;
+try{ unlocked=localStorage.getItem(UKEY)==="1"; }catch(e){}
+if(location.hash==="#reiniciar"){ try{ localStorage.removeItem(UKEY); localStorage.removeItem(DKEY); }catch(e){} unlocked=false; DECKS=[[],[]]; }
+function syncFriends(){
+  $("friends").style.display=unlocked?"block":"none";
+  $("story").style.display=unlocked?"none":""; $("listen").style.display=unlocked?"none":"";
+  $("welcome").style.display=unlocked?"":"none";
+  $("start").textContent=unlocked?"Jogar com Sofia e Matias":"Começar a prova";
+}
+function unlock(){ unlocked=true; try{ localStorage.setItem(UKEY,"1"); }catch(e){} syncFriends(); }
+syncFriends();
+var PRIZE_SAY="";
+function setFun(title,msg){
+  $("pzfriends").style.display="none"; $("pzamt").style.display="none"; $("pz2").style.display="none"; $("pzbday").style.display="none";
+  $("pz1").textContent=title; $("pzmsg").textContent=msg; PRIZE_SAY=title+" "+msg;
+}
+function finish(){
+  show("end");
+  var mx=Math.max.apply(null,score), win=[]; score.forEach(function(v,i){ if(v===mx) win.push(i); });
+  var txt;
+  if(mode==="duo"){
+    txt=(win.length>1 ? "Empate! Sofia e Matias são Treinadores Mestres." : (win[0]===0?"Sofia é a campeã!":"Matias é o campeão!")+" Mas a Pokébola abre pros dois.");
+    if(!unlocked){
+      $("pz1").textContent="Parabéns, Sofia e Matias!"; $("pzamt").style.display=""; $("pz2").style.display=""; $("pzbday").style.display=""; $("pzfriends").style.display="";
+      $("pzmsg").textContent="Vocês ganharam! O prêmio já está na conta da mamãe. Agora é só ir com ela na loja de cartinhas de Pokémon e comprar as cartas de vocês. Que venham as melhores cartas e muita sorte!";
+      PRIZE_SAY="Parabéns, Sofia e Matias! Vocês ganharam! E como prêmio, cento e cinquenta reais para cada um. O prêmio já está na conta da mamãe. Agora é só vocês irem junto com ela na loja de cartinhas de Pokémon e comprar as cartas de vocês. Que vocês consigam as melhores cartas e tenham muita sorte. Parabéns e feliz aniversário! Agora aproveite o jogo e jogue com seus amiguinhos!";
+    } else {
+      setFun("Parabéns, Sofia e Matias!","Vocês mandaram muito bem na prova do Professor Carvalhobot. Joguem de novo ou chamem os amiguinhos!");
+    }
+  } else {
+    txt=(win.length>1 ? "Empate entre "+win.map(function(i){return names[i]}).join(" e ")+"!" : names[win[0]]+" venceu a prova!")+" Todos abrem a Pokébola.";
+    setFun("Parabéns, treinadores!","Vocês mandaram muito bem na prova do Professor Carvalhobot. Joguem de novo e descubram quem vira o campeão!");
+  }
+  $("endp").textContent=txt+" Vocês acertaram "+hits+" de "+TOTAL+".";
+  $("rank").innerHTML = orderOf(score).map(function(i){ var r=posLabel(score,i); return '<div class="'+(win.indexOf(i)>=0?'w':'')+'"><small>'+medal(r)+' '+esc(names[i])+'</small><b>'+score[i]+'</b></div>'; }).join("");
+  $("friends2").style.display="none"; $("again").style.display="none"; $("ball").className="ball"; $("ballwrap").style.display=""; $("prize").className="prize"; $("openball").style.display="block";
+  speak($("endt").textContent+" "+$("endp").textContent);
+}
+function openBall(){
+  var b=$("ball"); $("openball").style.display="none";
+  b.classList.add("shake"); speak("Vamos ver o que tem na Pokébola!");
+  setTimeout(function(){
+    b.classList.remove("shake"); b.classList.add("open"); sfx("win");
+    setTimeout(function(){ $("ballwrap").style.display="none"; $("prize").classList.add("on"); if(mode==="duo") unlock(); $("friends2").style.display=unlocked?"block":"none"; $("again").textContent=mode==="duo"?"Jogar de novo com Sofia e Matias":"Jogar de novo com os mesmos"; $("again").style.display="block"; speak(PRIZE_SAY); $("prize").scrollIntoView({behavior:"smooth",block:"center"}); },850);
+  },1300);
+}
+$("start").onclick=start;
+$("friends").onclick=openSetup; $("friends2").onclick=openSetup; $("addp").onclick=function(){addRow("","")}; $("gofriends").onclick=goFriends; $("backsetup").onclick=function(){show("intro")};
+$("opts").addEventListener("click",function(e){var b=e.target.closest(".opt"); if(b&&!b.disabled) answer(+b.dataset.i);});
+$("next").onclick=next;
+$("openball").onclick=openBall;
+$("again").onclick=function(){ shush(); if(mode==="duo") start(); else startGame(lastList,"friends"); };
+</script>
+</body>
+</html>
