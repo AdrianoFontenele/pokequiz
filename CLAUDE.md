@@ -8,6 +8,11 @@ App web público e instalável (PWA) de quiz de Pokémon, feito para o aniversá
 - PWA com service worker manual (`public/sw.js`), offline completo depois da primeira visita.
 - Sem autenticação, sem analytics, sem cookies de terceiros.
 
+## Produção
+- URL: https://pokequiz-poke-quiz1.vercel.app (Vercel, equipe `PokeQuiz`, projeto `pokequiz`, região gru1). SSO desativado de propósito: o app abre sem login.
+- Deploy: push na `main` publica em produção (repositório GitHub `AdrianoFontenele/pokequiz`).
+- QR Code: `public/qr-missao-treinador.png` (e `.svg`). Para refazer: `npm run qr -- <url>` e rasterizar o SVG.
+
 ## Onde está o contexto
 - Prompt e material originais: `PokeQuiz_arquivos/` (`PROMPT_Claude_Code.md`, `referencia/`, `icones/`, `perguntas.json`). Não editar; é a fonte da verdade.
 - Plano de produto: ainda não criado. Ao criar, colocar o link aqui e ler só a seção "Pendências e próximos passos" ao começar.
