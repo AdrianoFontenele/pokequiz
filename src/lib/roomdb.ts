@@ -29,9 +29,10 @@ type Raw = {
   round: number;
   total: number;
   el: number;
+  since: number | null;
   item: StoredItem | null;
   host_hash: string;
-  players: { id: string; nick: string; score: number; prev: number; hits: number }[];
+  players: { id: string; nick: string; avatar: string; score: number; prev: number; hits: number }[];
   answers: { player: string; choice: number; points: number; correct: boolean }[];
 };
 
@@ -87,22 +88,23 @@ async function fetchRaw(code: string): Promise<Raw | null> {
   const rows = (await sql().query(
     `select r.phase, r.round, r.total, r.host_hash,
             extract(epoch from (now() - r.phase_started_at)) * 1000 as el,
+            extract(epoch from (now() - r.started_at)) * 1000 as since,
             case when r.phase in ('question','reveal','ranking') then r.items -> r.round else null end as item,
-            (select coalesce(json_agg(json_build_object('id', p.id, 'nick', p.nick, 'score', p.score, 'prev', p.prev_score, 'hits', p.hits)
+            (select coalesce(json_agg(json_build_object('id', p.id, 'nick', p.nick, 'avatar', p.avatar, 'score', p.score, 'prev', p.prev_score, 'hits', p.hits)
                                       order by p.score desc, p.nick), '[]'::json)
                from room_players p where p.room = r.code) as players,
             (select coalesce(json_agg(json_build_object('player', a.player, 'choice', a.choice, 'points', a.points, 'correct', a.correct)), '[]'::json)
                from room_answers a where a.room = r.code and a.round = r.round) as answers
        from rooms r where r.code = $1`,
     [code],
-  )) as (Omit<Raw, "el"> & { el: string | number })[];
+  )) as (Omit<Raw, "el" | "since"> & { el: string | number; since: string | number | null })[];
   if (!rows.length) return null;
-  return { ...rows[0], el: Number(rows[0].el) };
+  return { ...rows[0], el: Number(rows[0].el), since: rows[0].since === null ? null : Number(rows[0].since) };
 }
 
 /** Avança a fase quando o tempo dela acabou. Cada passo é protegido por (fase, rodada): se dois
     aparelhos tentarem ao mesmo tempo, só um vence e o outro não altera nada. */
-async function step(code: string, raw: Raw): Promise<void> {
+async function step(code: string, raw: Raw, early = false): Promise<void> {
   const db = sql();
   const secs = (PHASE_MS[raw.phase] ?? 0) / 1000;
   if (raw.phase === "intro") {
@@ -114,7 +116,8 @@ async function step(code: string, raw: Raw): Promise<void> {
     // fecha a rodada e soma os pontos de uma vez (a CTE só roda se esta chamada ganhou a corrida)
     await db.query(
       `with moved as (
-         update rooms set phase = 'reveal', phase_started_at = phase_started_at + make_interval(secs => $3::float8)
+         update rooms set phase = 'reveal',
+               phase_started_at = case when $4::boolean then now() else phase_started_at + make_interval(secs => $3::float8) end
           where code = $1 and phase = 'question' and round = $2 returning code
        )
        update room_players p
@@ -122,7 +125,7 @@ async function step(code: string, raw: Raw): Promise<void> {
               score = p.score + coalesce((select a.points from room_answers a where a.room = p.room and a.player = p.id and a.round = $2::int), 0),
               hits = p.hits + coalesce((select a.correct::int from room_answers a where a.room = p.room and a.player = p.id and a.round = $2::int), 0)
          from moved m where p.room = m.code`,
-      [code, raw.round, secs],
+      [code, raw.round, secs, early],
     );
   } else if (raw.phase === "reveal") {
     await db.query(
@@ -151,8 +154,10 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
   if (!raw) return null;
   for (let i = 0; i < 8; i++) {
     const d = PHASE_MS[raw.phase];
-    if (d === undefined || raw.el < d) break;
-    await step(code, raw);
+    // todo mundo respondeu: encerra a rodada sem esperar os 20 segundos
+    const early = raw.phase === "question" && raw.players.length > 0 && raw.answers.length >= raw.players.length && raw.el >= 1500;
+    if (d === undefined || (raw.el < d && !early)) break;
+    await step(code, raw, early);
     const nx = await fetchRaw(code);
     if (!nx) return null;
     raw = nx;
@@ -160,7 +165,7 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
   if (Math.random() < 0.02) await sql().query("delete from rooms where expires_at < now()");
 
   const host = !!viewer.hostToken && hash(viewer.hostToken) === raw.host_hash;
-  const all: PubPlayer[] = raw.players.map((p) => ({ id: p.id, nick: p.nick, score: p.score, prev: p.prev, hits: p.hits }));
+  const all: PubPlayer[] = raw.players.map((p) => ({ id: p.id, nick: p.nick, avatar: p.avatar, score: p.score, prev: p.prev, hits: p.hits }));
   const meRow = viewer.playerId ? all.find((p) => p.id === viewer.playerId) : undefined;
   const base: RoomState = {
     phase: raw.phase,
@@ -169,6 +174,7 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
     remainingMs: 0,
     playersCount: all.length,
     answered: raw.answers.length,
+    sinceStartMs: raw.since,
     question: null,
     reveal: null,
     players: [],
@@ -197,8 +203,8 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
     }
     base.reveal = { correct: raw.item.a, explanation: raw.item.e, counts, rightCount: right, avgLeft: right ? leftSum / right : null };
   }
-  if (host) {
-    if (raw.phase === "lobby" || showResult) base.players = all;
+  if (host || raw.phase === "lobby" || raw.phase === "final") {
+    base.players = all; // quem está na sala vê todo mundo no lobby e no ranking final
   } else if (showResult) {
     const top = all.slice(0, TOP_N);
     base.players = meRow && !top.some((p) => p.id === meRow.id) ? [...top, meRow] : top;
@@ -208,6 +214,7 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
     const scores = all.map((p) => p.score);
     base.me = {
       nick: meRow.nick,
+      avatar: meRow.avatar,
       score: meRow.score,
       prev: meRow.prev,
       hits: meRow.hits,
@@ -220,7 +227,7 @@ export async function getState(code: string, viewer: Viewer): Promise<RoomState 
   return base;
 }
 
-export async function joinRoom(code: string, nick: string): Promise<{ id: string } | "missing" | "closed" | "full" | "taken"> {
+export async function joinRoom(code: string, nick: string, avatar: string): Promise<{ id: string } | "missing" | "closed" | "full" | "taken"> {
   const db = sql();
   const r = (await db.query(
     "select phase, (select count(*) from room_players where room = $1)::int as n from rooms where code = $1",
@@ -231,8 +238,8 @@ export async function joinRoom(code: string, nick: string): Promise<{ id: string
   if (r[0].n >= MAX_PLAYERS) return "full";
   const id = randomBytes(12).toString("hex");
   const ins = (await db.query(
-    "insert into room_players (room, id, nick) values ($1, $2, $3) on conflict do nothing returning id",
-    [code, id, nick],
+    "insert into room_players (room, id, nick, avatar) values ($1, $2, $3, $4) on conflict do nothing returning id",
+    [code, id, nick, avatar],
   )) as unknown[];
   return ins.length ? { id } : "taken";
 }
@@ -273,7 +280,7 @@ export async function hostAction(code: string, token: string, action: HostAction
     await db.query("delete from room_players where room = $1 and id = $2", [code, playerId]);
   } else if (action === "start") {
     await db.query(
-      `update rooms set phase = 'intro', round = 0, phase_started_at = now()
+      `update rooms set phase = 'intro', round = 0, phase_started_at = now(), started_at = now()
         where code = $1 and phase = 'lobby' and exists (select 1 from room_players where room = $1)`,
       [code],
     );

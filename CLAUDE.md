@@ -31,7 +31,7 @@ App web público e instalável (PWA) de quiz de Pokémon, feito para o aniversá
 
 ## Privacidade (crianças)
 - Nunca salvar nomes nem idades dos amiguinhos no banco. Ficam só no aparelho.
-  - **Exceção, só no modo "Jogar todos juntos"** (decisão do Adriano em 11/12/2026): o apelido (sem idade) fica numa sala temporária no servidor (`rooms`, `room_players`, `room_answers`). A sala é apagada quando o anfitrião encerra, 30 min depois do fim do jogo ou 4 h depois de criada. Nunca guardar apelido fora dessas tabelas.
+  - **Exceção, só no modo "Jogar em vários celulares"** (decisão do Adriano em 11/12/2026): o apelido (sem idade) e o personagem ficam numa sala temporária no servidor (`rooms`, `room_players`, `room_answers`). Quem cria a sala joga e a inicia; os outros entram pelo código ou por `/sala/CODIGO`. Não há tela principal. A sala é apagada quando o criador encerra, 30 min depois do fim do jogo ou 4 h depois de criada. Nunca guardar apelido fora dessas tabelas.
 - O banco guarda apenas: perguntas e resultados agregados (modo, nº de jogadores, acertos, total). A tabela `families` ficou órfã em produção e só sai com o OK do Adriano.
 - IP só entra no rate limit como hash, nunca em claro e nunca em log.
 

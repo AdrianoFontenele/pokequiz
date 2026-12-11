@@ -52,6 +52,10 @@ create table if not exists room_players (
 
 create unique index if not exists room_players_nick on room_players (room, lower(nick));
 
+alter table rooms add column if not exists started_at timestamptz;
+
+alter table room_players add column if not exists avatar text not null default '';
+
 create table if not exists room_answers (
   room text not null,
   player text not null,

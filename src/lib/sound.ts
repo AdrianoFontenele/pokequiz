@@ -6,6 +6,9 @@ let duck: GainNode | null = null;
 let musicOn = false;
 let musicUrl = "/fundo.m4a";
 let musicNode: AudioBufferSourceNode | null = null;
+let musicBuf: AudioBuffer | null = null;
+let musicBufUrl = "";
+let musicOffset = 0;
 let chipTimer: ReturnType<typeof setInterval> | null = null;
 let mStep = 0;
 let mNext = 0;
@@ -214,6 +217,23 @@ export function setMusic(url: string) {
   }
 }
 
+/** Faz a música tocar a partir de `sec` segundos (todos os celulares da sala usam o mesmo relógio). */
+export function musicSeek(sec: number) {
+  musicOffset = Math.max(0, sec);
+  if (!AC || !duck || !musicOn || !musicBuf || musicBufUrl !== musicUrl) return;
+  if (musicNode) {
+    try {
+      musicNode.stop();
+    } catch {}
+  }
+  const src = AC.createBufferSource();
+  src.buffer = musicBuf;
+  src.loop = true;
+  src.connect(duck);
+  src.start(0, musicOffset % musicBuf.duration);
+  musicNode = src;
+}
+
 export async function musicStart() {
   audioInit();
   if (!AC || !duck || musicOn) return;
@@ -230,15 +250,20 @@ export async function musicStart() {
     chipTimer = null;
   }
   try {
-    const res = await fetch(mine);
-    if (!res.ok) throw new Error("sem áudio");
-    const buf = await AC.decodeAudioData(await res.arrayBuffer());
+    let buf = musicBufUrl === mine ? musicBuf : null;
+    if (!buf) {
+      const res = await fetch(mine);
+      if (!res.ok) throw new Error("sem áudio");
+      buf = await AC.decodeAudioData(await res.arrayBuffer());
+      musicBuf = buf;
+      musicBufUrl = mine;
+    }
     if (musicUrl !== mine) return;
     const src = AC.createBufferSource();
     src.buffer = buf;
     src.loop = true;
     src.connect(duck);
-    src.start();
+    src.start(0, musicOffset % buf.duration);
     musicNode = src;
   } catch {
     if (musicUrl === mine) startChip();
