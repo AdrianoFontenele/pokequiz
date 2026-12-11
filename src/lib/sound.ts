@@ -12,6 +12,7 @@ let natural = true;
 let muted = false;
 let ptVoice: SpeechSynthesisVoice | null = null;
 let gen = 0;
+let pending: (() => void) | null = null; // fala em andamento que ainda vai continuar o fluxo do jogo
 let talkingCb: (on: boolean) => void = () => {};
 
 const SS: SpeechSynthesis | null = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
@@ -49,6 +50,7 @@ function talking(on: boolean) {
 
 export function shush() {
   gen++;
+  pending = null;
   if (SS) SS.cancel();
   talking(false);
 }
@@ -76,12 +78,15 @@ export function speak(text: string, cb?: () => void) {
   const fin = () => {
     if (done) return;
     done = true;
+    if (pending === fin) pending = null;
     talking(false);
     // se outra fala (ou o botão de silenciar) tomou a vez, esta não continua o fluxo
     if (cb && mine === gen) cb();
   };
+  pending = cb ? fin : null;
   if (muted || !SS) {
-    setTimeout(fin, 1900);
+    // sem voz, dá tempo de ler: proporcional ao texto (mínimo 1,9 s)
+    setTimeout(fin, Math.max(1900, text.length * 70));
     return fin;
   }
   try {
@@ -122,13 +127,21 @@ export function speak(text: string, cb?: () => void) {
 
 export function toggleNatural(): boolean {
   natural = !natural;
+  // com uma fala do jogo em andamento, só troca a voz das próximas (não corta nem trava o fluxo)
+  if (pending) return natural;
   speak(natural ? "Olá! Esta é a minha voz natural." : "Bip bop! Esta é a minha voz de robô.");
   return natural;
 }
 
 export function toggleMute(): boolean {
   muted = !muted;
-  if (muted) shush();
+  if (muted) {
+    // silencia sem derrubar o fluxo: o jogo segue como se a fala tivesse acabado
+    if (SS) SS.cancel();
+    talking(false);
+    const f = pending;
+    if (f) setTimeout(f, 600);
+  }
   audioInit();
   if (master) master.gain.value = muted ? 0 : 1;
   return muted;

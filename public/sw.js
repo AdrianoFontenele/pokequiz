@@ -1,20 +1,26 @@
 /* Service worker do PokéQuiz: o app inteiro funciona offline depois da primeira visita. */
-const CACHE = "pokequiz-v1";
+const CACHE = "pokequiz-v2";
 const BASE = ["/", "/manifest.webmanifest", "/fundo.mp3", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/apple-touch-icon.png"];
 const ASSET_RE = /\/_next\/static\/[^"'\\\s)(<>]+/g;
+const NAV_TIMEOUT = 4000; // rede lenta: depois disso usa a cópia guardada
 
 async function precache() {
   const cache = await caches.open(CACHE);
-  await Promise.all(BASE.map((u) => cache.add(u).catch(() => {})));
+  // a home só entra no cache se vier boa (nunca uma página de erro)
+  try {
+    const r = await fetch("/", { cache: "reload" });
+    if (r.ok) await cache.put("/", r);
+  } catch {}
+  await Promise.all(BASE.filter((u) => u !== "/").map((u) => cache.add(u).catch(() => {})));
   const home = await cache.match("/");
   if (!home) return;
   const html = await home.clone().text();
   const found = new Set(html.match(ASSET_RE) || []);
   // CSS referencia as fontes: varre os .css em busca de outros arquivos
-  const css = [...found].filter((u) => u.endsWith(".css"));
-  for (const u of css) {
+  for (const u of [...found].filter((x) => x.endsWith(".css"))) {
     try {
       const r = await fetch(u);
+      if (!r.ok) continue;
       await cache.put(u, r.clone());
       const txt = await r.text();
       (txt.match(ASSET_RE) || []).forEach((x) => found.add(x));
@@ -22,6 +28,11 @@ async function precache() {
     } catch {}
   }
   await Promise.all([...found].map((u) => cache.add(u).catch(() => {})));
+  // limpa arquivos de builds antigos que a home nova não usa mais
+  for (const req of await cache.keys()) {
+    const p = new URL(req.url).pathname;
+    if (p.startsWith("/_next/static/") && !found.has(p)) await cache.delete(req);
+  }
 }
 
 self.addEventListener("install", (e) => {
@@ -46,13 +57,24 @@ self.addEventListener("fetch", (e) => {
 
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req)
-        .then((r) => {
-          const copy = r.clone();
-          caches.open(CACHE).then((c) => c.put("/", copy));
+      (async () => {
+        const cache = await caches.open(CACHE);
+        const fromCache = () => cache.match("/").then((r) => r || Response.error());
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), NAV_TIMEOUT);
+        try {
+          const r = await fetch(req, { signal: ctl.signal });
+          clearTimeout(timer);
+          // só guarda a home, e só se vier boa: 404 e erros nunca viram "a home"
+          if (r.ok && url.pathname === "/") cache.put("/", r.clone());
+          // sem rede útil para uma rota qualquer? o app é de uma página só, abre a home
+          if (!r.ok && r.status >= 500) return (await cache.match("/")) || r;
           return r;
-        })
-        .catch(() => caches.match("/").then((r) => r || Response.error())),
+        } catch {
+          clearTimeout(timer);
+          return fromCache();
+        }
+      })(),
     );
     return;
   }

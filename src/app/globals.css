@@ -18,7 +18,8 @@ body{
   display:flex;justify-content:center;
   padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
 }
-main{width:100%;max-width:520px;display:flex;flex-direction:column;min-height:calc(100vh - 32px);padding-bottom:76px}
+main{width:100%;max-width:520px;display:flex;flex-direction:column;min-height:calc(100vh - 32px);padding-bottom:96px}
+main:focus{outline:none}
 h1,h2,.big{font-family:var(--font-lilita),sans-serif;font-weight:400;letter-spacing:.01em}
 .screen{display:none;flex:1;flex-direction:column;gap:18px}
 .screen.on{display:flex}
@@ -74,7 +75,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-o
 .prize .bday{font-family:var(--font-lilita);font-size:1.9rem;color:var(--red);margin-top:14px}
 .vox{right:auto;left:12px;width:auto;border-radius:999px;padding:0 14px;font-size:.85rem;font-weight:800;font-family:inherit}
 .friendsbtn{margin-top:14px;width:100%;background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:16px;padding:13px;font-weight:800;font-size:1.05rem}
-.prow{display:grid;grid-template-columns:1fr 78px 40px;gap:8px;margin-bottom:10px}
+.prow{display:grid;grid-template-columns:1fr 92px 40px;gap:8px;margin-bottom:10px}
 .prow input{font:inherit;font-weight:800;font-size:1.05rem;padding:12px;border-radius:12px;border:3px solid var(--navy);background:#fff;color:var(--ink);width:100%;min-width:0}
 .prow button{background:#fff;border:3px solid var(--navy);border-radius:12px;font-weight:800;color:var(--red);font-size:1.1rem}
 .addbtn{width:100%;margin:2px 0 14px;background:transparent;border:3px dashed var(--navy);border-radius:14px;padding:12px;font-weight:800;color:var(--navy);font-size:1rem}
@@ -91,11 +92,11 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-o
 .lbr .mv{font-style:normal;color:#1f9d55;width:1.2em;text-align:center}
 #rbfb{display:none}
 /* quiz */
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff}
-.who{font-family:var(--font-lilita);font-size:1.3rem;padding:6px 16px;border-radius:999px;background:var(--p1);border:3px solid #fff}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;color:#fff;min-width:0}
+.who{font-family:var(--font-lilita);font-size:1.3rem;padding:6px 16px;border-radius:999px;background:var(--p1);border:3px solid #fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .who.p2{background:var(--p2)}
-.scores{display:flex;gap:8px;font-weight:800;font-size:.95rem}
-.scores span{background:rgba(255,255,255,.14);border-radius:10px;padding:5px 10px}
+.scores{display:flex;flex-wrap:wrap;gap:6px;font-weight:800;font-size:.9rem;min-width:0;max-width:100%}
+.scores span{background:rgba(255,255,255,.14);border-radius:10px;padding:4px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .timer{height:14px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
 .timer i{display:block;height:100%;width:100%;background:var(--gold);border-radius:999px;transform-origin:left}
 .q{background:#fff;border-radius:20px;padding:22px 18px;text-align:center;font-family:var(--font-lilita);font-size:clamp(1.35rem,5.6vw,1.8rem);line-height:1.2;color:var(--navy);border:4px solid var(--navy);min-height:120px;display:flex;align-items:center;justify-content:center}
@@ -155,7 +156,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-o
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* extras do app instalável */
-.gear{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:40;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.1rem;border:2px solid rgba(255,255,255,.7)}
+.gear{position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:40;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.26);color:#fff;font-size:1.1rem;border:2px solid #fff}
 .sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,20,60,.9)}
 .sheet .card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
 .sheet h2{font-size:1.8rem;color:var(--navy)}
@@ -168,3 +169,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-o
 .sheet .close{background:none;color:var(--navy);text-decoration:underline;font-weight:800;padding:8px}
 .install{background:none;color:#cbd8ff;text-decoration:underline;font-weight:800;padding:8px;align-self:center;text-align:center}
 .iosdica{color:#cbd8ff;font-size:.9rem;text-align:center;font-weight:700}
+
+.fb .cta{scroll-margin-bottom:96px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.splash:focus{outline:none}

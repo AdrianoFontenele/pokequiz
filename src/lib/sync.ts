@@ -46,16 +46,49 @@ export async function pushFamily(code: string, prizeSeen: boolean, decks: Decks)
   });
 }
 
-export async function postGame(g: {
+export type GameResult = {
   familyCode: string | null;
   mode: "duo" | "friends";
   playersCount: number;
   hits: number;
   total: number;
-}): Promise<void> {
-  await call("/api/games", {
+};
+
+async function sendGame(g: GameResult): Promise<boolean> {
+  const r = await call("/api/games", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ...g, familyCode: g.familyCode ?? undefined }),
   });
+  // 4xx = dado inválido (não adianta repetir); só rede/5xx/429 voltam para a fila
+  return !!r && (r.ok || (r.status >= 400 && r.status < 500 && r.status !== 429));
+}
+
+/* Fila local: resultado de partida jogada offline não se perde. */
+const QKEY = "pokequiz_games_q_v1";
+function readQueue(): GameResult[] {
+  try {
+    const q = JSON.parse(localStorage.getItem(QKEY) ?? "[]");
+    return Array.isArray(q) ? q.slice(-50) : [];
+  } catch {
+    return [];
+  }
+}
+function writeQueue(q: GameResult[]) {
+  try {
+    localStorage.setItem(QKEY, JSON.stringify(q.slice(-50)));
+  } catch {}
+}
+export function queueGame(g: GameResult) {
+  writeQueue([...readQueue(), g]);
+}
+export async function flushGames(code: string | null): Promise<void> {
+  const q = readQueue();
+  if (!q.length) return;
+  writeQueue([]); // evita envio duplo se outra aba também sincronizar
+  const failed: GameResult[] = [];
+  for (const g of q) {
+    if (!(await sendGame({ ...g, familyCode: g.familyCode ?? code }))) failed.push(g);
+  }
+  if (failed.length) writeQueue([...failed, ...readQueue()]);
 }

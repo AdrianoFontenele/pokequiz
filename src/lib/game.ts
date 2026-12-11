@@ -103,7 +103,7 @@ export function rankMessage(prev: number[], score: number[], names: string[]): s
 }
 
 /* ---------- estado local (fonte primária) ---------- */
-const K = { decks: "pokequiz_decks_v2", prize: "pokequiz_prize_v2", code: "pokequiz_code_v1" };
+export const K = { decks: "pokequiz_decks_v2", prize: "pokequiz_prize_v2", code: "pokequiz_code_v1" };
 
 export type Local = { decks: Decks; prizeSeen: boolean; code: string | null };
 
@@ -142,4 +142,47 @@ export function mergeDecks(qs: Question[], a: Decks, b: Decks): Decks {
     return inter.length === all.length ? [] : inter;
   };
   return { S: one("S"), M: one("M") };
+}
+
+/** "A", "A e B", "A, B e C" */
+export function listNames(n: string[]): string {
+  if (n.length <= 1) return n.join("");
+  return n.slice(0, -1).join(", ") + " e " + n[n.length - 1];
+}
+
+/* ---------- partida em andamento (retomar depois de recarregar) ---------- */
+const GKEY = "pokequiz_game_v1";
+export type SavedGame = {
+  mode: "duo" | "friends";
+  list: Player[];
+  order: Item[];
+  qi: number;
+  score: number[];
+  prev: number[];
+  hits: number;
+};
+export function saveGame(s: SavedGame) {
+  try {
+    localStorage.setItem(GKEY, JSON.stringify(s));
+  } catch {}
+}
+export function clearGame() {
+  try {
+    localStorage.removeItem(GKEY);
+  } catch {}
+}
+export function loadGame(): SavedGame | null {
+  try {
+    const s = JSON.parse(localStorage.getItem(GKEY) ?? "null") as SavedGame | null;
+    if (!s || (s.mode !== "duo" && s.mode !== "friends")) return null;
+    const n = s.list?.length;
+    if (!Array.isArray(s.list) || n < 2 || n > 6 || !Array.isArray(s.order) || s.order.length !== n * 4) return null;
+    if (!Number.isInteger(s.qi) || s.qi < 0 || s.qi >= s.order.length) return null;
+    if (!s.list.every((x) => x && typeof x.n === "string" && typeof x.a === "number")) return null;
+    if (s.score?.length !== n || s.prev?.length !== n) return null;
+    const ok = s.order.every((i) => typeof i.q === "string" && Array.isArray(i.o) && i.o.length === 4 && i.a >= 0 && i.a < 4 && i.p >= 0 && i.p < n);
+    return ok ? s : null;
+  } catch {
+    return null;
+  }
 }
