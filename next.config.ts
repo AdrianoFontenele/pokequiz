@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/(.*)", headers: seguranca },
       // respostas das partidas nunca ficam em cache (nem as de erro)
+      { source: "/api/rooms/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] },
+      { source: "/api/rooms", headers: [{ key: "Cache-Control", value: "no-store" }] },
       { source: "/api/games", headers: [{ key: "Cache-Control", value: "no-store" }] },
       {
         source: "/sw.js",

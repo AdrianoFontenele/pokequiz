@@ -24,3 +24,40 @@ create table if not exists rate_limits (
   count int not null default 1,
   primary key (key, bucket)
 );
+
+create table if not exists rooms (
+  code text primary key,
+  host_hash text not null,
+  phase text not null default 'lobby',
+  round int not null default 0,
+  total int not null check (total between 4 and 100),
+  items jsonb not null,
+  phase_started_at timestamptz not null default now(),
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists room_players (
+  room text not null references rooms(code) on delete cascade,
+  id text not null,
+  nick text not null,
+  score int not null default 0,
+  prev_score int not null default 0,
+  hits int not null default 0,
+  joined_at timestamptz not null default now(),
+  primary key (room, id)
+);
+
+create unique index if not exists room_players_nick on room_players (room, lower(nick));
+
+create table if not exists room_answers (
+  room text not null,
+  player text not null,
+  round int not null,
+  choice int not null check (choice between 0 and 3),
+  correct boolean not null,
+  points int not null,
+  at timestamptz not null default now(),
+  primary key (room, player, round),
+  foreign key (room, player) references room_players(room, id) on delete cascade
+);

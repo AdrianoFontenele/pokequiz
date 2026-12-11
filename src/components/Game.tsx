@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Robot from "./Robot";
 import Leaderboard from "./Leaderboard";
+import RoomHost from "./RoomHost";
 import {
   BUNDLED,
   GLY,
@@ -31,7 +32,7 @@ import { audioInit, burst, isMuted, isNatural, musicStart, onTalking, sfx, shush
 import { flushGames, loadQuestions, queueGame } from "@/lib/sync";
 
 type Mode = "duo" | "friends";
-type Screen = "intro" | "setup" | "game" | "end";
+type Screen = "intro" | "setup" | "game" | "end" | "host";
 type Fb = { ok: boolean; title: string; text: string; retry: boolean; msg: string };
 type G = {
   mode: Mode;
@@ -333,6 +334,11 @@ export default function Game() {
       "duo",
     );
 
+  function openRoom() {
+    audioInit();
+    void musicStart();
+    show("host");
+  }
   function openSetup() {
     if (!rows.length)
       setRows([
@@ -511,7 +517,7 @@ export default function Game() {
         <h2 className={splash?.cls ?? ""}>{splash?.h}</h2>
         <p>{splash?.p}</p>
       </div>
-      <main ref={mainRef} tabIndex={-1}>
+      <main ref={mainRef} tabIndex={-1} className={screen === "host" ? "wide" : ""}>
         {screen === "intro" && (
           <section className="screen on" id="intro">
             <div className="title">
@@ -562,9 +568,16 @@ export default function Game() {
                 {prizeSeen ? (saved ? "Nova partida com Sofia e Matias" : "Jogar com Sofia e Matias") : saved ? "Nova partida" : "Começar a prova"}
               </button>
               {prizeSeen && (
-                <button className="friendsbtn" onClick={openSetup}>
-                  Jogar com amigos
-                </button>
+                <div className="choose">
+                  <button onClick={openSetup}>
+                    <b>Jogar em um aparelho</b>
+                    <small>Todos no mesmo celular, um de cada vez. Cada um escreve o nome e a idade.</small>
+                  </button>
+                  <button onClick={openRoom}>
+                    <b>Jogar todos juntos</b>
+                    <small>Cada um no seu celular, ao mesmo tempo. Esta tela mostra o placar e um QR Code para entrar.</small>
+                  </button>
+                </div>
               )}
             </div>
             {installEvt && (
@@ -581,6 +594,8 @@ export default function Game() {
             {ios && <p className="iosdica">Para instalar: toque em Compartilhar e depois em Adicionar à Tela de Início.</p>}
           </section>
         )}
+
+        {screen === "host" && <RoomHost talk={talk} onExit={() => show("intro")} />}
 
         {screen === "setup" && (
           <section className="screen on" id="setup">
@@ -745,7 +760,13 @@ export default function Game() {
             {ball === "done" && (
               <>
                 {prizeSeen && (
-                  <button className="cta gold" onClick={openSetup}>
+                  <button
+                    className="cta gold"
+                    onClick={() => {
+                      shush();
+                      show("intro");
+                    }}
+                  >
                     Jogar com amiguinhos
                   </button>
                 )}

@@ -162,3 +162,53 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-o
 .fb .cta{scroll-margin-bottom:96px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .splash:focus{outline:none}
+
+/* ---- jogo em sala ("todos juntos") ---- */
+main.wide{max-width:1100px}
+main.roomplayer{min-height:100vh}
+.choose{display:grid;gap:12px;margin-top:14px}
+.choose button{display:block;width:100%;text-align:left;background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:16px;padding:14px 16px}
+.choose b{display:block;font-family:var(--font-lilita);font-weight:400;font-size:1.35rem}
+.choose small{display:block;margin-top:4px;font-weight:700;line-height:1.3;opacity:.8;font-size:.9rem}
+.err{color:#ff9aa0;font-weight:800}
+.card .err{color:var(--red)}
+.nickin{font:inherit;font-weight:800;font-size:1.3rem;padding:14px;border-radius:14px;border:3px solid var(--navy);width:100%;background:#fff;color:var(--ink);margin-bottom:12px}
+.roomhint{text-align:center;color:#dbe6ff;font-weight:800}
+.opt.sel{outline:5px solid #fff;animation:pop .3s}
+.opt.static{pointer-events:none}
+.opt .cnt{margin-left:auto;font-family:var(--font-lilita);font-weight:400;font-size:1.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:999px;padding:4px 6px 4px 14px;font-weight:800;display:inline-flex;gap:8px;align-items:center}
+.chip button{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:.8rem}
+.chipbtn{background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:14px;min-width:56px;padding:10px 14px;font-family:var(--font-lilita);font-size:1.4rem}
+.chipbtn.on{background:var(--gold);box-shadow:0 0 0 3px var(--navy)}
+.totalrow{display:flex;align-items:center;gap:12px;font-weight:800;margin:12px 0}
+.totalrow input{font:inherit;font-weight:800;font-size:1.2rem;width:90px;padding:8px;border-radius:12px;border:3px solid var(--navy);background:#fff;color:var(--ink)}
+.lobbygrid{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+@media (max-width:760px){.lobbygrid{grid-template-columns:1fr}}
+.qrbox{display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-align:center}
+.roomqr{width:min(80vw,360px);height:auto;border-radius:22px;border:6px solid var(--gold);background:#fff}
+.roomcode{font-family:var(--font-lilita);font-size:3rem;letter-spacing:.2em;color:var(--gold)}
+.lobbycard h2{font-size:1.8rem;color:var(--navy)}
+.hostbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.hostbar button{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:999px;padding:8px 16px;font-weight:800}
+.bigtitle h1{font-size:clamp(3rem,10vw,6rem)}
+.rbbig .rb{width:min(40vw,200px);margin-bottom:12px}
+.rbsm .rb{width:80px}
+.wide .q{font-size:clamp(1.6rem,3.4vw,2.6rem);min-height:160px}
+.wide .opt{min-height:110px;font-size:clamp(1.1rem,2vw,1.6rem)}
+.rmboard{position:relative;width:100%;max-width:720px;margin:6px auto 12px}
+.rmrow{position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;gap:12px;background:#fff;color:var(--navy);border-radius:14px;padding:0 16px;font-weight:800;font-size:1.25rem;transition:transform .9s cubic-bezier(.3,1.2,.5,1),opacity .6s}
+.rmrow.up{outline:4px solid var(--gold);z-index:2}
+.rmrow .pos{width:2.4em;font-family:var(--font-lilita);font-weight:400}
+.rmrow .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmrow .sc{font-variant-numeric:tabular-nums;font-family:var(--font-lilita);font-weight:400}
+.rmrow .mv{font-style:normal;color:#1f9d55;width:1.2em;text-align:center}
+.amt.champ{font-size:clamp(2.2rem,7vw,4rem);word-break:break-word}
+.finalrank{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto;padding:4px}
+.frow{display:flex;align-items:center;gap:12px;background:#fff;color:var(--navy);border-radius:12px;padding:10px 14px;font-weight:800}
+.frow.w{outline:4px solid var(--gold)}
+.frow .pos{width:2.4em;font-family:var(--font-lilita);font-weight:400}
+.frow .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow .hits{font-size:.85rem;opacity:.7}
+.frow .sc{font-family:var(--font-lilita);font-weight:400;font-size:1.2rem}
