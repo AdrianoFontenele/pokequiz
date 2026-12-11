@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     const room = await createRoom(parsed.data.total, parsed.data.theme);
     if (!room) return NextResponse.json({ error: "tente_de_novo" }, { status: 503 });
     // quem cria a sala já entra nela como primeiro jogador
-    const me = await joinRoom(room.code, nick, parsed.data.avatar);
+    const me = await joinRoom(room.code, nick, parsed.data.avatar, true);
     if (typeof me === "string") return NextResponse.json({ error: "tente_de_novo" }, { status: 503 });
     return NextResponse.json({ ...room, id: me.id, nick }, { status: 201 });
   } catch {

@@ -5,7 +5,7 @@ import QR from "./QR";
 import Robot from "./Robot";
 import RoomBoard from "./RoomBoard";
 import { GLY, listNames, medal } from "@/lib/game";
-import { AVATARS, MAX_Q, MIN_Q, ROOM_CODE_RE, ROUND_SECS, THEME_VOTE_MS, rankOf, roundComment, type RoomState } from "@/lib/room";
+import { AVATARS, ROOM_CODE_RE, ROUND_SECS, THEME_VOTE_MS, rankOf, roundComment, type RoomState } from "@/lib/room";
 import { useLeft, useRoomState } from "@/lib/useRoom";
 import { audioInit, burst, musicSeek, musicStart, setMusic, sfx } from "@/lib/sound";
 import { ThemeCtx, useTheme } from "./ThemeCtx";
@@ -13,7 +13,7 @@ import { THEMES, isTheme, musicOf, resolveTheme, themeOf, type ThemeId } from "@
 
 type Saved = { code: string; id: string; nick: string; avatar: string; token?: string };
 const CUR = "pokequiz_room_cur";
-const PRESETS = [4, 8, 10, 15, 20, 30];
+const PRESETS = [4, 6, 8, 10, 12, 15];
 
 function loadSaved(): Saved | null {
   try {
@@ -175,20 +175,6 @@ function RoomPlayInner({ theme, initialCode, onExit, onRoomTheme }: { theme: str
               </button>
             ))}
           </div>
-          <label className="totalrow">
-            <span>
-              Outro número (de {MIN_Q} a {MAX_Q}):
-            </span>
-            <input
-              type="number"
-              inputMode="numeric"
-              min={MIN_Q}
-              max={MAX_Q}
-              value={total}
-              aria-label="Número de perguntas"
-              onChange={(e) => setTotal(Math.min(MAX_Q, Math.max(MIN_Q, Math.floor(Number(e.target.value)) || MIN_Q)))}
-            />
-          </label>
           <p className="hint">As perguntas são sorteadas, fáceis e difíceis misturadas, iguais para todos. Cada rodada dura {ROUND_SECS} segundos.</p>
           <button className="cta" onClick={() => setStage("profile")}>
             Continuar
@@ -273,7 +259,12 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
   const { snap, gone } = useRoomState(code, { playerId: id, hostToken: token, intervalMs: 1000 });
   const left = useLeft(snap);
   const s = snap?.state ?? null;
-  const [sel, setSel] = useState<{ round: number; choice: number } | null>(null);
+  const [sel, setSel] = useState<{ round: number; choice: number; sent: boolean } | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const selRef = useRef(sel);
+  useEffect(() => {
+    selRef.current = sel;
+  }, [sel]);
   const [comment, setComment] = useState("");
   const synced = useRef(false);
   const snapRef = useRef<RoomState | null>(null);
@@ -313,7 +304,10 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
     if (st.phase === "theme") {
       // nova partida a caminho: zera a escolha da rodada e sincroniza a música de novo no início
       synced.current = false;
-      queueMicrotask(() => setSel(null));
+      queueMicrotask(() => {
+        setSel(null);
+        setNote(null);
+      });
     }
     if (st.phase === "reveal" && st.reveal) {
       const ok = st.me?.correct === true;
@@ -328,10 +322,33 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
 
   async function pick(i: number) {
     if (!s || s.phase !== "question") return;
-    setSel({ round: s.round, choice: i });
+    const round = s.round;
+    const next = { round, choice: i, sent: false };
+    selRef.current = next;
+    setSel(next);
+    setNote(null);
+    void send(round, i, 0);
+  }
+  // só vira "enviada" com a resposta confirmada pelo servidor; sem rede, tenta de novo enquanto houver tempo
+  async function send(round: number, choice: number, tries: number) {
+    const still = () => selRef.current?.round === round && selRef.current.choice === choice;
     try {
-      await fetch("/api/rooms/" + code + "/answer", { method: "POST", headers: JSON_H, body: JSON.stringify({ playerId: id, round: s.round, choice: i }) });
+      const r = await fetch("/api/rooms/" + code + "/answer", { method: "POST", headers: JSON_H, body: JSON.stringify({ playerId: id, round, choice }) });
+      if (!still()) return;
+      if (r.ok) {
+        setSel({ round, choice, sent: true });
+        setNote(null);
+        return;
+      }
+      if (r.status === 409) {
+        setSel(null);
+        setNote("O tempo acabou: essa resposta não valeu.");
+        return;
+      }
     } catch {}
+    if (!still()) return;
+    setNote("Sem internet. Tentando enviar de novo…");
+    if (tries < 14) setTimeout(() => void send(round, choice, tries + 1), 1500);
   }
   async function act(action: "start" | "skip" | "end" | "continue") {
     if (!token) return;
@@ -356,6 +373,8 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
   async function quit() {
     if (token && !window.confirm("Encerrar a sala? Todos saem do jogo.")) return;
     if (!token && !window.confirm("Sair da sala?")) return;
+    // quem sai de verdade some da sala (apelido e vaga liberados, a rodada não espera por ele)
+    if (!token) await fetch("/api/rooms/" + code + "/leave", { method: "POST", headers: JSON_H, body: JSON.stringify({ playerId: id }) }).catch(() => {});
     await finish(true);
   }
 
@@ -481,7 +500,7 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
         </div>
         {!rv && (
           <p className="roomhint" role="status">
-            {choice === null ? "Escolha uma resposta. Vale quem for mais rápido!" : "Resposta enviada! Pode trocar até o tempo acabar."}
+            {note ?? (choice === null ? "Escolha uma resposta. Vale quem for mais rápido!" : sel && sel.round === s.round && !sel.sent ? "Enviando a resposta…" : "Resposta enviada! Pode trocar até o tempo acabar.")}
             {" "}({s.answered} de {s.playersCount} responderam)
           </p>
         )}
@@ -503,7 +522,7 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
   }
 
   if (s.phase === "ranking") {
-    const inTop = s.players.some((p) => p.id === id && s.players.indexOf(p) < 10);
+    const inTop = s.players.some((p) => p.id === s.me?.pub && s.players.indexOf(p) < 10);
     return (
       <section className="screen on" id="roomrank">
         <div className="title">
@@ -512,7 +531,7 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
             Rodada {s.round + 1} de {s.total}
           </p>
         </div>
-        <RoomBoard key={s.round} players={s.players} meId={id} />
+        <RoomBoard key={s.round} players={s.players} meId={s.me?.pub} />
         {!inTop && me && (
           <p className="roomhint">
             Você está em {medal(me.rank)} lugar com {me.score} pontos.
@@ -565,7 +584,7 @@ function InRoom({ saved, onLeave, onExit, onRoomTheme }: { saved: Saved; onLeave
     );
   }
 
-  return <Final s={s} meId={id} code={code} isHost={!!token} onAgain={(y) => void again(y)} onContinue={() => void act("continue")} />;
+  return <Final s={s} meId={s.me?.pub ?? ""} code={code} isHost={!!token} onAgain={(y) => void again(y)} onContinue={() => void act("continue")} />;
 }
 
 function Final({ s, meId, code, isHost, onAgain, onContinue }: { s: RoomState; meId: string; code: string; isHost: boolean; onAgain: (yes: boolean) => void; onContinue: () => void }) {

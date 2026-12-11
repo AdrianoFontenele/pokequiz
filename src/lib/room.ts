@@ -8,7 +8,7 @@ export const RANK_MS = 9000; // ranking subindo
 export const CLOSE_GRACE_MS = 1000; // espera depois do tempo para respostas que já estão a caminho
 export const ANSWER_GRACE_SECS = 0.8; // tolerância ao aceitar uma resposta
 export const MIN_Q = 4;
-export const MAX_Q = 100;
+export const MAX_Q = 15;
 export const MAX_PLAYERS = 60;
 export const TOP_N = 10;
 
@@ -75,7 +75,7 @@ export type RoomState = {
   themeVote: { candidates: string[]; round: number; counts: Record<string, number>; myVote: string | null } | null;
   /** tema escolhido (tie = foi sorteado por empate) */
   picked: { theme: string; tie: boolean } | null;
-  me: { nick: string; avatar: string; again: boolean | null; score: number; prev: number; hits: number; rank: number; choice: number | null; points: number | null; correct: boolean | null } | null;
+  me: { pub: string; nick: string; avatar: string; again: boolean | null; score: number; prev: number; hits: number; rank: number; choice: number | null; points: number | null; correct: boolean | null } | null;
   host: boolean;
 };
 
